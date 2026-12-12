@@ -1,6 +1,7 @@
 //! `dicto lsp` – ein kleiner Language Server (LSP über stdin/stdout).
 //!
-//! Kann: Fehler beim Tippen anzeigen (auch über mehrere Dateien mit `use`) und Dateien formatieren.
+//! Kann: Fehler beim Tippen anzeigen (auch über mehrere Dateien mit `use`), Dateien formatieren und beim
+//! Darüberfahren zeigen, was in einer Variable oder Liste steckt.
 //! Funktioniert mit jedem Editor, der LSP spricht – VS Code (Erweiterung in `editors/vscode`), Neovim, Helix, Zed …
 //!
 //! Ist eine Datei per `use` in eine `app.dicto` eingebunden, wird das ganze Programm geprüft – so kennt der
@@ -55,7 +56,8 @@ impl Lsp {
                     json!({
                         "capabilities": {
                             "textDocumentSync": { "openClose": true, "change": 1, "save": true },
-                            "documentFormattingProvider": true
+                            "documentFormattingProvider": true,
+                            "hoverProvider": true
                         },
                         "serverInfo": { "name": "dicto", "version": env!("CARGO_PKG_VERSION") }
                     }),
@@ -90,6 +92,16 @@ impl Lsp {
                     self.publish_all();
                 }
             }
+            "textDocument/hover" => {
+                let uri = params["textDocument"]["uri"].as_str().unwrap_or("");
+                let pos = &params["position"];
+                let (line, character) =
+                    (pos["line"].as_u64().unwrap_or(0) as usize, pos["character"].as_u64().unwrap_or(0) as usize);
+                let result = self
+                    .hover(uri, line, character)
+                    .map_or(Value::Null, |md| json!({ "contents": { "kind": "markdown", "value": md } }));
+                reply(id, result);
+            }
             "textDocument/formatting" => {
                 let uri = params["textDocument"]["uri"].as_str().unwrap_or("");
                 let edits = match self.docs.get(uri).map(|t| (t, dicto::fmt::format(t))) {
@@ -120,6 +132,27 @@ impl Lsp {
         for (uri, text) in &self.docs {
             let diagnostics = self.diagnose(uri, text, &overrides);
             notify("textDocument/publishDiagnostics", json!({ "uri": uri, "diagnostics": diagnostics }));
+        }
+    }
+
+    /// Was steckt an dieser Stelle? Liest das ganze Programm (alle `use`-Dateien), damit auch Listen aus
+    /// anderen Dateien erklärt werden.
+    fn hover(&self, uri: &str, line: usize, character: usize) -> Option<String> {
+        let text = self.docs.get(uri)?;
+        let offset = byte_offset(text, line, character);
+        let Some(path) = uri_to_path(uri).map(|p| canonical(&p)) else {
+            let parts = [dicto::Part { name: "app.dicto".into(), src: text.clone(), path: None }];
+            return dicto::hover::hover(&parts, 0, offset);
+        };
+        let overrides: HashMap<PathBuf, String> =
+            self.docs.iter().filter_map(|(uri, text)| Some((canonical(&uri_to_path(uri)?), text.clone()))).collect();
+        let (parts, _) = dicto::analyze_file(&find_main(&path), &overrides);
+        match parts.iter().position(|p| p.path.as_ref() == Some(&path)) {
+            Some(i) => dicto::hover::hover(&parts, i, offset),
+            None => {
+                let parts = [dicto::Part { name: "app.dicto".into(), src: text.clone(), path: Some(path) }];
+                dicto::hover::hover(&parts, 0, offset)
+            }
         }
     }
 
@@ -190,6 +223,19 @@ fn position(text: &str, byte: usize) -> Value {
     let line_start = before.rfind('\n').map_or(0, |i| i + 1);
     let character: usize = text[line_start..byte].chars().map(char::len_utf16).sum();
     json!({ "line": line, "character": character })
+}
+
+/// LSP-Position (Zeile, UTF-16-Spalte) → Byte im Text
+fn byte_offset(text: &str, line: usize, character: usize) -> usize {
+    let line_start = text.split_inclusive('\n').take(line).map(str::len).sum::<usize>().min(text.len());
+    let mut units = 0;
+    for (i, c) in text[line_start..].char_indices() {
+        if units >= character || c == '\n' {
+            return line_start + i;
+        }
+        units += c.len_utf16();
+    }
+    text.len()
 }
 
 /// `file:///home/gery/a%20b.dicto` → `/home/gery/a b.dicto` (auch `file:///c%3A/…` unter Windows)
@@ -276,5 +322,9 @@ mod tests {
         assert_eq!(position(text, text.find("shwo").unwrap()), json!({ "line": 1, "character": 0 }));
         // 😀 zählt in UTF-16 doppelt
         assert_eq!(position(text, text.find('"').unwrap() + 1 + "ä😀".len()), json!({ "line": 0, "character": 9 }));
+        assert_eq!(byte_offset(text, 1, 0), text.find("shwo").unwrap());
+        assert_eq!(byte_offset(text, 0, 9), text.find('"').unwrap() + 1 + "ä😀".len());
+        assert_eq!(byte_offset(text, 1, 99), text.len());
+        assert_eq!(byte_offset(text, 7, 0), text.len());
     }
 }

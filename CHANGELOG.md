@@ -3,6 +3,11 @@
 All notable changes to Dicto are listed here. Dicto follows [Semantic Versioning](https://semver.org/);
 before 1.0, minor versions may change the language.
 
+## [Unreleased]
+
+### Tools
+- Hover in the editor: point at a variable, list, loop variable, input or component to see where it comes from and what's in it (fixed entries, fields of new entries, the current contents of a JSON file)
+
 ## [0.8.0] – charts, forms, detail pages, editor
 
 ### Language
