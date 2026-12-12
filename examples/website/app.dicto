@@ -44,6 +44,21 @@ screen "Home":
         show stat "JavaScript dependencies" with "0"
         show stat "for a finished app" with "42 KB"
 
+    show "why dicto" as "kicker"
+    show heading "Code you can check at a glance." as "section"
+    show grid as "split":
+        show card as "pane-code":
+            title is "save.dicto"
+            show code:
+                show button "Save"
+                when button is clicked:
+                    send notes to "notes.json"
+                    notify "Saved" in green
+        show card as "why":
+            show "More and more code is written with AI help, or generated outright. Someone still has to know what it does." as "why-lead"
+            show "In most web stacks, one button that saves something is spread across a component, state, an event handler, a fetch call and an API route. To check it, you need to know all of them."
+            show "In Dicto, the code says what happens. Anyone can read it and tell whether it is right: the person who wanted the feature, a reviewer, or you in six months."
+
     show "how it works" as "kicker"
     show heading "Say it once. It runs." as "section"
     show grid as "split":

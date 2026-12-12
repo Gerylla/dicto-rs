@@ -286,3 +286,12 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .dicto-link.is-toc,.dicto-link.is-toc-on,.dicto-link.is-toc-back{white-space:nowrap;border-left:0;border-radius:999px}
   .dicto-link.is-toc-on{border-radius:999px}
 }
+
+/* ── Why Dicto ─────────────────────────────────────── */
+.dicto-grid.is-split .dicto-card.is-why{background:none;border:0;border-left:1px solid var(--glass-line);border-radius:0;box-shadow:none;
+  justify-content:center;gap:16px;padding:34px 36px}
+@media (max-width:820px){.dicto-grid.is-split .dicto-card.is-why{border-left:0;border-top:1px solid var(--glass-line);padding:26px 24px}}
+.is-why .dicto-text{color:#c9c5d8;font-size:1.04rem;line-height:1.7;margin:0}
+.dicto-text.is-why-lead{font:600 1.3rem/1.45 var(--font);color:var(--bright)}
+.dicto-grid.is-split:has(.is-why) .is-pane-code{justify-content:center}
+.dicto-grid.is-split:has(.is-why) .is-pane-code pre{font-size:.98rem}
