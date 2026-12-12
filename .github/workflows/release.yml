@@ -85,6 +85,8 @@ jobs:
           files: dist/*
           body_path: .github/RELEASE_NOTES.md
           generate_release_notes: true
+          # Ein Text, der schon beim Anlegen des Releases drinsteht, bleibt oben stehen
+          append_body: true
 
   # Auf crates.io über Trusted Publishing, ohne Token. Ist die Version dort schon, passiert nichts.
   crates:
