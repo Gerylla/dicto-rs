@@ -23,7 +23,7 @@ const GERMAN_COLORS: &[(&str, &str)] = &[
 ];
 const STYLES: &[&str] = &["bold", "italic", "small", "big", "crossed"];
 const ACCENTS: &[&str] = &["indigo", "blue", "teal", "green", "orange", "red", "pink", "purple", "gray"];
-const STATEMENTS: &[&str] = &[
+pub(crate) const STATEMENTS: &[&str] = &[
     "page",
     "language",
     "accent",
@@ -45,7 +45,7 @@ const STATEMENTS: &[&str] = &[
     "otherwise",
 ];
 const STATEMENTS_NICE: &str = "page, language, accent, navigation, check, api, use, theme, icon, remember, keep, make, every, screen, show, when, for each, if, otherwise";
-const ACTIONS: &[&str] = &[
+pub(crate) const ACTIONS: &[&str] = &[
     "add",
     "remove",
     "clear",
@@ -67,11 +67,11 @@ const ACTIONS: &[&str] = &[
     "otherwise",
 ];
 const ACTIONS_NICE: &str = "add, remove, clear, set, increase, decrease, toggle, sort, reverse, shuffle, reload, send, update, delete, go to, notify, confirm, if";
-const SHOW_KINDS: &[&str] = &[
+pub(crate) const SHOW_KINDS: &[&str] = &[
     "heading", "button", "input", "checkbox", "card", "link", "image", "text", "stat", "badge", "progress", "table",
     "grid", "chart", "date", "email", "choice", "textarea", "code",
 ];
-const RESERVED: &[&str] = &[
+pub(crate) const RESERVED: &[&str] = &[
     "not",
     "and",
     "or",

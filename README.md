@@ -286,7 +286,8 @@ docker run -p 8080:8080 -v "$PWD:/app" -v dicto-data:/data dicto
 ## Editor support
 
 `editors/vscode` contains a VS Code extension: **errors while you type** (across files joined with `use`),
-**formatting** (*Format Document* or format on save), syntax highlighting, `#` comments, auto-indent after `:` and
+**formatting** (*Format Document* or format on save), **hover** (point at a variable or list to see where it comes
+from and what's in it, including the current contents of a JSON file), syntax highlighting, `#` comments, auto-indent after `:` and
 code folding. Each release ships it as a `.vsix` file (Extensions → `…` → *Install from VSIX…*).
 
 Under the hood it runs `dicto lsp`, a standard language server – so Neovim, Helix, Zed and other LSP editors work too
