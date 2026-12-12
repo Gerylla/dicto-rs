@@ -48,7 +48,7 @@ jobs:
           New-Item -ItemType Directory $name | Out-Null
           Copy-Item target/${{ matrix.target }}/release/dicto.exe, README.md, LICENSE-MIT, LICENSE-APACHE $name
           Compress-Archive $name "$name.zip"
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: ${{ matrix.target }}
           path: dicto-*.*
@@ -65,7 +65,7 @@ jobs:
         working-directory: editors/vscode
       - run: npx --yes @vscode/vsce package -o dicto-lang.vsix
         working-directory: editors/vscode
-      - uses: actions/upload-artifact@v4
+      - uses: actions/upload-artifact@v7
         with:
           name: vscode
           path: editors/vscode/dicto-lang.vsix
