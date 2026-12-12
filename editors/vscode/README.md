@@ -13,8 +13,11 @@ set **dicto.path** (e.g. `~/.cargo/bin/dicto`).
 
 ## Install
 
-Download `dicto-lang.vsix` from the [latest release](https://github.com/Gerylla/dicto-rs/releases) and install it via
-Extensions → `…` → **Install from VSIX…**
+Search for **Dicto** in the Extensions view, or install it from the
+[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Geha-Projects.dicto-lang).
+
+Every [release](https://github.com/Gerylla/dicto-rs/releases) also has `dicto-lang.vsix` for Extensions → `…` →
+**Install from VSIX…**
 
 ## Other editors
 

@@ -5,8 +5,8 @@ name: Extension
 #
 # Beide Marktplätze vertrauen diesem Workflow über Trusted Publishing (OIDC), es liegt kein Token im Repo.
 # Eingeschaltet wird jeder Marktplatz über eine Repository-Variable (Settings → Secrets and variables → Actions):
-#   VSCODE_MARKETPLACE = true   → https://marketplace.visualstudio.com (Publisher `geha`)
-#   OPEN_VSX = true             → https://open-vsx.org (Namespace `geha`)
+#   VSCODE_MARKETPLACE = true   → https://marketplace.visualstudio.com (Publisher `Geha-Projects`)
+#   OPEN_VSX = true             → https://open-vsx.org (Namespace `Geha-Projects`)
 # Open VSX verlangt für die allererste Version ein Token: dafür einmal das Secret OVSX_PAT anlegen,
 # danach Trusted Publishing einrichten und das Secret wieder löschen.
 on:
@@ -73,7 +73,7 @@ jobs:
         run: |
           if [ -n "$OVSX_PAT" ]; then
             # Erste Version: mit Token, Namespace anlegen falls nötig
-            npx --yes ovsx create-namespace geha || true
+            npx --yes ovsx create-namespace Geha-Projects || true
             npx --yes ovsx publish -i dicto-lang.vsix --skip-duplicate
           else
             npx --yes ovsx publish -i dicto-lang.vsix --trusted-publishing --skip-duplicate

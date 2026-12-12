@@ -3,7 +3,7 @@
   "displayName": "Dicto",
   "description": "Dicto for VS Code: syntax highlighting, errors while you type, formatting and hover.",
   "version": "0.8.0",
-  "publisher": "geha",
+  "publisher": "Geha-Projects",
   "license": "MIT",
   "icon": "icon.png",
   "repository": {
@@ -60,7 +60,7 @@
     },
     "configurationDefaults": {
       "[dicto]": {
-        "editor.defaultFormatter": "geha.dicto-lang",
+        "editor.defaultFormatter": "Geha-Projects.dicto-lang",
         "editor.tabSize": 4,
         "editor.insertSpaces": true
       }

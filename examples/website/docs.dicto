@@ -793,13 +793,13 @@ screen "Docs/{topic}":
                 show "The VS Code extension shows errors while you type and formats your files. Other editors get the same through `dicto lsp`." as "doc-lead"
 
                 show heading "VS Code" as "doc-h2"
-                show "Download `dicto-lang.vsix` from the latest release and install it under Extensions, `…`, Install from VSIX." as "ref"
+                show "Search for Dicto in the Extensions view of VS Code and install it. Every release also has `dicto-lang.vsix` for Install from VSIX." as "ref"
                 show "Errors appear as you type, across all files joined with `use`." as "ref"
                 show "Format Document (Shift+Alt+F) or format on save tidies indentation and blank lines." as "ref"
                 show "Point at a variable or list to see where it comes from and what's in it: the entries of a fixed list, the fields new entries get, and for a JSON file what it holds right now." as "ref"
                 show "Highlighting for commands, texts and placeholders, `#` comments with Ctrl+/, indentation after a colon, and folding." as "ref"
                 show "If `dicto` isn't on your PATH, set `dicto.path` in the settings." as "ref"
-                show link "Releases →" to "https://github.com/Gerylla/dicto-rs/releases"
+                show link "VS Code Marketplace →" to "https://marketplace.visualstudio.com/items?itemName=Geha-Projects.dicto-lang"
 
                 show heading "Other editors" as "doc-h2"
                 show "`dicto lsp` is a standard language server, so Neovim, Helix, Zed and other editors work as well. In Neovim:"
