@@ -1,0 +1,24 @@
+page "Meine Aufgaben"
+language "de"
+
+# `keep` statt `remember`: die Liste bleibt im Browser gespeichert.
+keep todos as empty list
+
+show heading "Meine Aufgaben"
+
+show input called new_todo with hint "Was ist zu tun?"
+show button "Hinzufügen"
+when button is clicked:
+    add to todos:
+        text is new_todo
+        done is false
+    clear new_todo
+
+if todos is empty:
+    show "Nichts zu tun – genieß den Tag! ☀️" in gray
+otherwise:
+    for each todo in todos sorted by todo.done:
+        show checkbox todo.text for todo.done
+        show button "Löschen" in gray
+        when button is clicked:
+            remove todo from todos

@@ -1,0 +1,205 @@
+{
+  "$schema": "https://raw.githubusercontent.com/martinring/tmlanguage/master/tmlanguage.json",
+  "name": "Dicto",
+  "scopeName": "source.dicto",
+  "patterns": [
+    {
+      "include": "#comment"
+    },
+    {
+      "include": "#string"
+    },
+    {
+      "include": "#declaration"
+    },
+    {
+      "include": "#show"
+    },
+    {
+      "include": "#keyword"
+    }
+  ],
+  "repository": {
+    "comment": {
+      "match": "(^|\\s)(#.*)$",
+      "captures": {
+        "2": {
+          "name": "comment.line.number-sign.dicto"
+        }
+      }
+    },
+    "string": {
+      "name": "string.quoted.double.dicto",
+      "begin": "[\"„“]",
+      "end": "[\"“”]",
+      "patterns": [
+        {
+          "name": "constant.character.escape.dicto",
+          "match": "\\\\.|\\{\\{|\\}\\}"
+        },
+        {
+          "name": "meta.interpolation.dicto",
+          "begin": "\\{",
+          "end": "\\}",
+          "beginCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.begin.dicto"
+            }
+          },
+          "endCaptures": {
+            "0": {
+              "name": "punctuation.section.interpolation.end.dicto"
+            }
+          },
+          "contentName": "source.dicto.embedded",
+          "patterns": [
+            {
+              "include": "#keyword"
+            }
+          ]
+        }
+      ]
+    },
+    "declaration": {
+      "patterns": [
+        {
+          "match": "^\\s*(make)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)(?:\\s+(with)\\s+([\\p{L}_][\\p{L}\\p{N}_]*))?",
+          "captures": {
+            "1": {
+              "name": "storage.type.function.dicto"
+            },
+            "2": {
+              "name": "entity.name.function.dicto"
+            },
+            "3": {
+              "name": "keyword.other.dicto"
+            },
+            "4": {
+              "name": "variable.parameter.dicto"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(remember|keep)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+          "captures": {
+            "1": {
+              "name": "storage.type.dicto"
+            },
+            "2": {
+              "name": "variable.other.definition.dicto"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(page|screen|language|accent|navigation|check|api|use)\\b",
+          "captures": {
+            "1": {
+              "name": "storage.type.dicto"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(for)\\s+(each|every)\\s+([\\p{L}_][\\p{L}\\p{N}_]*)",
+          "captures": {
+            "1": {
+              "name": "keyword.control.loop.dicto"
+            },
+            "2": {
+              "name": "keyword.control.loop.dicto"
+            },
+            "3": {
+              "name": "variable.other.definition.dicto"
+            }
+          }
+        },
+        {
+          "match": "^\\s*(title)\\s+(is)\\b",
+          "captures": {
+            "1": {
+              "name": "entity.name.tag.dicto"
+            },
+            "2": {
+              "name": "keyword.operator.word.dicto"
+            }
+          }
+        }
+      ]
+    },
+    "show": {
+      "match": "\\b(show)\\b(?:\\s+(heading|headline|title|button|input|field|checkbox|card|box|link|image|picture|text area|text|stat|metric|badge|progress|table|grid|bar chart|line chart|chart|date|email|choice|dropdown|select|textarea|code)\\b)?",
+      "captures": {
+        "1": {
+          "name": "keyword.other.show.dicto"
+        },
+        "2": {
+          "name": "entity.name.tag.dicto"
+        }
+      }
+    },
+    "keyword": {
+      "patterns": [
+        {
+          "match": "\\b(when)\\s+(button)\\b",
+          "captures": {
+            "1": {
+              "name": "keyword.control.dicto"
+            },
+            "2": {
+              "name": "entity.name.tag.dicto"
+            }
+          }
+        },
+        {
+          "name": "keyword.control.dicto",
+          "match": "\\b(if|otherwise|else|when|every|where|sorted|ordered|by|descending|reversed|clicked|pressed)\\b"
+        },
+        {
+          "name": "keyword.operator.word.dicto",
+          "match": "\\b(is|are|not|and|or|than|greater|bigger|larger|more|less|smaller|fewer|above|below|over|under|at least|at most|number of|count of|contains|includes)\\b"
+        },
+        {
+          "name": "support.function.action.dicto",
+          "match": "\\b(add|remove|clear|set|increase|decrease|toggle|sort|reverse|shuffle|reload|send|update|delete|go to|go back|notify|confirm)\\b"
+        },
+        {
+          "name": "keyword.other.dicto",
+          "match": "\\b(as|from|to|with|called|named|hint|placeholder|in|the|icon|key|env|header|query|answer|required|keeping|last|all|over|per|page)\\b"
+        },
+        {
+          "name": "constant.language.dicto",
+          "match": "\\b(true|false|yes|no|nothing|empty list|empty|current time|current date|loading|online|offline)\\b"
+        },
+        {
+          "name": "support.constant.style.dicto",
+          "match": "\\b(green|red|blue|orange|gray|grey|purple|yellow|pink|bold|italic|small|big|crossed|indigo|teal|left|top)\\b"
+        },
+        {
+          "name": "keyword.other.unit.dicto",
+          "match": "\\b(seconds?|minutes?|hours?)\\b"
+        },
+        {
+          "name": "constant.numeric.dicto",
+          "match": "\\b\\d+(\\.\\d+)?\\b"
+        },
+        {
+          "name": "keyword.operator.dicto",
+          "match": ">=|<=|==|!=|[<>+\\-*/]"
+        },
+        {
+          "match": "\\b([\\p{L}_][\\p{L}\\p{N}_]*)(\\.)([\\p{L}_][\\p{L}\\p{N}_]*)",
+          "captures": {
+            "1": {
+              "name": "variable.other.dicto"
+            },
+            "2": {
+              "name": "punctuation.accessor.dicto"
+            },
+            "3": {
+              "name": "variable.other.property.dicto"
+            }
+          }
+        }
+      ]
+    }
+  }
+}

@@ -1,0 +1,87 @@
+name: Release
+
+# Ein Tag wie `v0.5.0` baut fertige Programme für Linux, macOS und Windows
+# und hängt sie zusammen mit der VS-Code-Erweiterung an ein GitHub-Release.
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  build:
+    name: ${{ matrix.target }}
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - { os: ubuntu-latest, target: x86_64-unknown-linux-gnu, archive: tar.gz }
+          - { os: ubuntu-latest, target: aarch64-unknown-linux-gnu, archive: tar.gz, cross: true }
+          - { os: macos-latest, target: aarch64-apple-darwin, archive: tar.gz }
+          - { os: macos-13, target: x86_64-apple-darwin, archive: tar.gz }
+          - { os: windows-latest, target: x86_64-pc-windows-msvc, archive: zip }
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: ${{ matrix.target }}
+      - name: Cross-Compiler (ARM-Linux)
+        if: matrix.cross
+        run: |
+          sudo apt-get update && sudo apt-get install -y gcc-aarch64-linux-gnu
+          echo "CARGO_TARGET_AARCH64_UNKNOWN_LINUX_GNU_LINKER=aarch64-linux-gnu-gcc" >> "$GITHUB_ENV"
+      - name: Bauen
+        run: cargo build --release --locked --target ${{ matrix.target }}
+      - name: Packen (Linux/macOS)
+        if: matrix.archive == 'tar.gz'
+        run: |
+          name=dicto-${{ github.ref_name }}-${{ matrix.target }}
+          mkdir "$name" && cp target/${{ matrix.target }}/release/dicto README.md LICENSE-MIT LICENSE-APACHE "$name/"
+          tar czf "$name.tar.gz" "$name"
+      - name: Packen (Windows)
+        if: matrix.archive == 'zip'
+        shell: pwsh
+        run: |
+          $name = "dicto-${{ github.ref_name }}-${{ matrix.target }}"
+          New-Item -ItemType Directory $name | Out-Null
+          Copy-Item target/${{ matrix.target }}/release/dicto.exe, README.md, LICENSE-MIT, LICENSE-APACHE $name
+          Compress-Archive $name "$name.zip"
+      - uses: actions/upload-artifact@v4
+        with:
+          name: ${{ matrix.target }}
+          path: dicto-*.*
+
+  vscode:
+    name: VS-Code-Erweiterung
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - run: npm install --omit=dev --no-audit --no-fund
+        working-directory: editors/vscode
+      - run: npx --yes @vscode/vsce package -o dicto-lang.vsix
+        working-directory: editors/vscode
+      - uses: actions/upload-artifact@v4
+        with:
+          name: vscode
+          path: editors/vscode/dicto-lang.vsix
+
+  release:
+    needs: [build, vscode]
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/download-artifact@v4
+        with:
+          path: dist
+          merge-multiple: true
+      - name: Release anlegen
+        uses: softprops/action-gh-release@v2
+        with:
+          files: dist/*
+          body_path: .github/RELEASE_NOTES.md
+          generate_release_notes: true

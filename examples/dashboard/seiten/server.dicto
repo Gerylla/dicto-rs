@@ -1,0 +1,24 @@
+screen "Server" with icon "🖥":
+    show heading "Server"
+    show "● Live – wird alle 5 Sekunden geprüft." in gray
+
+    show input called search with hint "Server suchen …"
+    show button "Jetzt prüfen"
+    when button is clicked:
+        reload checks
+        notify "Server geprüft ✓" in green
+
+    if checks is loading and checks is empty:
+        show "Prüfe Server …" in gray
+
+    show card:
+        title is "Antwortzeiten der letzten 5 Minuten (ms)"
+        show chart history where online with ms by name over checked
+
+    show grid:
+        for each site in checks where site.name contains search or site.url contains search sorted by site.name:
+            show server_card with site
+
+    show card:
+        title is "Details"
+        show table checks with name, url as "Adresse", status as "HTTP", ms as "Antwortzeit (ms)", problem as "Problem"

@@ -1,0 +1,47 @@
+screen "Übersicht" with icon "🏠":
+    show heading "Hallo 👋"
+    show "Stand: {current date}, {current time}" in gray
+
+    show grid:
+        show stat "Server online" with "{number of checks where online} / {number of checks}"
+        show stat "Offene Aufgaben" with number of todos where not done
+        show stat "Erledigt" with number of todos where done in green
+        show stat "Notizen" with number of notes
+
+    if number of checks where offline is greater than 0:
+        show card:
+            title is "⚠️ Nicht alles läuft"
+            for each site in checks where site is offline:
+                show "{site.name}: {site.problem}" in red
+
+    show grid:
+        show card:
+            title is "Server"
+            for each site in checks where not site.name contains "DNS" sorted by site.name:
+                show link site.name to page "Server/{site.name}"
+                show live with site
+        show card:
+            title is "Nächste Aufgaben"
+            if number of todos where not done is 0:
+                show "Alles erledigt 🎉" in gray
+            for each todo in todos where todo is not done:
+                show checkbox todo.text for todo.done
+        show card:
+            title is "🌐 DNS"
+            for each site in checks where site.name contains "DNS" sorted by site.name:
+                show link site.name to page "Server/{site.name}"
+                show live with site
+                if site is offline:
+                    show site.problem in red and small
+            show "Per TCP auf Port 53 geprüft." in gray and small
+        show card:
+            title is "Wetter in Wien"
+            if weather is loading and weather is empty:
+                show "Lade Wetter …" in gray
+            otherwise if weather is empty:
+                show "Gerade nicht verfügbar." in gray
+            otherwise:
+                show wetterlage with weather.current.weather_code
+                show "{weather.current.temperature_2m} °C" in big and bold
+                show "Gefühlt {weather.current.apparent_temperature} °C · Wind {weather.current.wind_speed_10m} km/h" in gray and small
+                show "Heute {weather.daily.temperature_2m_min} bis {weather.daily.temperature_2m_max} °C · Regenrisiko {weather.daily.precipitation_probability_max} %" in gray and small

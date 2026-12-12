@@ -1,0 +1,29 @@
+# Live-Wetter für Wien von Open-Meteo (kostenlos, ohne Schlüssel). Läuft über den Dicto-Server.
+api "wetter" is "https://api.open-meteo.com/v1/forecast?latitude=48.21&longitude=16.37&current=temperature_2m,apparent_temperature,weather_code,wind_speed_10m&daily=temperature_2m_max,temperature_2m_min,precipitation_probability_max&timezone=Europe%2FVienna&forecast_days=1"
+remember weather from api "wetter"
+
+every 15 minutes:
+    reload weather
+
+# WMO-Wettercode → Symbol und Text
+make wetterlage with code:
+    if code is 0:
+        show "☀️ Klar" in bold
+    otherwise if code is less than 3:
+        show "🌤️ Heiter" in bold
+    otherwise if code is 3:
+        show "☁️ Bedeckt" in bold
+    otherwise if code is less than 50:
+        show "🌫️ Nebel" in bold
+    otherwise if code is less than 60:
+        show "🌦️ Nieselregen" in bold
+    otherwise if code is less than 70:
+        show "🌧️ Regen" in bold
+    otherwise if code is less than 80:
+        show "❄️ Schnee" in bold
+    otherwise if code is less than 85:
+        show "🌦️ Regenschauer" in bold
+    otherwise if code is less than 90:
+        show "🌨️ Schneeschauer" in bold
+    otherwise:
+        show "⛈️ Gewitter" in bold

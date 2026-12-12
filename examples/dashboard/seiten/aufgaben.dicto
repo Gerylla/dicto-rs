@@ -1,0 +1,25 @@
+screen "Aufgaben" with icon "✅":
+    show heading "Aufgaben"
+
+    if todos is not empty:
+        show "{number of todos where done} von {number of todos} erledigt" in gray
+        show progress number of todos where done of number of todos in green
+
+    show input called new_todo with hint "Was ist zu tun?"
+    show button "Hinzufügen"
+    when button is clicked:
+        add to todos:
+            text is new_todo
+            done is false
+        clear new_todo
+
+    show card:
+        if todos is empty:
+            show "Noch keine Aufgaben – leg los!" in gray
+        for each todo in todos sorted by todo.done:
+            show checkbox todo.text for todo.done
+            show button "Löschen" in gray
+            when button is clicked:
+                confirm "„{todo.text}“ wirklich löschen?"
+                remove todo from todos
+                notify "Aufgabe gelöscht"

@@ -1,0 +1,23 @@
+screen "Notizen" with icon "📝":
+    show heading "Notizen"
+    show "Notizen werden auf dem Server gespeichert." in gray
+
+    show input called note with hint "Neue Notiz …"
+    show button "Speichern"
+    when button is clicked:
+        add to notes:
+            text is note
+        clear note
+        send notes to "notes.json"
+        notify "Notiz gespeichert ✓" in green
+
+    show card:
+        if notes is empty:
+            show "Noch keine Notizen." in gray
+        for each item in notes:
+            show item.text
+            show button "Löschen" in gray
+            when button is clicked:
+                confirm "Notiz wirklich löschen?"
+                remove item from notes
+                send notes to "notes.json"

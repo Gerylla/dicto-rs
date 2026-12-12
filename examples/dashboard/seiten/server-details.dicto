@@ -1,0 +1,31 @@
+# Detailseite für einen Server – erreichbar über „Details →“ oder einen Klick auf den Namen.
+# `{name}` in der Adresse ist auf der Seite als Variable `name` da.
+screen "Server/{name}":
+    show link "← Alle Server" to page "Server"
+
+    if checks is empty:
+        show "Lade …" in gray
+
+    for each site in checks where site.name is name:
+        show heading site.name
+        show site.url in gray
+
+        show grid:
+            if site is online:
+                show stat "Status" with "online" in green
+            otherwise:
+                show stat "Status" with "offline" in red
+            show stat "Antwortzeit" with "{site.ms} ms"
+            if site.status is empty:
+                show stat "Prüfung" with "TCP-Verbindung"
+            otherwise:
+                show stat "HTTP-Status" with site.status
+
+        if site is offline:
+            show card:
+                title is "⚠️ Problem"
+                show site.problem in red
+
+        show card:
+            title is "Antwortzeit der letzten 5 Minuten (ms)"
+            show chart history where name is name with ms over checked

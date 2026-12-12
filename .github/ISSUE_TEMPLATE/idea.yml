@@ -1,0 +1,16 @@
+name: Idea for the language
+description: Suggest a new command or a better way to write something
+labels: [idea]
+body:
+  - type: textarea
+    id: example
+    attributes:
+      label: How would it read?
+      description: Write the Dicto code you wish you could write.
+      render: text
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What would it be good for?

@@ -1,0 +1,18 @@
+page "Zähler"
+language "de"
+
+remember clicks as 0
+
+show heading "Zähler"
+show "Du hast {clicks} mal geklickt."
+
+show button "+1"
+when button is clicked:
+    increase clicks
+
+show button "Zurücksetzen" in gray
+when button "Zurücksetzen" is clicked:
+    set clicks to 0
+
+if clicks is greater than 4:
+    show "Okay, okay – du kannst klicken. 😄" in green

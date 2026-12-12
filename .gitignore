@@ -1,0 +1,7 @@
+/target
+dist/
+/data/
+playground/dicto.wasm
+*.vsix
+node_modules/
+*.zip

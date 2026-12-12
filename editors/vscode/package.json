@@ -1,0 +1,78 @@
+{
+  "name": "dicto-lang",
+  "displayName": "Dicto",
+  "description": "Dicto for VS Code – syntax highlighting, errors while you type and formatting.",
+  "version": "0.8.0",
+  "publisher": "geha",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/Gerylla/dicto-rs"
+  },
+  "engines": {
+    "vscode": "^1.82.0"
+  },
+  "categories": [
+    "Programming Languages",
+    "Formatters",
+    "Linters"
+  ],
+  "contributes": {
+    "languages": [
+      {
+        "id": "dicto",
+        "aliases": [
+          "Dicto",
+          "dicto"
+        ],
+        "extensions": [
+          ".dicto"
+        ],
+        "configuration": "./language-configuration.json"
+      }
+    ],
+    "grammars": [
+      {
+        "language": "dicto",
+        "scopeName": "source.dicto",
+        "path": "./syntaxes/dicto.tmLanguage.json"
+      }
+    ],
+    "configuration": {
+      "title": "Dicto",
+      "properties": {
+        "dicto.path": {
+          "type": "string",
+          "default": "dicto",
+          "markdownDescription": "Path to the `dicto` program (if it isn't on your `PATH`, e.g. `~/.cargo/bin/dicto`)."
+        },
+        "dicto.languageServer": {
+          "type": "boolean",
+          "default": true,
+          "markdownDescription": "Show errors while typing and format with `dicto lsp`."
+        }
+      }
+    },
+    "configurationDefaults": {
+      "[dicto]": {
+        "editor.defaultFormatter": "geha.dicto-lang",
+        "editor.tabSize": 4,
+        "editor.insertSpaces": true
+      }
+    }
+  },
+  "keywords": [
+    "dicto",
+    "language",
+    "syntax",
+    "web",
+    "lsp"
+  ],
+  "main": "./extension.js",
+  "activationEvents": [
+    "onLanguage:dicto"
+  ],
+  "dependencies": {
+    "vscode-languageclient": "^9.0.1"
+  }
+}

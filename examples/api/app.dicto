@@ -1,0 +1,73 @@
+# Beiträge aus einer echten Web-API: JSONPlaceholder, eine öffentliche Test-API.
+# Starten mit `dicto dev app.dicto` – APIs laufen über den Dicto-Server, nicht direkt aus dem Browser.
+# (JSONPlaceholder tut nur so, als würde es speichern – die Antworten sind trotzdem echt.)
+
+page "API-Beispiel"
+language "de"
+accent teal
+
+api "posts" is "https://jsonplaceholder.typicode.com/posts?userId={person}"
+api "post" is "https://jsonplaceholder.typicode.com/posts/{id}"
+api "new_post" is "https://jsonplaceholder.typicode.com/posts"
+
+# So sieht eine API mit Schlüssel aus. Der Schlüssel steht nur in der Umgebungsvariable
+# auf dem Server – der Browser bekommt ihn nie zu sehen:
+#
+#   api "weather" is "https://api.openweathermap.org/data/2.5/weather?q={city}&units=metric" with key from env "WEATHER_KEY" as query "appid"
+
+remember person as 1
+# Lädt neu, sobald sich `person` ändert.
+remember posts from api "posts"
+
+show heading "Beiträge"
+
+show grid:
+    show stat "Person" with person
+    show stat "Beiträge" with number of posts
+    show stat "Gemerkt" with number of posts where starred in orange
+
+show button "← Vorherige Person" in gray
+when button is clicked:
+    if person is greater than 1:
+        decrease person by 1
+show button "Nächste Person →"
+when button is clicked:
+    increase person by 1
+
+show card:
+    title is "Neuer Beitrag"
+    show input called new_title with hint "Titel"
+    show input called new_body with hint "Was gibt's Neues?"
+    show button "Veröffentlichen"
+    when button is clicked:
+        if new_title is empty:
+            notify "Bitte gib einen Titel ein." in orange
+        otherwise:
+            send to api "new_post" and remember answer as created:
+                title is new_title
+                body is new_body
+                userId is person
+            add created to posts
+            notify "Beitrag Nr. {created.id} angelegt" in green
+            clear new_title
+            clear new_body
+
+if posts is loading:
+    show "Lade Beiträge …" in gray
+otherwise:
+    for each post in posts:
+        show card:
+            title is post.title
+            show post.body in gray
+            if post.starred:
+                show badge "gemerkt" in orange
+            show button "⭐ Merken"
+            when button is clicked:
+                toggle post.starred
+                update post at api "post"
+            show button "Löschen" in red
+            when button is clicked:
+                confirm "Beitrag „{post.title}“ wirklich löschen?"
+                delete post at api "post"
+                remove post from posts
+                notify "Gelöscht"

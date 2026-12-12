@@ -1,0 +1,38 @@
+# Formular-Beispiel: Textfeld, E-Mail, Auswahl, Datum, Textbereich und Pflichtfelder.
+# Starten mit `dicto dev examples/formular.dicto`
+
+page "Anfrage stellen"
+language "de"
+accent teal
+
+remember anfragen as empty list
+
+show heading "Anfrage stellen"
+show "Felder mit Pflicht werden geprüft, bevor der Knopf etwas tut." in gray
+
+show card:
+    title is "Neue Anfrage"
+    show input called name with hint "Dein Name" required
+    show email called mail with hint "E-Mail-Adresse" required
+    show choice called projekt from "Website", "App", "Onlineshop", "Etwas anderes" with hint "Projekt wählen" required
+    show choice called prio from "niedrig", "mittel", "hoch"
+    show date called bis required
+    show text area called text with hint "Worum geht's? (Strg+Enter schickt ab)"
+    show button "Absenden"
+    when button is clicked:
+        add to anfragen:
+            name is name
+            mail is mail
+            projekt is projekt
+            prio is prio
+            bis is bis
+            text is text
+        notify "Danke, {name}! Anfrage gespeichert." in green
+        clear name
+        clear mail
+        clear text
+
+if anfragen is not empty:
+    show card:
+        title is "Eingegangene Anfragen ({number of anfragen})"
+        show table anfragen with name as "Name", projekt as "Projekt", prio as "Priorität", bis as "Bis", mail as "E-Mail"

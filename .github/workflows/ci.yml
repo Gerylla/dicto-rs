@@ -1,0 +1,52 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+env:
+  CARGO_TERM_COLOR: always
+
+jobs:
+  test:
+    name: Test (${{ matrix.os }})
+    runs-on: ${{ matrix.os }}
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest, macos-latest]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          components: clippy, rustfmt
+      - uses: Swatinem/rust-cache@v2
+      - name: Formatierung
+        run: cargo fmt --all --check
+      - name: Clippy
+        run: cargo clippy --all-targets -- -D warnings
+      - name: Tests
+        run: cargo test
+      - name: Beispiele prüfen
+        shell: bash
+        run: |
+          for f in examples/*.dicto examples/*/app.dicto; do cargo run -q -- check "$f"; done
+      - name: Beispiele formatiert
+        shell: bash
+        run: |
+          for f in examples/*.dicto examples/*/app.dicto; do cargo run -q -- fmt "$f" --check; done
+
+  wasm:
+    name: Playground-Compiler (WebAssembly)
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+      - uses: Swatinem/rust-cache@v2
+      - name: Bauen
+        run: cargo rustc --release --lib --target wasm32-unknown-unknown --no-default-features --crate-type cdylib
+      - name: Größe
+        run: ls -lh target/wasm32-unknown-unknown/release/dicto.wasm

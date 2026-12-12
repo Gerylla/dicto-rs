@@ -1,0 +1,49 @@
+# Server-Checks – der Dicto-Server prüft genau diese Adressen (keine anderen).
+# Bekannte Websites, damit das Beispiel überall funktioniert. Für eigene Server einfach die Adressen tauschen.
+check "https://www.google.com" as "Google"
+check "https://github.com" as "GitHub"
+check "https://www.wikipedia.org" as "Wikipedia"
+check "https://www.cloudflare.com" as "Cloudflare"
+
+# Dienste ohne Website (Datenbank, Gameserver, DNS …) prüft ein TCP-Check auf ihren Port.
+# Hier die öffentlichen DNS-Server von Cloudflare und Google auf Port 53.
+check "tcp://1.1.1.1:53" as "Cloudflare DNS"
+check "tcp://8.8.8.8:53" as "Google DNS"
+
+# Verlauf der Antwortzeiten für das Diagramm (die letzten 5 Minuten)
+remember history as empty list
+
+# Live: alle 5 Sekunden neu prüfen (passiert leise im Hintergrund) und den Verlauf mitschreiben
+every 5 seconds:
+    reload checks
+    add all checks to history, keeping the last 420
+
+# ── Bausteine für die Anzeige ────────────────────────────
+
+make status with site:
+    if site is online:
+        show badge "online" in green
+    otherwise:
+        show badge "offline" in red
+
+make server_card with site:
+    show card:
+        title is site.name
+        show status with site
+        show site.url in gray and small
+        if site is offline:
+            show site.problem in red and small
+        otherwise if site.ms is greater than 800:
+            show badge "langsam · {site.ms} ms" in orange
+        otherwise:
+            show badge "{site.ms} ms" in gray
+        show link "Details →" to page "Server/{site.name}"
+
+# Kompakt für die Übersicht: Antwortzeit live, rot wenn offline
+make live with site:
+    if site is offline:
+        show badge "offline" in red
+    otherwise if site.ms is greater than 800:
+        show badge "{site.ms} ms" in orange
+    otherwise:
+        show badge "{site.ms} ms" in green

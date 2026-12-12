@@ -1,0 +1,883 @@
+# The documentation pages of the website.
+# Every chapter is the detail page "Docs/{topic}", so each one has its own address: #/docs/lists
+
+remember basics as "Start", "Values", "Showing", "Forms", "Clicks", "Conditions", "Lists"
+remember building as "Components", "Pages", "Styles", "Data", "APIs", "Timers", "Dashboards", "Charts", "Checks"
+remember tooling as "Commands", "Editor", "Deploy", "Security", "Words"
+remember taps as 0
+remember queue as "Cleo", "Anna", "Ben"
+
+# The chapter list on the left; the open chapter is highlighted
+make doc_nav with here:
+    show "Basics" as "toc-group"
+    for each c in basics:
+        if c is here:
+            show link c to page "Docs/{c}" as "toc-on"
+        otherwise:
+            show link c to page "Docs/{c}" as "toc"
+    show "Building apps" as "toc-group"
+    for each c in building:
+        if c is here:
+            show link c to page "Docs/{c}" as "toc-on"
+        otherwise:
+            show link c to page "Docs/{c}" as "toc"
+    show "Tools" as "toc-group"
+    for each c in tooling:
+        if c is here:
+            show link c to page "Docs/{c}" as "toc-on"
+        otherwise:
+            show link c to page "Docs/{c}" as "toc"
+
+# ── Overview ──────────────────────────────────────────
+
+screen "Docs":
+    show "docs" as "kicker"
+    show heading "The Dicto guide." as "section"
+    show "Everything the language can do, one topic per page. Each example is a complete program: paste it into a file and run it." as "lede"
+
+    show "Basics" as "group"
+    show grid as "chapters":
+        show card as "chapter":
+            show link "Start here" to page "Docs/Start" as "chapter-title"
+            show "Your first app, how a file is read, splitting an app into files."
+        show card as "chapter":
+            show link "Values and variables" to page "Docs/Values" as "chapter-title"
+            show "Numbers, texts, lists, placeholders and values that survive a reload."
+        show card as "chapter":
+            show link "Showing things" to page "Docs/Showing" as "chapter-title"
+            show "Text, buttons, links, images, cards, grids and code blocks."
+        show card as "chapter":
+            show link "Forms" to page "Docs/Forms" as "chapter-title"
+            show "Text fields, dates, emails, choices and required fields."
+        show card as "chapter":
+            show link "Reacting to clicks" to page "Docs/Clicks" as "chapter-title"
+            show "Every action a button can run."
+        show card as "chapter":
+            show link "Conditions" to page "Docs/Conditions" as "chapter-title"
+            show "Comparisons, combined conditions and properties."
+        show card as "chapter":
+            show link "Lists" to page "Docs/Lists" as "chapter-title"
+            show "Fixed lists, reading and changing entries, sorting, sums."
+
+    show "Building apps" as "group"
+    show grid as "chapters":
+        show card as "chapter":
+            show link "Components" to page "Docs/Components" as "chapter-title"
+            show "Describe a piece of page once, use it everywhere."
+        show card as "chapter":
+            show link "Pages" to page "Docs/Pages" as "chapter-title"
+            show "Navigation, addresses and one detail page per entry."
+        show card as "chapter":
+            show link "Colors and themes" to page "Docs/Styles" as "chapter-title"
+            show "Built in colors, and your own stylesheet."
+        show card as "chapter":
+            show link "Loading and saving" to page "Docs/Data" as "chapter-title"
+            show "JSON files, sending data and where it ends up."
+        show card as "chapter":
+            show link "APIs" to page "Docs/APIs" as "chapter-title"
+            show "Web services with keys that never reach the browser."
+        show card as "chapter":
+            show link "Timers" to page "Docs/Timers" as "chapter-title"
+            show "Run actions every few seconds, minutes or hours."
+        show card as "chapter":
+            show link "Dashboards" to page "Docs/Dashboards" as "chapter-title"
+            show "Key figures, badges, progress bars and tables."
+        show card as "chapter":
+            show link "Charts" to page "Docs/Charts" as "chapter-title"
+            show "Line and bar charts that follow your data live."
+        show card as "chapter":
+            show link "Server checks" to page "Docs/Checks" as "chapter-title"
+            show "Is the website up? How fast does it answer?"
+
+    show "Tools" as "group"
+    show grid as "chapters":
+        show card as "chapter":
+            show link "The command line" to page "Docs/Commands" as "chapter-title"
+            show "new, dev, build, serve, check, fmt and lsp."
+        show card as "chapter":
+            show link "Your editor" to page "Docs/Editor" as "chapter-title"
+            show "Errors while you type and formatting, in VS Code and beyond."
+        show card as "chapter":
+            show link "Going live" to page "Docs/Deploy" as "chapter-title"
+            show "Static hosting, the production server, login and Docker."
+        show card as "chapter":
+            show link "Security" to page "Docs/Security" as "chapter-title"
+            show "What Dicto does for you, and where its limits are."
+        show card as "chapter":
+            show link "Reserved words" to page "Docs/Words" as "chapter-title"
+            show "Words you can't use as names."
+
+    show "This website is a Dicto app too. The documentation lives in docs.dicto." as "footer"
+
+# ── Chapters ──────────────────────────────────────────
+
+screen "Docs/{topic}":
+    show grid as "docs":
+        show card as "toc-panel":
+            show link "All chapters" to page "Docs" as "toc-back"
+            show doc_nav with topic
+
+        show card as "doc":
+            if topic is "Start":
+                show "Basics" as "doc-kicker"
+                show heading "Start here" as "doc-title"
+                show "A Dicto app is a text file ending in `.dicto`. Each line starts with a command, and the compiler turns the whole file into a single web page." as "doc-lead"
+
+                show heading "Your first app" as "doc-h2"
+                show code:
+                    page "Counter"
+
+                    remember taps as 0
+
+                    show "You tapped {taps} times."
+                    show button "+1"
+                    when button is clicked:
+                        increase taps
+                show card as "try":
+                    title is "this program, running"
+                    show "You tapped {taps} times."
+                    show button "+1"
+                    when button is clicked:
+                        increase taps
+                show "Save it as `app.dicto` and run `dicto dev` in the same folder. The page opens on localhost:3000 and reloads whenever you save."
+
+                show heading "How a file is read" as "doc-h2"
+                show "Every line starts with a command: `show`, `remember`, `when` and so on." as "ref"
+                show "A line that ends with a colon opens a block. Everything indented below it belongs to that block. Four spaces per level are the convention." as "ref"
+                show "`#` starts a comment. The rest of the line is ignored." as "ref"
+                show "Keywords ignore case, so `Show` and `show` mean the same. Names of variables, fields and components keep their case." as "ref"
+
+                show heading "The top of the file" as "doc-h2"
+                show code:
+                    page "My app"
+                    language "en"
+                    accent teal
+                    navigation left
+                show "`page` sets the title in the browser tab." as "ref"
+                show "`language` sets the language of the page and of the texts Dicto writes for you, such as yes and no or loading errors. Without it, the visitor's browser language decides." as "ref"
+                show "`accent` picks the main color: indigo, blue, teal, green, orange, red, pink, purple or gray." as "ref"
+                show "`navigation left` shows the pages in a sidebar. By default they sit in a bar at the top." as "ref"
+                show "Every app comes with a light and a dark look. It follows the system setting, and visitors can switch it."
+
+                show heading "Several files" as "doc-h2"
+                show "A larger app can be split into files. `use` includes another file. The path is relative to the current file, and the ending `.dicto` is optional."
+                show code:
+                    page "Shop"
+                    navigation left
+
+                    use "products"
+                    use "pages/start"
+                    use "pages/cart"
+                show "Files are read in the order of their `use` lines, each one only once. Pages appear in the navigation in that order." as "ref"
+                show "Included files must lie inside the project folder. They can use everything the other files define." as "ref"
+                show "Errors point to the right file and line, and `dicto dev` reloads when any of the files changes." as "ref"
+
+                show link "Next: Values and variables →" to page "Docs/Values" as "pager"
+
+            otherwise if topic is "Values":
+                show "Basics" as "doc-kicker"
+                show heading "Values and variables" as "doc-title"
+                show "Everything an app knows lives in variables. You create them at the top of the file, and clicks, timers and loaded data change them." as "doc-lead"
+
+                show heading "Remembering things" as "doc-h2"
+                show code:
+                    remember count as 0
+                    remember name as ""
+                    remember dark as false
+                    remember todos as empty list
+                    remember meals as "Veggie", "Fish", "Surprise me"
+                    keep notes as empty list
+                show "`remember` creates a variable that lives as long as the page is open." as "ref"
+                show "`keep` works the same way but stores the value in the browser. After a reload it is still there." as "ref"
+                show "Input fields and checkboxes create their variable themselves: `show input called name` needs no `remember` line." as "ref"
+                show "All `remember` and `keep` lines stand at the top level, without indentation." as "ref"
+
+                show heading "Kinds of values" as "doc-h2"
+                show "Numbers: `0`, `42`, `3.5`" as "ref"
+                show "Texts: `\"Hello\"`. German quotes like „Hallo“ work as well." as "ref"
+                show "Yes and no: `true` and `false`, or `yes` and `no`." as "ref"
+                show "Empty: `empty list` for a list, `nothing` for an empty text." as "ref"
+                show "Lists: `\"Veggie\", \"Fish\"` or `2, 3, 5` after `remember … as`." as "ref"
+                show "Fields: `todo.done` and `server.name` read a field of an entry." as "ref"
+                show "Counting: `number of todos`, or with a condition, `number of todos where done`." as "ref"
+                show "Entries: `first of meals`, `last of meals`, `item 2 of meals`." as "ref"
+                show "Sums: `total of prices`, `total hours of projects`, `average ms of checks`, `highest score of players`." as "ref"
+                show "Date and time: `current time` and `current date` stay up to date on their own." as "ref"
+                show "Arithmetic: `price * 2`, `a + b`, `(a + b) / 2`. A plus between two texts joins them." as "ref"
+
+                show heading "Placeholders in texts" as "doc-h2"
+                show "Anything in curly braces inside a text is calculated and inserted."
+                show code:
+                    show "Hello {name}, you have {number of todos} tasks."
+                    show "Total: {price * amount} €"
+                    show "{number of todos where done} of {number of todos} done"
+                show "To get a brace into the text itself, write it twice: `{{{{` gives `{{`."
+                show "Yes and no values are shown as yes and no, or ja and nein in a German app."
+
+                show link "Next: Showing things →" to page "Docs/Showing" as "pager"
+
+            otherwise if topic is "Showing":
+                show "Basics" as "doc-kicker"
+                show heading "Showing things" as "doc-title"
+                show "`show` puts something on the page. What you see follows the variables: when a value changes, the page changes with it, without any extra code." as "doc-lead"
+
+                show heading "Text and headings" as "doc-h2"
+                show code:
+                    show heading "Welcome"
+                    show "Plain text, as a paragraph."
+                    show count
+                    show "Run `dicto dev` to start."
+                show "Backticks inside a text mark a piece of code, as in the last line."
+
+                show heading "Elements" as "doc-h2"
+                show "`show button \"Save\"` draws a button. What it does is described under Reacting to clicks." as "ref"
+                show "`show input called name with hint \"Your name\"` is a text field. Whatever is typed lands in `name`." as "ref"
+                show "`show checkbox \"Dark mode\" called dark` is a checkbox. `dark` becomes true or false." as "ref"
+                show "`show checkbox todo.text for todo.done` binds a checkbox to a field of a list entry." as "ref"
+                show "`show link \"Docs\" to \"https://example.com\"` is a link. With `to page \"Settings\"` it leads to a page of the app." as "ref"
+                show "`show image \"logo.png\"` shows an image." as "ref"
+                show "`show code:` shows the indented lines below exactly as written, with a copy button." as "ref"
+                show "`show status with server` places a component of your own." as "ref"
+
+                show heading "Cards and grids" as "doc-h2"
+                show code:
+                    show card:
+                        title is "Today"
+                        show "3 tasks left"
+
+                    show grid:
+                        show card:
+                            title is "Left"
+                        show card:
+                            title is "Right"
+                show "A card groups its content under an optional title. A grid places its children in columns that adapt to the width of the screen."
+
+                show heading "Rows" as "doc-h2"
+                show "Input fields, buttons, checkboxes and links that follow each other share a row. Pressing Enter in an input field presses the next button."
+                show "Links and images only accept web addresses, relative paths, `mailto:` and `tel:` (links) and embedded pictures. Anything else, like `javascript:`, is blocked."
+
+                show link "Next: Forms →" to page "Docs/Forms" as "pager"
+
+            otherwise if topic is "Forms":
+                show "Basics" as "doc-kicker"
+                show heading "Forms" as "doc-title"
+                show "Forms collect input and check it before anything happens." as "doc-lead"
+
+                show code:
+                    keep guests as empty list
+                    remember meals as "Veggie", "Fish", "Surprise me"
+
+                    show card:
+                        title is "Sign up"
+                        show input called guest with hint "Your name" required
+                        show email called mail with hint "you@example.com" required
+                        show date called day
+                        show choice called meal from meals
+                        show text area called note with hint "Anything else?"
+                        show button "Count me in"
+                        when button is clicked:
+                            add to guests:
+                                name is guest
+                                meal is meal
+                                day is day
+                            clear guest
+
+                show heading "Field types" as "doc-h2"
+                show "`show input called x` is a single line of text." as "ref"
+                show "`show text area called x` takes several lines. Ctrl+Enter presses the next button." as "ref"
+                show "`show date called x` opens a date picker. The value looks like `2026-12-24`." as "ref"
+                show "`show email called x` only lets a button run once the address looks valid." as "ref"
+                show "`show choice called x from \"a\", \"b\"` is a dropdown. The options can also come from a list: `from meals`." as "ref"
+
+                show heading "Hints and required fields" as "doc-h2"
+                show "`with hint \"…\"` shows a grey hint in the empty field. In a choice, the hint becomes an empty first option." as "ref"
+                show "Without a hint, a choice starts with its first option selected." as "ref"
+                show "`required` means the field has to be filled in." as "ref"
+                show "Before a button runs its actions, it checks the required fields of its own card. Buttons outside any card check the fields outside any card. Missing fields get a red outline, the first one receives the focus, and a short notice names what is missing."
+                show card as "try":
+                    title is "try it: leave a field empty"
+                    show input called demo_name with hint "Your name" required
+                    show email called demo_mail with hint "you@example.com" required
+                    show button "Check"
+                    when button is clicked:
+                        notify "All good, {demo_name}." in green
+                        clear demo_name
+                        clear demo_mail
+
+                show link "Next: Reacting to clicks →" to page "Docs/Clicks" as "pager"
+
+            otherwise if topic is "Clicks":
+                show "Basics" as "doc-kicker"
+                show heading "Reacting to clicks" as "doc-title"
+                show "`when button is clicked:` describes what a button does. Inside the block you change values, and the page follows." as "doc-lead"
+
+                show code:
+                    show button "+1"
+                    when button is clicked:
+                        increase count
+
+                    show button "Reset"
+                    when button is clicked:
+                        set count to 0
+                show "A `when` block belongs to the last button above it in the same block. When several buttons stand together, name the one you mean: `when button \"Reset\" is clicked:`."
+
+                show heading "Actions" as "doc-h2"
+                show "`set count to 5` sets a value." as "ref"
+                show "`increase count` and `decrease count by 2` change a number. Without `by`, the step is 1." as "ref"
+                show "`toggle dark` turns yes into no and back." as "ref"
+                show "`clear name` empties a value. A text becomes empty, a number 0, a list empty." as "ref"
+                show "`add new_todo to todos` adds to a list. Empty texts are ignored." as "ref"
+                show "`add to todos:` followed by indented `field is value` lines adds an entry with several fields." as "ref"
+                show "`remove todo from todos` removes an entry. The Lists chapter has every way to add, remove and reorder." as "ref"
+                show "`sort todos by text`, `reverse todos` and `shuffle todos` reorder a list." as "ref"
+                show "`reload servers` loads data again." as "ref"
+                show "`send`, `update` and `delete` talk to a server. See Loading and saving and APIs." as "ref"
+                show "`go to \"Settings\"` switches to a page, `go back` returns." as "ref"
+                show "`notify \"Saved\" in green` shows a short message in the corner." as "ref"
+                show "`confirm \"Really delete?\"` asks first. If the answer is Cancel, nothing after it runs." as "ref"
+                show "`if` and `otherwise` decide inside a `when` block too." as "ref"
+
+                show heading "Changing entries" as "doc-h2"
+                show "Fields of list entries can be changed directly: `toggle todo.done`, `set item.count to 0`. The variable of a `for each` and the value of a component can't be replaced as a whole."
+
+                show link "Next: Conditions →" to page "Docs/Conditions" as "pager"
+
+            otherwise if topic is "Conditions":
+                show "Basics" as "doc-kicker"
+                show heading "Conditions" as "doc-title"
+                show "`if` decides what is shown and what an action does." as "doc-lead"
+
+                show code:
+                    if count is greater than 5:
+                        show "That's a lot"
+                    otherwise if count is 0:
+                        show "Nothing yet"
+                    otherwise:
+                        show "{count}"
+
+                show heading "Comparisons" as "doc-h2"
+                show "`a is b` and `a is not b` compare. Texts ignore case." as "ref"
+                show "`a is greater than b` and `a is less than b`. The words bigger, more, smaller and fewer work too." as "ref"
+                show "`a is above b` and `a is below b` say the same in fewer words." as "ref"
+                show "`a is at least b` and `a is at most b` include the value itself." as "ref"
+                show "`a > b`, `a < b`, `a >= b`, `a <= b`, `a == b` and `a != b` are the short forms." as "ref"
+                show "`x is empty` is true for an empty text, an empty list and nothing." as "ref"
+                show "`text contains part` searches a text and ignores case. On a list it asks whether the list holds the element." as "ref"
+                show "`servers is loading` is true while data is on its way." as "ref"
+                show "`a and b`, `a or b` and `not a` combine conditions." as "ref"
+
+                show heading "Properties" as "doc-h2"
+                show "`server is online` is true when `server.online` is true, or when the field status, state or type holds the text online. If you have a variable called online, it is an ordinary comparison instead."
+                show "`if` works among `show` lines as well as inside `when`."
+
+                show link "Next: Lists →" to page "Docs/Lists" as "pager"
+
+            otherwise if topic is "Lists":
+                show "Basics" as "doc-kicker"
+                show heading "Lists" as "doc-title"
+                show "A list holds many values: texts, numbers or entries with fields." as "doc-lead"
+
+                show heading "Fixed lists" as "doc-h2"
+                show "Separate the entries with commas:"
+                show code:
+                    remember meals as "Veggie", "Fish", "Surprise me"
+
+                    show choice called pick from meals
+                    show "You picked {pick}."
+                show card as "try":
+                    title is "this program, running"
+                    show choice called pick from meals
+                    show "You picked {pick}."
+                show "It is an ordinary list: `add \"Pasta\" to meals` adds to it, `meals contains \"Fish\"` checks it, `number of meals` counts it."
+
+                show heading "Reading entries" as "doc-h2"
+                show "Positions count from 1. A position that doesn't exist gives nothing."
+                show "`first of meals` and `last of meals` give the first and the last entry. `the first item of meals` means the same." as "ref"
+                show "`item 2 of meals` gives the second entry." as "ref"
+                show "`number of meals` counts the entries, `meals contains \"Fish\"` asks whether a value is there." as "ref"
+                show "`total of prices` adds up a list of numbers. `total hours of projects` adds up one field of every entry. `sum` works as well." as "ref"
+                show "`average of prices`, `highest of prices` and `lowest of prices` work the same way, also with a field: `average ms of checks`." as "ref"
+                show code:
+                    show "{number of todos} tasks, {total hours of todos} hours"
+                    show "Next up: {first of todos}"
+
+                show heading "Changing a list" as "doc-h2"
+                show "These actions go inside `when`, like every change."
+                show "`add \"Pasta\" to meals` adds at the end, `add \"Soup\" to the front of meals` at the start." as "ref"
+                show "`add \"Soup\" to meals before item 2` adds at position 2. Everything after it moves back." as "ref"
+                show "`set item 2 of meals to \"Soup\"` replaces the second entry." as "ref"
+                show "`remove \"Fish\" from meals` removes the first matching entry, `remove all \"Fish\" from meals` every one." as "ref"
+                show "`remove item 2 from meals`, `remove the first from meals` and `remove the last from meals` remove by position." as "ref"
+                show "`remove all todos where done` removes every entry with that property. `where not done` and `where room is \"Kitchen\"` work too." as "ref"
+                show "`sort meals` sorts the list itself, `sort meals descending` the other way round, `sort todos by text` by a field." as "ref"
+                show "`reverse meals` turns the order around, `shuffle cards` mixes it." as "ref"
+                show "`clear meals` empties the list." as "ref"
+                show card as "try":
+                    title is "try it"
+                    for each person in queue:
+                        show person
+                    if queue is empty:
+                        show "The queue is empty." in gray
+                    otherwise:
+                        show "{number of queue} in the queue. First: {first of queue}. Last: {last of queue}." in gray
+                    show button "Sort"
+                    when button is clicked:
+                        sort queue
+                    show button "Reverse"
+                    when button is clicked:
+                        reverse queue
+                    show button "Shuffle"
+                    when button is clicked:
+                        shuffle queue
+                    show button "Remove the first"
+                    when button is clicked:
+                        remove the first from queue
+                    show input called newcomer with hint "A name"
+                    show button "Add to the front"
+                    when button is clicked:
+                        add newcomer to the front of queue
+                        clear newcomer
+                    show button "Add at the end"
+                    when button is clicked:
+                        add newcomer to queue
+                        clear newcomer
+                show code:
+                    remember queue as "Cleo", "Anna", "Ben"
+
+                    for each person in queue:
+                        show person
+                    show "{number of queue} in the queue. First: {first of queue}."
+
+                    show button "Sort"
+                    when button is clicked:
+                        sort queue
+                    show button "Shuffle"
+                    when button is clicked:
+                        shuffle queue
+                    show button "Remove the first"
+                    when button is clicked:
+                        remove the first from queue
+
+                show heading "Going through a list" as "doc-h2"
+                show code:
+                    for each todo in todos:
+                        show checkbox todo.text for todo.done
+                show "The lines inside `for each` are repeated once per entry. When they are only texts, buttons, checkboxes and links, they share a row."
+
+                show heading "Filter and sort" as "doc-h2"
+                show code:
+                    for each todo in todos where not done:
+                        show todo.text
+
+                    for each server in servers where server is offline sorted by server.name:
+                        show server.name
+
+                    for each score in scores sorted by score.points descending:
+                        show score.points
+                show "Numbers sort by size, texts alphabetically with a2 before a10, and no comes before yes."
+
+                show heading "Entries with fields" as "doc-h2"
+                show code:
+                    show button "Add"
+                    when button is clicked:
+                        add to todos:
+                            text is new_todo
+                            done is false
+                show "`add all xs to list` adds every entry of another list. With `…, keeping the last 300` the oldest entries drop out, so a list doesn't grow forever."
+
+                show link "Next: Components →" to page "Docs/Components" as "pager"
+
+            otherwise if topic is "Components":
+                show "Building apps" as "doc-kicker"
+                show heading "Components" as "doc-title"
+                show "A component is a piece of page you describe once and place as often as you like." as "doc-lead"
+
+                show code:
+                    make status with server:
+                        if server is online:
+                            show "running" in green
+                        otherwise:
+                            show "down" in red
+
+                    for each server in servers:
+                        show server.name
+                        show status with server
+                show "`make name:` defines a component without a value, `make name with value:` one that receives a value." as "ref"
+                show "`show name` or `show name with x` places it." as "ref"
+                show "Inside, a component sees its own value and the variables from `remember` and `keep`." as "ref"
+                show "Components can stand anywhere in the file and can use other components." as "ref"
+                show "The chapter list on the left of this page is a component that gets the open chapter as its value."
+
+                show link "Next: Pages →" to page "Docs/Pages" as "pager"
+
+            otherwise if topic is "Pages":
+                show "Building apps" as "doc-kicker"
+                show heading "Pages" as "doc-title"
+                show "With two or more `screen` blocks, the app gets a navigation." as "doc-lead"
+
+                show code:
+                    show heading "My app"
+
+                    screen "Start":
+                        show "Welcome"
+                        show button "Settings"
+                        when button is clicked:
+                            go to "Settings"
+
+                    screen "Settings":
+                        show checkbox "Dark mode" called dark
+                show "Lines outside any `screen` appear on every page, like the heading here." as "ref"
+                show "Every page has its own address, such as `#/settings`. The back button of the browser works, and umlauts become ae, oe and ue." as "ref"
+                show "The first page opens by default. In `go to`, page names ignore case." as "ref"
+
+                show heading "Detail pages" as "doc-h2"
+                show "A page with a placeholder in its name exists once per value, for example one page per product:"
+                show code:
+                    screen "Products":
+                        for each product in products:
+                            show link product.name to page "Products/{product.name}"
+
+                    screen "Products/{name}":
+                        show link "← All products" to page "Products"
+                        for each product in products where product.name is name:
+                            show heading product.name
+                            show product.price
+                show "On the page, the placeholder is a variable, here `name`." as "ref"
+                show "The address is `#/products/Teapot`, so it can be bookmarked and shared." as "ref"
+                show "Detail pages stay out of the navigation. While one is open, its main page stays highlighted." as "ref"
+                show "Get there with `show link … to page \"Products/{{product.name}}\"` or with `go to`." as "ref"
+                show "These docs are built the same way: every chapter is the page `Docs/{{topic}}`."
+
+                show link "Next: Colors and themes →" to page "Docs/Styles" as "pager"
+
+            otherwise if topic is "Styles":
+                show "Building apps" as "doc-kicker"
+                show heading "Colors and themes" as "doc-title"
+                show "Add `in …` to texts, headings and buttons for color and emphasis. For a complete look of your own, bring a stylesheet." as "doc-lead"
+
+                show code:
+                    show "Saved" in green
+                    show "Error" in red and bold
+                    show "Note" in gray, small
+                    show button "Delete" in red
+                    show link "Get started" to page "Start" as button
+                show "Colors: green, red, blue, orange, gray, purple, yellow, pink." as "ref"
+                show "Styles: bold, italic, small, big, crossed." as "ref"
+                show "`as button` makes a link look like a button." as "ref"
+
+                show heading "Your own theme" as "doc-h2"
+                show code:
+                    theme "site.css"
+
+                    show heading "Hello." as "hero"
+                    show card as "pricing":
+                        title is "Pro"
+                show "`theme \"site.css\"` builds your stylesheet into the page. The Content Security Policy allows it by its hash, so no inline styles have to be allowed." as "ref"
+                show "`as \"hero\"` adds the CSS class `is-hero`. It works on texts, headings, buttons, links, cards, grids and code blocks. Names use lowercase letters, digits and `-`." as "ref"
+                show "The built in colors are CSS variables such as `--bg`, `--surface`, `--ink`, `--muted` and `--accent`. Override them in your theme." as "ref"
+                show "Fonts and images next to the stylesheet are served by `dicto dev` and copied by `dicto build`. Saving the stylesheet reloads the page." as "ref"
+                show "This website is the example: a few `.dicto` files and one stylesheet, `site.css`."
+
+                show link "Next: Loading and saving →" to page "Docs/Data" as "pager"
+
+            otherwise if topic is "Data":
+                show "Building apps" as "doc-kicker"
+                show heading "Loading and saving" as "doc-title"
+                show "Data comes in as JSON and goes out as JSON." as "doc-lead"
+
+                show code:
+                    remember notes from "notes.json"
+
+                    show button "Save"
+                    when button is clicked:
+                        send notes to "notes.json"
+                show "`remember notes from \"notes.json\"` loads JSON when the app starts. Until it arrives, the value is an empty list." as "ref"
+                show "An address may contain placeholders: `remember weather from \"data/{{city}}.json\"` loads again whenever `city` changes." as "ref"
+                show "`send notes to \"notes.json\"` sends a value with POST. `update note at \"…\"` uses PUT." as "ref"
+                show "Actions after a request wait for its answer. If it fails, they are skipped and a notice at the top of the app explains why." as "ref"
+
+                show heading "Where the data ends up" as "doc-h2"
+                show "While you develop with `dicto dev`, `send` writes straight into the JSON file next to your `.dicto` file." as "ref"
+                show "In production, `dicto serve` keeps the data in its data folder, but only for addresses that appear literally in a `send … to` or `update … at` of your app." as "ref"
+                show "A static host has no server of its own. There you need an endpoint that accepts POST." as "ref"
+
+                show link "Next: APIs →" to page "Docs/APIs" as "pager"
+
+            otherwise if topic is "APIs":
+                show "Building apps" as "doc-kicker"
+                show heading "APIs" as "doc-title"
+                show "Web services are reached through the Dicto server. The address and the key stay there. The browser only ever knows the name you gave the API." as "doc-lead"
+
+                show code:
+                    api "todos" is "https://api.example.com/todos?user={user}" with key from env "TODO_KEY"
+                    api "todo" is "https://api.example.com/todos/{id}" with key from env "TODO_KEY"
+
+                    remember user as 1
+                    remember todos from api "todos"
+
+                    for each todo in todos:
+                        show checkbox todo.title for todo.done
+                        show button "Save"
+                        when button is clicked:
+                            update todo at api "todo"
+                        show button "Delete"
+                        when button is clicked:
+                            confirm "Really delete?"
+                            delete todo at api "todo"
+                            remove todo from todos
+
+                    show input called new_title with hint "Title"
+                    show button "New"
+                    when button is clicked:
+                        send to api "todos" and remember answer as created:
+                            title is new_title
+                            done is false
+                        add created to todos
+
+                show heading "Declaring an API" as "doc-h2"
+                show "`api \"name\" is \"https://…\"` stands at the top of the file." as "ref"
+                show "`{{city}}` is a placeholder. It is only allowed after the host, so nobody can send the request somewhere else." as "ref"
+                show "`with key from env \"NAME\"` reads the key from an environment variable on the server and sends it as `Authorization: Bearer …`." as "ref"
+                show "`… as header \"X-Api-Key\"` sends it in a header of its own, `… as query \"appid\"` as a query parameter." as "ref"
+
+                show heading "Using it" as "doc-h2"
+                show "`remember x from api \"name\"` uses GET. Placeholders come from variables of the same name, and the data loads again when they change." as "ref"
+                show "`send value to api \"name\"` uses POST, `update value at api \"name\"` PUT, `delete value at api \"name\"` DELETE. Placeholders come from the fields of the entry, for example `{{id}}` from `todo.id`, otherwise from variables." as "ref"
+                show "`… and remember answer as x` keeps the answer of the API in `x`." as "ref"
+                show "`send`, `update` and `delete` also take a block of fields, as `send to api \"todos\":` does above." as "ref"
+
+                show heading "When something fails" as "doc-h2"
+                show "Without a connection, or when the API answers with an error, a notice appears at the top of the app and the remaining actions of that click are skipped. That is why `remove todo from todos` above only happens once the API has confirmed the delete. While a placeholder is empty, nothing is loaded."
+                show "APIs need `dicto dev` or `dicto serve`. A static build has no server, so it reports that one is missing."
+
+                show link "Next: Timers →" to page "Docs/Timers" as "pager"
+
+            otherwise if topic is "Timers":
+                show "Building apps" as "doc-kicker"
+                show heading "Timers" as "doc-title"
+                show "`every` runs its block again and again while the page is open." as "doc-lead"
+
+                show code:
+                    every 30 seconds:
+                        reload servers
+
+                    every minute:
+                        increase uptime
+
+                    every 10 minutes:
+                        reload weather
+                show "Units are seconds, minutes and hours, singular or plural." as "ref"
+                show "The shortest interval is one second." as "ref"
+                show "Data reloaded by a timer arrives quietly in the background, without the loading bar." as "ref"
+
+                show link "Next: Dashboards →" to page "Docs/Dashboards" as "pager"
+
+            otherwise if topic is "Dashboards":
+                show "Building apps" as "doc-kicker"
+                show heading "Dashboards" as "doc-title"
+                show "Key figures, labels and tables for pages that are mostly numbers." as "doc-lead"
+
+                show code:
+                    show grid:
+                        show stat "Open tasks" with number of todos where not done
+                        show stat "Done" with number of todos where done in green
+                        show stat "Total" with number of todos
+
+                    show badge "beta" in purple
+                    show progress done of total in green
+                    show table products with name, price as "Price", stock as "In stock"
+                show "`show stat \"Label\" with value` is a tile with a key figure." as "ref"
+                show "`show badge \"text\"` is a small colored label." as "ref"
+                show "`show progress value of max` is a progress bar with a percentage. Without `of`, the maximum is 100." as "ref"
+                show "`show table list with field, field as \"Label\"` is a table. Without `as`, the field name becomes the heading." as "ref"
+                show "`show grid:` places the tiles side by side and stacks them on narrow screens." as "ref"
+                show "With `navigation left` and an icon per page (`screen \"Orders\" with icon \"…\":`), the pages form a sidebar that turns into a compact bar on phones."
+
+                show link "Next: Charts →" to page "Docs/Charts" as "pager"
+
+            otherwise if topic is "Charts":
+                show "Building apps" as "doc-kicker"
+                show heading "Charts" as "doc-title"
+                show "A chart draws a number field of a list. When the list changes, the chart follows." as "doc-lead"
+
+                show code:
+                    show chart sales with amount over day
+                    show chart readings with value by room over time
+                    show chart readings where room is "Kitchen" with value
+                    show bar chart projects with hours by title in green
+                show "`show chart list with field` draws a line of a number field, in list order." as "ref"
+                show "`… by room` draws one line per value of `room`, with a legend showing the latest value." as "ref"
+                show "`… over day` takes the horizontal axis from a field. Times in milliseconds since 1970 are shown as clock times." as "ref"
+                show "`… where done`, `where not done` and `where room is \"Kitchen\"` only draw matching entries." as "ref"
+                show "`show bar chart list with field by label` draws bars labelled by a field." as "ref"
+                show "`… in green` sets the color. Otherwise the accent color and a matching palette are used." as "ref"
+
+                show heading "Collecting history" as "doc-h2"
+                show code:
+                    remember history as empty list
+
+                    every 5 seconds:
+                        reload readings
+                        add all readings to history, keeping the last 300
+
+                    show chart history with value by room over time
+                show "`add all` adds every entry of a list, and `keeping the last 300` stops the history from growing forever. Charts are drawn at their real width, so their labels stay readable in small cards."
+
+                show link "Next: Server checks →" to page "Docs/Checks" as "pager"
+
+            otherwise if topic is "Checks":
+                show "Building apps" as "doc-kicker"
+                show heading "Server checks" as "doc-title"
+                show "`check` asks whether an address answers, and how fast." as "doc-lead"
+
+                show code:
+                    check "https://example.com" as "Website"
+                    check "https://api.example.com" as "API"
+                    check "tcp://db.example.com:5432" as "Database"
+
+                    for each site in checks sorted by site.name:
+                        show site.name
+                        if site is online:
+                            show badge "{site.ms} ms" in green
+                        otherwise:
+                            show badge site.problem in red
+
+                    every 30 seconds:
+                        reload checks
+                show "Every `check` adds an entry to the list `checks` with the fields name, url, online, status, ms and problem." as "ref"
+                show "An address counts as online when it answers with a status below 500. `problem` says what went wrong, such as a timeout or a refused connection, in the language of the app." as "ref"
+                show "Services without a website, like databases or game servers, are checked with `tcp://host:port`. Online then means a connection could be opened, and `ms` is the time it took." as "ref"
+                show "Results are kept for 3 seconds. However many people watch, each address is asked at most once in that time." as "ref"
+                show "Only addresses written in the program are checked, never addresses sent by a visitor." as "ref"
+                show "Checks run on the server, so they need `dicto dev` or `dicto serve`." as "ref"
+
+                show link "Next: The command line →" to page "Docs/Commands" as "pager"
+
+            otherwise if topic is "Commands":
+                show "Tools" as "doc-kicker"
+                show heading "The command line" as "doc-title"
+                show "One program, `dicto`, does everything from the first file to production." as "doc-lead"
+
+                show code as "terminal":
+                    dicto new my-app          # a new folder with app.dicto
+                    dicto dev                 # develop with live reload on port 3000
+                    dicto build               # the finished page in dist/
+                    dicto serve               # production server on port 8080
+                    dicto check               # only look for errors
+                    dicto fmt                 # tidy indentation and blank lines
+                    dicto lsp                 # language server for editors
+                show "`dicto dev` takes `--port`. It reloads the browser when any `.dicto` file or the stylesheet changes." as "ref"
+                show "`dicto build` takes `--out` for another folder. Images, fonts and JSON files next to the app are copied along." as "ref"
+                show "`dicto serve` takes `--host`, `--port` and `--data` for the folder where saved data goes." as "ref"
+                show "`dicto fmt --check` changes nothing and fails when a file isn't formatted. Useful in CI." as "ref"
+                show "`--lang de` or `--lang en` sets the language of the messages. By default it follows the system." as "ref"
+                show "Every command takes the path to an app, `app.dicto` in the current folder by default." as "ref"
+
+                show heading "Errors" as "doc-h2"
+                show "Mistakes are reported with the file, the line, the reason and, where possible, a suggestion:"
+                show code as "terminal":
+                     × I don't know the command `shwo`. Did you mean `show`?
+                      ╭─[app.dicto:4:1]
+                    4 │ shwo button "+1"
+                      · ──┬─
+                      ·   ╰── did you mean `show`?
+
+                show link "Next: Your editor →" to page "Docs/Editor" as "pager"
+
+            otherwise if topic is "Editor":
+                show "Tools" as "doc-kicker"
+                show heading "Your editor" as "doc-title"
+                show "The VS Code extension shows errors while you type and formats your files. Other editors get the same through `dicto lsp`." as "doc-lead"
+
+                show heading "VS Code" as "doc-h2"
+                show "Download `dicto-lang.vsix` from the latest release and install it under Extensions, `…`, Install from VSIX." as "ref"
+                show "Errors appear as you type, across all files joined with `use`." as "ref"
+                show "Format Document (Shift+Alt+F) or format on save tidies indentation and blank lines." as "ref"
+                show "Highlighting for commands, texts and placeholders, `#` comments with Ctrl+/, indentation after a colon, and folding." as "ref"
+                show "If `dicto` isn't on your PATH, set `dicto.path` in the settings." as "ref"
+                show link "Releases →" to "https://github.com/Gerylla/dicto-rs/releases"
+
+                show heading "Other editors" as "doc-h2"
+                show "`dicto lsp` is a standard language server, so Neovim, Helix, Zed and other editors work as well. In Neovim:"
+                show code:
+                    vim.filetype.add({ extension = { dicto = "dicto" } })
+                    vim.api.nvim_create_autocmd("FileType", {
+                      pattern = "dicto",
+                      callback = function() vim.lsp.start({ name = "dicto", cmd = { "dicto", "lsp" } }) end,
+                    })
+
+                show link "Next: Going live →" to page "Docs/Deploy" as "pager"
+
+            otherwise if topic is "Deploy":
+                show "Tools" as "doc-kicker"
+                show heading "Going live" as "doc-title"
+                show "There are two ways to publish an app. Which one you need depends on whether it saves data." as "doc-lead"
+
+                show heading "A static page" as "doc-h2"
+                show code as "terminal":
+                    dicto build
+                show "The result is one `index.html` plus your files in `dist/`. It runs on any web host: GitHub Pages, Netlify, your own nginx. Server checks, APIs and saving data need a server and don't work there."
+
+                show heading "The production server" as "doc-h2"
+                show code as "terminal":
+                    WEATHER_KEY=… dicto serve app.dicto --host 0.0.0.0 --port 8080 --data ./data
+                show "`dicto serve` delivers the app, stores data, runs checks and forwards API requests." as "ref"
+                show "Keys for APIs come from environment variables. A missing key is reported at startup." as "ref"
+                show "It accepts at most 1 MB per upload and 60 saves per minute, never serves hidden files or your source code, and sends strict security headers." as "ref"
+
+                show heading "Login" as "doc-h2"
+                show "Set `DICTO_AUTH=\"name:password\"` or pass `--auth name:password`, and the page, the data, the checks and the APIs all require a login. Put HTTPS in front of it, for example with nginx or Caddy, because the password is sent with every request."
+
+                show heading "Docker" as "doc-h2"
+                show code as "terminal":
+                    docker build -t dicto .
+                    docker run -p 8080:8080 -v "$PWD:/app" -v dicto-data:/data dicto
+
+                show link "Next: Security →" to page "Docs/Security" as "pager"
+
+            otherwise if topic is "Security":
+                show "Tools" as "doc-kicker"
+                show heading "Security" as "doc-title"
+                show "Dicto apps are safe by default. You don't have to switch anything on." as "doc-lead"
+
+                show heading "In the browser" as "doc-h2"
+                show "Every page carries a strict Content Security Policy. Scripts and styles are allowed by their hash, so nothing else can run." as "ref"
+                show "Everything shown is escaped. A text that contains HTML stays text." as "ref"
+                show "Links and images only accept web addresses, relative paths, `mailto:`, `tel:` and embedded pictures. `javascript:` is blocked." as "ref"
+
+                show heading "On the server" as "doc-h2"
+                show "Data is only accepted for addresses that appear literally in a `send` or `update` of the app." as "ref"
+                show "Uploads are limited to 1 MB, saves to 60 per minute and API calls to 120 per minute and visitor." as "ref"
+                show "Hidden files and the source of the app are never served." as "ref"
+                show "Checks only ever request the addresses in the program." as "ref"
+
+                show heading "APIs" as "doc-h2"
+                show "Only the methods your app uses are forwarded. Everything else is refused with 405." as "ref"
+                show "Placeholder values are encoded, redirects are never followed, and only JSON or plain text comes back, at most 5 MB within 10 seconds." as "ref"
+                show "Keys are never logged and never sent to the browser." as "ref"
+
+                show heading "What stays your job" as "doc-h2"
+                show "Use HTTPS in front of `dicto serve`, keep keys out of your files, and set a login when the data isn't meant for everyone."
+
+                show link "Next: Reserved words →" to page "Docs/Words" as "pager"
+
+            otherwise if topic is "Words":
+                show "Tools" as "doc-kicker"
+                show heading "Reserved words" as "doc-title"
+                show "These words have a meaning in Dicto and can't be used as names of variables, fields or components." as "doc-lead"
+
+                show code:
+                    page language accent navigation theme check use remember keep make every screen show when for if otherwise
+                    api add remove clear set increase decrease toggle sort reverse shuffle reload send update delete go notify confirm
+                    is are not and or than greater bigger larger more less smaller fewer
+                    above over below under at empty true false yes no nothing the
+                    in to from by as of called named with where sorted ordered descending reversed
+                    contains includes current
+                show "If you pick one by accident, the error message says so and suggests another name."
+
+                show link "Back to all chapters" to page "Docs" as "pager"
+
+            otherwise:
+                show heading "Not found" as "doc-title"
+                show "There is no chapter called \"{topic}\"." as "doc-lead"
+                show link "All chapters" to page "Docs" as "pager"

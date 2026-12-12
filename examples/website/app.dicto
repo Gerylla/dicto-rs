@@ -1,0 +1,295 @@
+# The Dicto.rs website, written in Dicto itself and styled with its own theme (site.css).
+# The documentation pages are in docs.dicto.
+# Run it with `dicto dev examples/website/app.dicto`
+
+page "Dicto.rs: web apps, the way you'd say them"
+language "en"
+accent orange
+navigation top
+theme "site.css"
+
+use "docs"
+
+# Live demos on the page
+remember tried as 0
+remember clicks as 0
+remember todos as empty list
+remember options as empty list
+remember guests as empty list
+remember meals as "Veggie", "Fish", "Surprise me"
+
+# ── Home ──────────────────────────────────────────────
+
+screen "Home":
+    show heading "Web apps, the way you'd say them." as "hero"
+    show "Describe your app in plain sentences. Dicto forges them into one fast, secure web page, with a compiler written in Rust." as "lede"
+    show link "Get started" to page "Get started" as button
+    show link "View on GitHub" to "https://github.com/Gerylla/dicto-rs" as "glass"
+
+    show grid as "window":
+        show card as "pane-code":
+            show code as "dictation":
+                show button "Try it"
+        show card as "pane-result":
+            show button "Try it" as "materialize"
+            when button is clicked:
+                increase tried
+            if tried is greater than 0:
+                show "That's the whole program." as "caption"
+            otherwise:
+                show "one sentence → one real button" as "caption"
+
+    show grid as "facts":
+        show stat "file to ship" with "1"
+        show stat "JavaScript dependencies" with "0"
+        show stat "for a finished app" with "42 KB"
+
+    show "how it works" as "kicker"
+    show heading "Say it once. It runs." as "section"
+    show grid as "split":
+        show card as "pane-code":
+            title is "counter.dicto"
+            show code:
+                remember clicks as 0
+
+                show "You clicked {clicks} times."
+                show button "+1"
+                when button is clicked:
+                    increase clicks
+
+                if clicks is greater than 4:
+                    show "Okay, you can click."
+        show card as "pane-result":
+            title is "your browser"
+            show "You clicked {clicks} times." in big
+            show button "+1"
+            when button is clicked:
+                increase clicks
+            show button "Reset" in gray
+            when button is clicked:
+                set clicks to 0
+            if clicks is greater than 4:
+                show "Okay, you can click." in green
+
+    show "features" as "kicker"
+    show heading "Everything a small app needs." as "section"
+    show grid as "bento":
+        show card as "tile":
+            title is "Reads like a sentence"
+            show code as "snippet":
+                show button "Save"
+                when button is clicked:
+                    add note to notes
+                    notify "Saved" in green
+            show "No JSX, no build step, nothing to configure. If you can describe it, you can write it."
+        show card as "tile":
+            title is "Safe by default"
+            show "`dicto serve`" as "tile-code"
+            show "A strict Content Security Policy, escaped output, a login when you need one and API keys that never reach the browser."
+        show card as "tile":
+            title is "Live charts"
+            show "`show chart`" as "tile-code"
+            show "Lines over time, bar charts and legends, drawn at their real size."
+        show card as "tile":
+            title is "Talks to any API"
+            show "`api` `every 10 minutes`" as "tile-code"
+            show "Fetch JSON from any service and keep it fresh on a timer."
+        show card as "tile":
+            title is "Grows with you"
+            show "`screen` `use` `required`" as "tile-code"
+            show "Pages with their own address, forms with validation, apps split across files."
+        show card as "tile":
+            title is "Errors that help"
+            show "Every mistake comes with the line, the reason and a suggestion. In your editor while you type, in English or German."
+            show code as "terminal":
+                 × I don't know the command `shwo`. Did you mean `show`?
+                  ╭─[app.dicto:4:1]
+                4 │ shwo button "+1"
+                  · ──┬─
+                  ·   ╰── did you mean `show`?
+
+    show card as "forge":
+        title is "Start forging."
+        show "Install Dicto, write a sentence, watch it run."
+        show code as "terminal":
+            cargo install --git https://github.com/Gerylla/dicto-rs
+            dicto new my-app && cd my-app && dicto dev
+        show link "Read the docs" to page "Docs" as button
+        show link "See examples" to page "Examples" as "glass"
+
+    show "This website is written in Dicto: two .dicto files and one stylesheet · open source under MIT or Apache 2.0" as "footer"
+
+# ── Examples ──────────────────────────────────────────
+
+screen "Examples":
+    show "examples" as "kicker"
+    show heading "Real apps, a few lines each." as "section"
+    show "Every demo here runs live. They're all part of this one page." as "lede"
+
+    show grid as "split":
+        show card as "pane-code":
+            title is "todo.dicto"
+            show code:
+                keep todos as empty list
+
+                show input called new_todo with hint "What's next?" required
+                show button "Add"
+                when button is clicked:
+                    add to todos:
+                        text is new_todo
+                        done is false
+                    clear new_todo
+
+                for each todo in todos:
+                    show checkbox todo.text for todo.done
+        show card as "pane-result":
+            title is "try it"
+            show input called new_todo with hint "What's next?" required
+            show button "Add"
+            when button is clicked:
+                add to todos:
+                    text is new_todo
+                    done is false
+                clear new_todo
+            for each todo in todos:
+                show checkbox todo.text for todo.done
+            if todos is empty:
+                show "Nothing to do yet." in gray
+            otherwise:
+                show progress number of todos where done of number of todos in green
+
+    show grid as "split":
+        show card as "pane-code":
+            title is "poll.dicto"
+            show code:
+                keep options as empty list
+
+                show input called idea with hint "Pizza? Sushi? Tacos?"
+                show button "Add"
+                when button is clicked:
+                    if idea is not empty:
+                        add to options:
+                            name is idea
+                            votes is 0
+                        clear idea
+
+                for each option in options:
+                    show option.name
+                    show button "+1"
+                    when button is clicked:
+                        increase option.votes
+
+                show bar chart options with votes by name
+        show card as "pane-result":
+            title is "where should we eat?"
+            show input called idea with hint "Pizza? Sushi? Tacos?"
+            show button "Add"
+            when button is clicked:
+                if idea is not empty:
+                    add to options:
+                        name is idea
+                        votes is 0
+                    clear idea
+            for each option in options:
+                show option.name
+                show button "+1"
+                when button is clicked:
+                    increase option.votes
+            if options is empty:
+                show "Add a few ideas, then vote." in gray
+            otherwise:
+                show bar chart options with votes by name
+
+    show grid as "split":
+        show card as "pane-code":
+            title is "signup.dicto"
+            show code:
+                keep guests as empty list
+                remember meals as "Veggie", "Fish", "Surprise me"
+
+                show input called guest with hint "Your name" required
+                show email called mail with hint "you@example.com" required
+                show choice called meal from meals
+                show button "Count me in"
+                when button is clicked:
+                    add to guests:
+                        name is guest
+                        meal is meal
+                    notify "See you there, {guest}!" in green
+                    clear guest
+                    clear mail
+
+                show table guests with name, meal as "Meal"
+        show card as "pane-result":
+            title is "try it"
+            show input called guest with hint "Your name" required
+            show email called mail with hint "you@example.com" required
+            show choice called meal from meals
+            show button "Count me in"
+            when button is clicked:
+                add to guests:
+                    name is guest
+                    meal is meal
+                notify "See you there, {guest}!" in green
+                clear guest
+                clear mail
+            if guests is empty:
+                show "No one yet. Be the first." in gray
+            otherwise:
+                show table guests with name, meal as "Meal"
+
+    show card as "pane-code":
+        title is "books.dicto"
+        show code:
+            api "books" is "https://api.example.com/search?q={query}" with key from env "BOOKS_KEY"
+
+            show input called query with hint "Search books"
+            remember books from api "books"      # reloads while you type
+            for each book in books:
+                show card:
+                    title is book.title
+                    show book.author in gray
+        show "The key stays on the server. The browser only ever sees the name of the API." as "caption"
+
+# ── Get started ───────────────────────────────────────
+
+screen "Get started":
+    show "get started" as "kicker"
+    show heading "Up and running in a minute." as "section"
+
+    show card as "step":
+        title is "1  Install"
+        show "You need Rust from rustup.rs. Then:"
+        show code as "terminal":
+            cargo install --git https://github.com/Gerylla/dicto-rs
+
+    show card as "step":
+        title is "2  Create an app"
+        show code as "terminal":
+            dicto new my-app
+            cd my-app
+            dicto dev
+        show "Open http://localhost:3000. Every save reloads the page."
+
+    show card as "step":
+        title is "3  Ship it"
+        show code as "terminal":
+            dicto build      # one self-contained HTML file in dist/
+            dicto serve      # or the built-in server: data, APIs, login
+        show "The finished page runs anywhere: GitHub Pages, Netlify, your own nginx or a Docker container."
+
+    show grid as "bento":
+        show card as "tile":
+            title is "The language"
+            show "Every command with examples, one chapter per topic."
+            show link "Read the docs →" to page "Docs"
+        show card as "tile":
+            title is "Your editor"
+            show "Highlighting, errors while you type and formatting for VS Code. Other editors use `dicto lsp`."
+            show link "Releases →" to "https://github.com/Gerylla/dicto-rs/releases"
+        show card as "tile":
+            title is "Your ideas"
+            show "Found a bug or missing a command? Issues and pull requests are welcome."
+            show link "Open an issue →" to "https://github.com/Gerylla/dicto-rs/issues"
+
+    show "This website is written in Dicto: two .dicto files and one stylesheet · open source under MIT or Apache 2.0" as "footer"

@@ -1,0 +1,28 @@
+page "Server-Status"
+language "de"
+
+remember servers from "servers.json"
+
+# Ein eigener Baustein – einmal beschreiben, überall verwenden.
+make status with server:
+    if server is online:
+        show badge "läuft" in green
+    otherwise:
+        show badge "nicht erreichbar" in red
+
+show heading "Meine Server"
+show checkbox "Nur Probleme anzeigen" called only_problems
+
+show grid:
+    for each server in servers where server is offline or only_problems is false sorted by server.name:
+        show card:
+            title is server.name
+            show "{server.host} · {server.role}" in gray and small
+            show status with server
+
+show button "Neu laden"
+when button is clicked:
+    reload servers
+
+every 30 seconds:
+    reload servers

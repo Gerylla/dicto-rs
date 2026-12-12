@@ -1,0 +1,6 @@
+target
+.git
+**/dist
+**/data
+editors/vscode/*.vsix
+playground/pkg

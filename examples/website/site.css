@@ -1,0 +1,288 @@
+/* Dicto.rs – Website-Theme „Forge“
+ *
+ * Rust heißt Rost – und der Compiler schmiedet aus Sätzen eine App. Deshalb leuchtet hier nichts
+ * neonblau, sondern wie Metall in der Esse: Glut-Orange → Magenta → Violett auf fast schwarzem Grund.
+ *
+ * Schriften: Unbounded (breit, kräftig) für die großen Aussagen, Instrument Sans für Text,
+ * Martian Mono nur dort, wo wirklich Code steht.
+ *
+ * Signatur: das Editor-Fenster im Hero – eine Zeile Dicto wird diktiert, daneben erscheint der echte Knopf,
+ * und um das Fenster läuft ein glühender Rand.
+ */
+
+@font-face{font-family:"Unbounded";src:url(unbounded-latin-700-normal.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+@font-face{font-family:"Instrument Sans";src:url(instrument-sans-latin-600-normal.woff2) format("woff2");font-weight:600;font-display:swap}
+@font-face{font-family:"Martian Mono";src:url(martian-mono-latin-400-normal.woff2) format("woff2");font-weight:400;font-display:swap}
+
+@property --angle{syntax:"<angle>";inherits:false;initial-value:0deg}
+
+/* ── Tokens (immer dunkel) ──────────────────────────── */
+:root,:root[data-accent],:root[data-theme],:root:not([data-theme=light]){
+  --night:#07060b;               /* Grund */
+  --char:#100e17;                /* Flächen */
+  --ash:#9a96ab;                 /* leiser Text */
+  --bright:#efecf7;              /* Text */
+  --ember:#ff8a3d;               /* Glut */
+  --magenta:#ff4d8d;
+  --violet:#8b5cf6;
+  --molten:linear-gradient(100deg,var(--ember),var(--magenta) 55%,var(--violet));
+  --glass:rgb(255 255 255/.045);
+  --glass-line:rgb(255 255 255/.09);
+  --bg:var(--night);--surface:var(--char);--surface-2:#17141f;--ink:var(--bright);--muted:var(--ash);
+  --line:var(--glass-line);--line-strong:rgb(255 255 255/.14);--accent:var(--ember);--accent-soft:rgb(255 138 61/.14);
+  --green:#3ddc97;--red:#ff6b6b;--orange:var(--ember);--purple:#a78bfa;--blue:#7aa7f5;--gray:#8e8aa0;
+  --shadow:none;--shadow-lg:0 30px 80px -20px rgb(0 0 0/.8);
+  --display:"Unbounded",ui-sans-serif,system-ui,sans-serif;
+  --font:"Instrument Sans",ui-sans-serif,system-ui,sans-serif;
+  --mono:"Martian Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+  color-scheme:dark;
+}
+.dicto-theme{display:none}
+
+html,body{font-size:17px;line-height:1.6;background:var(--night)}
+/* Atmosphäre: Glut von oben, ein feines Raster, das nach unten verlischt */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(60% 45% at 50% -8%,rgb(255 110 60/.30),transparent 70%),
+    radial-gradient(40% 35% at 85% 8%,rgb(139 92 246/.22),transparent 70%),
+    radial-gradient(35% 30% at 12% 14%,rgb(255 77 141/.16),transparent 70%);
+  animation:forge-breathe 9s ease-in-out infinite alternate}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background-image:linear-gradient(rgb(255 255 255/.045) 1px,transparent 1px),linear-gradient(90deg,rgb(255 255 255/.045) 1px,transparent 1px);
+  background-size:56px 56px;
+  -webkit-mask-image:radial-gradient(70% 55% at 50% 0%,#000 30%,transparent 80%);mask-image:radial-gradient(70% 55% at 50% 0%,#000 30%,transparent 80%)}
+@keyframes forge-breathe{from{opacity:.75;transform:scale(1)}to{opacity:1;transform:scale(1.06)}}
+
+.dicto-content{max-width:1120px;padding:18px 28px 120px;gap:22px}
+
+/* ── Navigation: schwebende Glasleiste ──────────────── */
+.dicto-topnav{position:sticky;top:14px;z-index:20;margin:0 auto 40px;width:fit-content;max-width:100%;
+  padding:6px 6px 6px 18px;gap:18px;border:1px solid var(--glass-line);border-radius:999px;
+  background:rgb(16 14 23/.6);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
+.dicto-topnav::before{content:"dicto.rs";font:700 .9rem var(--display);letter-spacing:-.01em;
+  background:var(--molten);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dicto-topnav .dicto-nav{background:none;border:0;box-shadow:none;padding:0;gap:2px}
+.dicto-topnav .dicto-nav-link{background:none;color:var(--ash);font:500 .88rem var(--font);padding:8px 14px;border-radius:999px}
+.dicto-topnav .dicto-nav-link:hover{color:var(--bright);background:var(--glass)}
+.dicto-topnav .dicto-nav-link.active{color:var(--bright);background:rgb(255 255 255/.08)}
+
+/* ── Hero ───────────────────────────────────────────── */
+.dicto-heading.is-hero{align-self:center;text-align:center;max-width:13ch;margin:56px 0 0;
+  font:700 clamp(2.4rem,7.4vw,5.6rem)/1.02 var(--display);letter-spacing:-.045em;text-wrap:balance;
+  background:linear-gradient(180deg,#fff 30%,#ffd9c4 70%,#ff9f6a);-webkit-background-clip:text;background-clip:text;color:transparent;
+  filter:drop-shadow(0 6px 40px rgb(255 110 60/.25))}
+.dicto-text.is-lede{align-self:center;text-align:center;max-width:36em;color:var(--ash);font-size:clamp(1.05rem,1.8vw,1.22rem);margin:4px 0 6px}
+.dicto-row:has(.is-button){justify-content:center;gap:12px;flex-wrap:wrap}
+
+/* Knöpfe */
+.dicto-link.is-button,.dicto-button{border:0;border-radius:999px;font:600 .95rem var(--font)}
+.dicto-link.is-button{height:48px;padding:0 26px;color:#1a0d06;background:var(--molten);
+  box-shadow:0 0 0 1px rgb(255 255 255/.12) inset,0 10px 40px -8px rgb(255 100 70/.7);transition:transform .2s,box-shadow .2s}
+.dicto-link.is-button:hover{transform:translateY(-1px);box-shadow:0 0 0 1px rgb(255 255 255/.2) inset,0 14px 50px -6px rgb(255 100 70/.9);filter:none}
+.dicto-link.is-glass{display:inline-flex;align-items:center;height:48px;padding:0 24px;border-radius:999px;
+  background:var(--glass);border:1px solid var(--glass-line);color:var(--bright);text-decoration:none;font:600 .95rem var(--font);
+  backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);transition:background .2s,border-color .2s}
+.dicto-link.is-glass:hover{background:rgb(255 255 255/.08);border-color:var(--line-strong)}
+.dicto-button{background:var(--bright);color:var(--night)}
+.dicto-button.dicto-secondary{background:var(--glass);color:var(--bright);border:1px solid var(--glass-line)}
+
+/* ── Signatur: das glühende Editor-Fenster ──────────── */
+.dicto-grid.is-window{position:relative;isolation:isolate;margin:40px auto 0;width:min(100%,900px);
+  grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:0;padding-top:44px;
+  border-radius:20px;background:rgb(16 14 23/.75);backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  box-shadow:0 40px 120px -30px rgb(255 90 60/.45),0 0 0 1px var(--glass-line)}
+/* Titelleiste mit den drei Punkten */
+.dicto-grid.is-window::before{content:"app.dicto";position:absolute;top:0;left:0;right:0;height:44px;
+  display:flex;align-items:center;justify-content:center;font:400 .72rem var(--mono);color:var(--ash);
+  border-bottom:1px solid var(--glass-line);
+  background:radial-gradient(circle at 22px 22px,#ff5f57 5px,transparent 6px),radial-gradient(circle at 42px 22px,#febc2e 5px,transparent 6px),radial-gradient(circle at 62px 22px,#28c840 5px,transparent 6px)}
+/* der umlaufende Glut-Rand */
+.dicto-grid.is-window::after{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;padding:1px;pointer-events:none;
+  background:conic-gradient(from var(--angle),transparent 0 60%,var(--ember) 72%,var(--magenta) 82%,var(--violet) 90%,transparent 100%);
+  -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;
+  mask:linear-gradient(#000 0 0) content-box exclude,linear-gradient(#000 0 0);
+  animation:forge-orbit 6s linear infinite}
+@keyframes forge-orbit{to{--angle:360deg}}
+.dicto-grid.is-window .dicto-card{display:flex;flex-direction:column;background:none;border:0;box-shadow:none;border-radius:0;padding:44px 34px;justify-content:center;min-height:190px}
+.dicto-grid.is-window .is-pane-result{display:flex;flex-direction:column;align-items:center;gap:14px;border-left:1px solid var(--glass-line);text-align:center;
+  background:radial-gradient(80% 80% at 50% 50%,rgb(255 120 60/.10),transparent 70%)}
+
+.dicto-grid.is-window .is-pane-result > *{align-self:center}
+
+/* die diktierte Zeile */
+.dicto-code.is-dictation{border:0;background:none;overflow:visible}
+.dicto-code.is-dictation .dicto-code-copy{display:none}
+.dicto-grid.is-window .dicto-code.is-dictation pre{padding:0;overflow:visible;font:400 clamp(1.05rem,2.6vw,1.7rem)/1.3 var(--mono);letter-spacing:-.02em;color:var(--bright)}
+.dicto-code.is-dictation code{display:inline-block;white-space:pre;overflow:hidden;vertical-align:bottom;
+  width:calc(20ch - 20 * .02em);border-right:2px solid var(--ember);padding-right:2px;
+  animation:dicto-type 1.4s steps(20,end) .5s both,dicto-caret .8s step-end 1.9s 6 both}
+@keyframes dicto-type{from{width:0}to{width:calc(20ch - 20 * .02em)}}
+@keyframes dicto-caret{50%{border-color:transparent}to{border-color:transparent}}
+.dicto-code .kw{color:var(--ember);font-weight:400}
+.dicto-code .str{color:#ff9ccf}
+.dicto-code .cm{color:#6e6a80}
+
+/* …wird zum echten Knopf */
+.dicto-button.is-materialize{height:auto;padding:15px 34px;font:600 1.05rem var(--font);color:#1a0d06;background:var(--molten);
+  box-shadow:0 0 0 1px rgb(255 255 255/.15) inset,0 0 50px -6px rgb(255 100 70/.8);
+  animation:dicto-materialize .8s cubic-bezier(.2,.9,.25,1.3) 2.1s both}
+@keyframes dicto-materialize{from{opacity:0;transform:scale(.5);filter:blur(10px)}to{opacity:1;transform:none;filter:none}}
+.dicto-text.is-caption{font:400 .74rem var(--mono);color:var(--ash);animation:dicto-fade .6s ease 2.6s both}
+@keyframes dicto-fade{from{opacity:0}to{opacity:1}}
+
+/* Kennzahlen als leuchtende Zahlen */
+.dicto-grid.is-facts{grid-template-columns:repeat(3,minmax(0,1fr));width:min(100%,900px);margin:18px auto 0;gap:14px}
+.is-facts .dicto-stat{background:none;border:0;box-shadow:none;text-align:center;padding:18px 8px;display:flex;flex-direction:column-reverse;gap:2px}
+.is-facts .dicto-stat-value{font:700 clamp(1.8rem,4vw,2.6rem) var(--display);letter-spacing:-.04em;
+  background:var(--molten);-webkit-background-clip:text;background-clip:text;color:transparent}
+.is-facts .dicto-stat-label{font:500 .85rem var(--font);color:var(--ash);text-transform:none;letter-spacing:0}
+
+/* ── Abschnitte ─────────────────────────────────────── */
+.dicto-text.is-kicker{align-self:center;margin:110px 0 -10px;font:500 .78rem var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  background:var(--molten);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dicto-heading.is-section{align-self:center;text-align:center;max-width:18ch;margin:0 0 18px;
+  font:700 clamp(1.8rem,4.6vw,3.2rem)/1.08 var(--display);letter-spacing:-.04em;text-wrap:balance;color:var(--bright)}
+
+/* Code ↔ Ergebnis */
+.dicto-grid.is-split{grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:0;border-radius:20px;overflow:hidden;
+  background:var(--glass);box-shadow:0 0 0 1px var(--glass-line),var(--shadow-lg)}
+.dicto-card.is-pane-code,.dicto-card.is-pane-result{border:0;box-shadow:none;border-radius:0;padding:26px 28px}
+.dicto-card.is-pane-code{background:rgb(9 8 14/.7)}
+.dicto-card.is-pane-result{background:none;justify-content:center}
+.dicto-grid.is-split .is-pane-result{border-left:1px solid var(--glass-line)}
+:not(.dicto-grid) > .dicto-card.is-pane-code{border-radius:20px;box-shadow:0 0 0 1px var(--glass-line)}
+.is-pane-code > .dicto-heading,.is-pane-result > .dicto-heading{font:400 .72rem var(--mono);color:var(--ash);margin:0 0 8px;letter-spacing:0}
+.is-pane-code > .dicto-heading::before{content:"● ";color:var(--ember)}
+.is-pane-result > .dicto-heading::before{content:"▸ ";color:var(--magenta)}
+.dicto-card.is-pane-code .dicto-code{border:0;background:none}
+.dicto-card.is-pane-code .dicto-code pre{padding:2px 0;font:400 .82rem/1.8 var(--mono);color:#d9d5e6}
+.dicto-code-copy{background:rgb(255 255 255/.06);border-color:var(--glass-line);color:var(--ash)}
+.is-pane-result .c-big{font-size:1.5rem;font-weight:600}
+
+/* Bento-Raster */
+.dicto-grid.is-bento{grid-template-columns:repeat(6,minmax(0,1fr));gap:16px}
+.dicto-card.is-tile{grid-column:span 2;position:relative;overflow:hidden;border-radius:20px;padding:26px;gap:10px;
+  background:linear-gradient(180deg,rgb(255 255 255/.055),rgb(255 255 255/.02));border:1px solid var(--glass-line);box-shadow:none;
+  transition:border-color .25s,transform .25s}
+.dicto-card.is-tile:hover{border-color:rgb(255 138 61/.4);transform:translateY(-2px)}
+.dicto-card.is-tile::after{content:"";position:absolute;inset:auto -30% -60% auto;width:70%;height:80%;pointer-events:none;
+  background:radial-gradient(closest-side,rgb(255 100 70/.16),transparent);opacity:0;transition:opacity .3s}
+.dicto-card.is-tile:hover::after{opacity:1}
+.is-bento > .is-tile:nth-child(1){grid-column:span 4}
+.is-bento > .is-tile:nth-child(6){grid-column:span 6}
+.is-tile > .dicto-heading{font:700 1.05rem var(--display);letter-spacing:-.02em;color:var(--bright);margin:0}
+.is-tile .dicto-text{color:var(--ash);font-size:.97rem}
+.dicto-text.is-tile-code .dicto-inline-code{font:400 .8rem var(--mono);padding:4px 9px;border-radius:8px;color:var(--ember);
+  background:rgb(255 138 61/.1);border:1px solid rgb(255 138 61/.22)}
+.dicto-code.is-snippet{border:1px solid var(--glass-line);background:rgb(9 8 14/.6);border-radius:14px}
+.dicto-code.is-snippet pre{font:400 .85rem/1.8 var(--mono);color:#d9d5e6}
+
+/* Terminal */
+.dicto-code.is-terminal{background:rgb(9 8 14/.8);border:1px solid var(--glass-line);border-radius:14px}
+.dicto-code.is-terminal pre{font:400 .8rem/1.7 var(--mono);color:#d9d5e6}
+
+/* Schluss: die glühende Esse */
+.dicto-card.is-forge{margin-top:110px;align-items:center;text-align:center;padding:64px 28px;border-radius:28px;position:relative;overflow:hidden;isolation:isolate;
+  background:radial-gradient(70% 90% at 50% 110%,rgb(255 100 50/.45),transparent 70%),linear-gradient(180deg,rgb(255 255 255/.05),rgb(255 255 255/.015));
+  border:1px solid rgb(255 138 61/.25);box-shadow:0 40px 120px -40px rgb(255 90 60/.6)}
+.is-forge > .dicto-heading{font:700 clamp(1.8rem,4.6vw,3rem) var(--display);letter-spacing:-.04em;margin:0;
+  background:linear-gradient(180deg,#fff,#ffc7a3);-webkit-background-clip:text;background-clip:text;color:transparent}
+.is-forge .dicto-text{color:var(--ash)}
+.is-forge .dicto-code.is-terminal{width:min(100%,620px);text-align:left;margin:8px 0}
+
+/* Schritte, Fußzeile */
+.dicto-card.is-step{border-radius:20px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:none}
+.dicto-card.is-step > .dicto-heading{font:700 1.05rem var(--display);white-space:pre;letter-spacing:-.02em}
+.dicto-text.is-footer{align-self:center;text-align:center;margin-top:90px;font:400 .72rem var(--mono);color:#6e6a80}
+.dicto-inline-code{font-family:var(--mono);font-size:.82em;background:rgb(255 255 255/.07);color:var(--bright)}
+.dicto-input{background:rgb(255 255 255/.05);border-color:var(--glass-line);color:var(--bright);border-radius:999px;padding:0 18px}
+.dicto-chart{--s0:var(--ember)}
+.dicto-chart .axis{font-family:var(--mono);font-size:10px}
+
+/* ── Klein ─────────────────────────────────────────── */
+@media (max-width:820px){
+  .dicto-grid.is-window,.dicto-grid.is-split{grid-template-columns:1fr}
+  .dicto-grid.is-window .is-pane-result,.dicto-grid.is-split .is-pane-result{border-left:0;border-top:1px solid var(--glass-line)}
+  .dicto-grid.is-bento{grid-template-columns:1fr}
+  .is-bento > .is-tile,.is-bento > .is-tile:nth-child(n){grid-column:auto}
+  .dicto-text.is-kicker{margin-top:72px}
+  .dicto-grid.is-window .dicto-card{min-height:0;padding:30px 24px}
+  .dicto-grid.is-facts{gap:4px}
+  .is-facts .dicto-stat{padding:14px 2px}
+  .is-facts .dicto-stat-value{font-size:1.35rem;white-space:nowrap}
+  .dicto-topnav{padding-left:14px;gap:8px}
+  .dicto-topnav .dicto-nav-link{padding:8px 10px}
+}
+@media (max-width:420px){.dicto-topnav::before{display:none}}
+@media (prefers-reduced-motion:reduce){
+  body::before,.dicto-grid.is-window::after,.dicto-code.is-dictation code,.dicto-button.is-materialize,.dicto-text.is-caption{animation:none}
+  .dicto-code.is-dictation code{border-right-color:transparent}
+}
+
+/* Unterseiten beginnen direkt mit ihrem Abschnitt */
+.dicto-topnav + .dicto-text.is-kicker{margin-top:56px}
+
+/* ── Docs ──────────────────────────────────────────── */
+/* Übersicht: Kapitel als Kacheln, die ganze Kachel ist der Link */
+.dicto-text.is-group{margin:56px 0 4px;font:500 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:var(--ember)}
+.dicto-text.is-lede + .dicto-text.is-group{margin-top:28px}
+.dicto-grid.is-chapters{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}
+.dicto-card.is-chapter{position:relative;gap:6px;padding:22px 24px;border-radius:18px;box-shadow:none;
+  background:linear-gradient(180deg,rgb(255 255 255/.05),rgb(255 255 255/.018));border:1px solid var(--glass-line);transition:border-color .2s,transform .2s}
+.dicto-card.is-chapter:hover{border-color:rgb(255 138 61/.45);transform:translateY(-2px)}
+.dicto-card.is-chapter .dicto-row{display:block}
+.dicto-link.is-chapter-title{font:700 1rem var(--display);letter-spacing:-.02em;color:var(--bright);text-decoration:none}
+.dicto-link.is-chapter-title::after{content:"";position:absolute;inset:0;border-radius:inherit}
+.dicto-link.is-chapter-title:focus-visible{outline:none}
+.dicto-card.is-chapter:has(.is-chapter-title:focus-visible){outline:2px solid var(--ember);outline-offset:3px}
+.is-chapter .dicto-text{color:var(--ash);font-size:.93rem;line-height:1.5}
+
+/* Kapitel: Inhaltsverzeichnis links, Text rechts */
+.dicto-grid.is-docs{grid-template-columns:210px minmax(0,1fr);gap:56px;align-items:start;margin-top:8px}
+.dicto-card.is-toc-panel{position:sticky;top:96px;max-height:calc(100vh - 120px);overflow-y:auto;scrollbar-width:thin;
+  background:none;border:0;box-shadow:none;padding:4px 0;gap:0}
+.is-toc-panel .dicto-item.dicto-flat{padding:0;border:0;min-height:0;display:block}
+.dicto-text.is-toc-group{margin:22px 0 4px 14px;font:500 .68rem var(--mono);letter-spacing:.14em;text-transform:uppercase;color:#6e6a80}
+.dicto-link.is-toc,.dicto-link.is-toc-on,.dicto-link.is-toc-back{display:block;padding:4px 12px;border-radius:8px;font:500 .9rem var(--font);
+  color:var(--ash);text-decoration:none;border-left:2px solid transparent;transition:color .15s,background .15s}
+.dicto-link.is-toc:hover{color:var(--bright);background:var(--glass)}
+.dicto-link.is-toc-on{color:var(--bright);background:rgb(255 138 61/.08);border-left-color:var(--ember);border-radius:0 8px 8px 0}
+.dicto-link.is-toc-back{color:var(--bright);font-weight:600}
+.dicto-link.is-toc-back::before{content:"← ";color:var(--ember)}
+
+.dicto-card.is-doc{background:none;border:0;box-shadow:none;padding:0 0 40px;max-width:760px;gap:14px}
+.dicto-text.is-doc-kicker{font:500 .74rem var(--mono);letter-spacing:.14em;text-transform:uppercase;
+  background:var(--molten);-webkit-background-clip:text;background-clip:text;color:transparent;align-self:flex-start;margin-top:6px}
+.dicto-heading.is-doc-title{font:700 clamp(2rem,4.4vw,2.9rem)/1.08 var(--display);letter-spacing:-.04em;color:var(--bright);margin:0}
+.dicto-text.is-doc-lead{font-size:1.18rem;line-height:1.55;color:#c9c5d8;margin-bottom:10px}
+.dicto-heading.is-doc-h2{font:700 1.2rem var(--display);letter-spacing:-.02em;color:var(--bright);margin:34px 0 0;padding-top:26px;border-top:1px solid var(--glass-line)}
+.is-doc > .dicto-text{color:#c9c5d8}
+.dicto-text.is-ref{margin:0;padding:4px 0 4px 16px;border-left:2px solid rgb(255 255 255/.08);color:var(--ash)}
+.dicto-text.is-ref + .dicto-text.is-ref{margin-top:-14px;padding-top:10px}
+.dicto-text.is-ref .dicto-inline-code{color:var(--ember);background:rgb(255 138 61/.08)}
+.is-doc .dicto-text.is-ref + .dicto-text:not(.is-ref){margin-top:8px}
+.is-doc .dicto-code:not(.is-terminal){background:rgb(9 8 14/.75);border:1px solid var(--glass-line);border-radius:14px}
+.is-doc .dicto-code pre{font:400 .83rem/1.8 var(--mono);color:#d9d5e6}
+.dicto-card.is-try{border-radius:16px;background:radial-gradient(90% 120% at 100% 0%,rgb(255 110 60/.10),transparent 60%),var(--glass);
+  border:1px solid rgb(255 138 61/.22);box-shadow:none;padding:20px 22px}
+.dicto-card.is-try .dicto-select{max-width:320px}
+.dicto-card.is-try > .dicto-heading{font:400 .72rem var(--mono);color:var(--ash);margin:0;letter-spacing:0}
+.dicto-card.is-try > .dicto-heading::before{content:"▸ ";color:var(--magenta)}
+.dicto-link.is-pager{align-self:flex-end;margin-top:40px;padding:12px 20px;border-radius:999px;border:1px solid var(--glass-line);background:var(--glass);
+  color:var(--bright);text-decoration:none;font:600 .95rem var(--font);transition:border-color .2s,background .2s}
+.dicto-link.is-pager:hover{border-color:rgb(255 138 61/.5);background:rgb(255 138 61/.08)}
+.is-doc .dicto-row:has(.is-pager){justify-content:flex-end}
+
+@media (max-width:980px){.dicto-grid.is-chapters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media (max-width:820px){
+  .dicto-grid.is-chapters{grid-template-columns:1fr}
+  .dicto-grid.is-docs{grid-template-columns:minmax(0,1fr);gap:20px}
+  /* Inhaltsverzeichnis wird zur wischbaren Leiste */
+  .dicto-card.is-toc-panel{position:static;max-height:none;flex-direction:row;overflow-x:auto;gap:4px;padding-bottom:10px;
+    border-bottom:1px solid var(--glass-line);border-radius:0;-webkit-mask-image:linear-gradient(90deg,#000 85%,transparent);mask-image:linear-gradient(90deg,#000 85%,transparent)}
+  .is-toc-panel .dicto-item.dicto-flat{flex:none}
+  .dicto-text.is-toc-group{display:none}
+  .dicto-link.is-toc,.dicto-link.is-toc-on,.dicto-link.is-toc-back{white-space:nowrap;border-left:0;border-radius:999px}
+  .dicto-link.is-toc-on{border-radius:999px}
+}

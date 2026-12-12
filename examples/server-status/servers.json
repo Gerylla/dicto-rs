@@ -1,0 +1,6 @@
+[
+  { "name": "Webserver",   "host": "www.example.com",    "role": "Nginx",      "status": "online" },
+  { "name": "Mailserver",  "host": "mail.example.com",   "role": "Postfix",    "status": "online" },
+  { "name": "Git",         "host": "git.example.com",    "role": "Gitea",      "status": "offline" },
+  { "name": "Shop",        "host": "shop.example.com",   "role": "Node.js",    "status": "online" }
+]

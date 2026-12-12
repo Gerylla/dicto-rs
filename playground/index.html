@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dicto.rs Playground</title>
+<meta name="description" content="Write web apps the way you'd describe them. Try Dicto right in your browser.">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%231d1b16'/><text x='16' y='22' font-family='system-ui' font-size='17' font-weight='700' fill='%23f6f4ef' text-anchor='middle'>D</text></svg>">
+<link rel="stylesheet" href="playground.css">
+</head>
+<body>
+<header class="bar">
+  <a class="brand" href="./" aria-label="Dicto.rs">
+    <span class="logo">D</span>
+    <span class="name">Dicto<span class="rs">.rs</span></span>
+  </a>
+  <span class="tagline" data-t="tagline"></span>
+  <div class="spacer"></div>
+  <label class="select">
+    <span class="sr" data-t="example"></span>
+    <select id="example"></select>
+  </label>
+  <div class="seg" role="group" aria-label="Language">
+    <button type="button" data-lang="en">EN</button>
+    <button type="button" data-lang="de">DE</button>
+  </div>
+  <button type="button" id="share" class="btn" data-t="share"></button>
+  <a id="repo" class="btn ghost" href="https://github.com/Gerylla/dicto-rs" target="_blank" rel="noopener">GitHub</a>
+</header>
+
+<main class="split">
+  <section class="pane editor-pane" aria-label="Code">
+    <div class="pane-head">
+      <span class="file">app.dicto</span>
+      <span id="status" class="status"></span>
+    </div>
+    <div class="editor">
+      <div class="gutter" id="gutter" aria-hidden="true"></div>
+      <div class="code">
+        <pre class="hl" id="hl" aria-hidden="true"></pre>
+        <textarea id="src" spellcheck="false" autocapitalize="off" autocomplete="off" autocorrect="off" aria-label="Dicto code"></textarea>
+      </div>
+    </div>
+    <pre id="errors" class="errors" hidden></pre>
+  </section>
+
+  <section class="pane preview-pane" aria-label="Preview">
+    <div class="pane-head">
+      <span class="file" data-t="preview"></span>
+      <button type="button" id="reset" class="link" data-t="reset"></button>
+    </div>
+    <iframe id="preview" title="Preview" sandbox="allow-scripts allow-modals"></iframe>
+  </section>
+</main>
+
+<div id="toast" class="toast" role="status" hidden></div>
+<script type="module" src="playground.js"></script>
+</body>
+</html>

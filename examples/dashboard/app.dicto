@@ -1,0 +1,25 @@
+# Beispiel-Dashboard – Server, Wetter, Aufgaben und Notizen auf einen Blick.
+# Starten mit `dicto dev app.dicto`, im echten Betrieb mit `dicto serve app.dicto`.
+#
+# Aufgeteilt in mehrere Dateien:
+#   server.dicto       – welche Server geprüft werden, Bausteine für ihre Anzeige
+#   wetter.dicto       – Live-Wetter für Wien
+#   seiten/…           – eine Datei pro Seite (in dieser Reihenfolge in der Navigation),
+#                        dazu die Detailseite eines Servers (`screen "Server/{name}"`)
+
+page "Dashboard"
+language "de"
+accent indigo
+navigation left
+
+use "server"
+use "wetter"
+
+keep todos as empty list
+remember notes from "notes.json"
+
+use "seiten/uebersicht"
+use "seiten/server"
+use "seiten/server-details"
+use "seiten/aufgaben"
+use "seiten/notizen"
