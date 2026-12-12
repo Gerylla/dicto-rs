@@ -313,7 +313,7 @@ impl Res {
                 }
                 self.expr(e)?;
             }
-            Expr::Agg { e, .. } => self.expr(e)?,
+            Expr::Agg { e, .. } | Expr::Days { e, .. } => self.expr(e)?,
             Expr::Items { items } => {
                 for e in items {
                     self.expr(e)?;

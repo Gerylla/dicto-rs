@@ -205,6 +205,7 @@ screen "Docs/{topic}":
                 show "Entries: `first of meals`, `last of meals`, `item 2 of meals`." as "ref"
                 show "Sums: `total of prices`, `total hours of projects`, `average ms of checks`, `highest score of players`." as "ref"
                 show "Date and time: `current time` and `current date` stay up to date on their own." as "ref"
+                show "Counting days: `days until due` and `days since start` give whole days. Once the date has passed, `days until` turns negative. A date comes from `show date called due` or is written like `\"2026-12-24\"`." as "ref"
                 show "Arithmetic: `price * 2`, `a + b`, `(a + b) / 2`. A plus between two texts joins them." as "ref"
 
                 show heading "Placeholders in texts" as "doc-h2"
