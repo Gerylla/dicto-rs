@@ -29,7 +29,7 @@ before 1.0, minor versions may change the language.
 
 ### Tools
 - `dicto lsp`: language server – errors while you type (across `use` files) and formatting, for any LSP editor
-- `dicto fmt` / `dicto fmt --check`: consistent indentation (4 spaces), no trailing spaces, at most one blank line
+- `dicto fmt` / `dicto fmt --check`: consistent indentation (4 spaces), no trailing spaces, at most one blank line, keeps Windows line endings (CRLF)
 - The VS Code extension now shows errors while typing and formats documents (it starts `dicto lsp`)
 
 ### Examples
