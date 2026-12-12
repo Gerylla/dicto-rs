@@ -41,7 +41,24 @@ no framework, no build chain, no `node_modules`.
 
 ## Why Dicto?
 
-Web development has become powerful – and heavy. Dicto goes the other way:
+More and more code is written with AI assistance, or generated outright. That makes one skill more important
+than ever: **looking at code and seeing at once what it does.** Whoever ships an app is responsible for it,
+no matter who or what typed it.
+
+Modern web stacks make that hard. A single button that saves something touches a component, state, an event
+handler, a fetch call and an API route, spread over several files and frameworks. Checking it means knowing
+all of them. In Dicto, the code says what happens:
+
+```
+show button "Save"
+when button is clicked:
+    send notes to "notes.json"
+    notify "Saved" in green
+```
+
+Anyone can read that and judge whether it is right: the person who asked for the feature, a reviewer,
+or you six months later. Code you can check at a glance keeps you in control of your app.
+Everything else in Dicto follows from that:
 
 - **Reads like a description.** `show`, `remember`, `when button is clicked`, `for each … where … sorted by …`.
   If you can describe it, you can build it.

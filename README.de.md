@@ -38,6 +38,25 @@ die überall läuft: kein Framework, keine Build-Kette, kein `node_modules`.
 
 ## Warum Dicto?
 
+Immer mehr Code entsteht mit KI-Unterstützung oder wird gleich ganz generiert. Damit wird eine Fähigkeit
+wichtiger denn je: **Code anschauen und auf einen Blick verstehen, was er tut.** Wer eine App veröffentlicht,
+ist für sie verantwortlich, egal wer oder was sie getippt hat.
+
+Moderne Web-Stacks machen genau das schwer. Ein einziger Knopf, der etwas speichert, verteilt sich auf eine
+Komponente, einen State, einen Event-Handler, einen Fetch-Aufruf und eine API-Route, über mehrere Dateien und
+Frameworks hinweg. Wer das prüfen will, muss all das kennen. In Dicto steht einfach da, was passiert:
+
+```
+show button "Speichern"
+when button is clicked:
+    send notes to "notes.json"
+    notify "Gespeichert" in green
+```
+
+Das kann jeder lesen und beurteilen, ob es stimmt: wer sich die Funktion gewünscht hat, wer den Code prüft,
+oder du selbst in sechs Monaten. Code, den man auf einen Blick kontrollieren kann, lässt dich die Kontrolle
+über deine App behalten. Alles andere an Dicto folgt daraus:
+
 - **Liest sich wie eine Beschreibung.** `show`, `remember`, `when button is clicked`,
   `for each … where … sorted by …` – wenn du es beschreiben kannst, kannst du es bauen.
 - **Fehlermeldungen wie von einem Menschen.** Tippfehler bekommen ein *„Meintest du …?“*, Gewohnheiten
