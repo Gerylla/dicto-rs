@@ -24,6 +24,11 @@ pub struct Program {
     pub theme: Option<(String, Span)>,
     #[serde(skip)]
     pub theme_css: Option<String>,
+    /// `icon "logo.svg"` – Bild für den Browser-Tab und die Seitenleiste
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub icon: Option<String>,
+    #[serde(skip)]
+    pub icon_span: Span,
     pub state: Vec<State>,
     pub components: Vec<Component>,
     pub timers: Vec<Timer>,

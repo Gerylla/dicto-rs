@@ -110,6 +110,29 @@ pub fn analyze(parts: &[Part]) -> Result<ast::Program, Vec<(usize, diag::Error)>
             Ok(css) => program.theme_css = Some(css),
         }
     }
+    // `icon "logo.svg"`: muss neben der Datei liegen, in der `icon` steht – der Pfad bleibt relativ zur App.
+    if let Some(path) = program.icon.clone() {
+        let span = program.icon_span;
+        let (i, e) = locate(diag::Error::new(String::new(), span.0, span.1));
+        let dir = parts[i].path.as_ref().and_then(|p| p.parent().map(|d| d.to_path_buf()));
+        let fail = |msg: String| Err(vec![(i, diag::Error::new(msg, e.start, e.end))]);
+        let Some(dir) = dir else {
+            return fail(tr!(
+                "Ein Icon geht nur mit Dateien (`dicto dev`, `build`, `serve`) – nicht im Playground.",
+                "An icon only works with files (`dicto dev`, `build`, `serve`) – not in the playground."
+            ));
+        };
+        if !dir.join(&path).is_file() {
+            return fail(tr!("`{path}` gibt es nicht.", "`{path}` doesn't exist."));
+        }
+        // In einer eingebundenen Datei: den Pfad auf den Ordner der Haupt-App umrechnen
+        if let Some(main_dir) = parts[0].path.as_ref().and_then(|p| p.parent())
+            && let Ok(rel) = dir.strip_prefix(main_dir)
+            && !rel.as_os_str().is_empty()
+        {
+            program.icon = Some(rel.join(&path).to_string_lossy().replace('\\', "/"));
+        }
+    }
     Ok(program)
 }
 
@@ -770,6 +793,32 @@ when button is clicked:
         assert_eq!(page.csp.matches("'sha256-").count(), 4, "Daten, Skript, Stil und Theme: {}", page.csp);
         std::fs::write(dir.join("site.css"), "x</style><script>").unwrap();
         assert!(plain_report(&compile_file(&dir.join("app.dicto")).unwrap_err()).contains("</style"));
+    }
+
+    #[test]
+    fn eigenes_icon() {
+        assert!(err("icon \"logo.gif\"").contains("Projektordner"));
+        assert!(err("icon \"../logo.svg\"").contains("Projektordner"));
+        assert!(err("icon \"logo.svg\"").contains("nicht im Playground"));
+        assert!(err("show \"x\"\nwhen button is clicked:\n    icon \"a.svg\"").contains("icon"));
+        let dir = std::env::temp_dir().join(format!("dicto-icon-{}", std::process::id()));
+        std::fs::create_dir_all(dir.join("bilder")).unwrap();
+        std::fs::write(dir.join("app.dicto"), "icon \"logo.svg\"\nnavigation left\nshow \"x\"").unwrap();
+        // fehlt die Datei, sagt der Compiler das
+        assert!(plain_report(&compile_file(&dir.join("app.dicto")).unwrap_err()).contains("gibt es nicht"));
+        std::fs::write(dir.join("logo.svg"), "<svg/>").unwrap();
+        let p = compile_file(&dir.join("app.dicto")).unwrap_or_else(|e| panic!("{}", plain_report(&e)));
+        let page = codegen::page(&p, None);
+        assert!(page.html.contains(r#"<link rel="icon" href="logo.svg">"#), "{}", page.html);
+        assert!(json(&p).contains(r#""icon":"logo.svg""#));
+        // in einer eingebundenen Datei: Pfad relativ zur Haupt-App
+        std::fs::write(dir.join("bilder/logo.png"), "x").unwrap();
+        std::fs::write(dir.join("bilder/marke.dicto"), "icon \"logo.png\"").unwrap();
+        std::fs::write(dir.join("app.dicto"), "use \"bilder/marke\"\nshow \"x\"").unwrap();
+        let p = compile_file(&dir.join("app.dicto")).unwrap_or_else(|e| panic!("{}", plain_report(&e)));
+        assert_eq!(p.icon.as_deref(), Some("bilder/logo.png"));
+        // ohne icon bleibt das leere Favicon (kein Abruf von /favicon.ico)
+        assert!(codegen::page(&ok("show \"x\""), None).html.contains(r#"<link rel="icon" href="data:,">"#));
     }
 
     #[test]

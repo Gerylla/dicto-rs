@@ -153,10 +153,12 @@ screen "Docs/{topic}":
                     language "en"
                     accent teal
                     navigation left
+                    icon "logo.svg"
                 show "`page` sets the title in the browser tab." as "ref"
                 show "`language` sets the language of the page and of the texts Dicto writes for you, such as yes and no or loading errors. Without it, the visitor's browser language decides." as "ref"
                 show "`accent` picks the main color: indigo, blue, teal, green, orange, red, pink, purple or gray." as "ref"
                 show "`navigation left` shows the pages in a sidebar. By default they sit in a bar at the top." as "ref"
+                show "`icon \"logo.svg\"` puts your icon in the browser tab and, with a sidebar, next to the app's name. An `.svg`, `.png`, `.ico` or `.webp` file next to the app." as "ref"
                 show "Every app comes with a light and a dark look. It follows the system setting, and visitors can switch it."
 
                 show heading "Several files" as "doc-h2"
@@ -867,7 +869,7 @@ screen "Docs/{topic}":
                 show "These words have a meaning in Dicto and can't be used as names of variables, fields or components." as "doc-lead"
 
                 show code:
-                    page language accent navigation theme check use remember keep make every screen show when for if otherwise
+                    page language accent navigation theme icon check use remember keep make every screen show when for if otherwise
                     api add remove clear set increase decrease toggle sort reverse shuffle reload send update delete go notify confirm
                     is are not and or than greater bigger larger more less smaller fewer
                     above over below under at empty true false yes no nothing the

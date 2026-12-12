@@ -57,6 +57,7 @@ fn render(p: &Program, dev: Option<u64>, with_csp: bool) -> Page {
         sha256_source(js),
         sha256_source(CSS),
     );
+    let icon = p.icon.as_deref().map(esc).unwrap_or_else(|| "data:,".to_string());
     let theme_tag = if theme.is_empty() { String::new() } else { format!("\n<style>{theme}</style>") };
     let meta = if with_csp {
         format!("<meta http-equiv=\"Content-Security-Policy\" content=\"{csp}\">\n")
@@ -72,7 +73,7 @@ fn render(p: &Program, dev: Option<u64>, with_csp: bool) -> Page {
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="Dicto {version}">
 <title>{title}</title>
-<link rel="icon" href="data:,">
+<link rel="icon" href="{icon}">
 <style>{CSS}</style>{theme_tag}
 </head>
 <body>

@@ -37,6 +37,7 @@ html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.55 var(--fo
 .dicto-sidebar{position:sticky;top:0;height:100vh;display:flex;flex-direction:column;gap:22px;padding:20px 14px;background:var(--surface);border-right:1px solid var(--line)}
 .dicto-brand{display:flex;align-items:center;gap:10px;padding:2px 8px;font-weight:700;font-size:1.02rem;letter-spacing:-.01em}
 .dicto-logo{width:32px;height:32px;border-radius:9px;display:grid;place-items:center;background:var(--accent);color:var(--accent-ink);font-weight:750;flex:none}
+.dicto-logo-img{background:none;object-fit:contain}
 .dicto-brand-name{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .dicto-sidebar-foot{margin-top:auto;display:flex;padding:0 6px}
 

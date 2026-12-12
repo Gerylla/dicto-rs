@@ -1,0 +1,2 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Dicto.rs"><title>Dicto.rs</title><defs><linearGradient id="m" x1="0" y1="0" x2="64" y2="64" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#ff8a3d"/><stop offset=".55" stop-color="#ff4d8d"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient></defs>
+<g fill="url(#m)"><path fill-rule="evenodd" d="M27 17a19 19 0 1 1-13.4 32.4L6 56l2.6-11.4A19 19 0 0 1 27 17Zm0 9.5a9.5 9.5 0 1 0 0 19a9.5 9.5 0 0 0 0-19Z"/><rect x="41" y="4" width="9.5" height="51" rx="4.75"/></g></svg>
