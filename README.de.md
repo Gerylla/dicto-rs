@@ -93,7 +93,7 @@ als WebAssembly direkt im Browser.
 **Mit Rust** (ab 1.88):
 
 ```bash
-cargo install --git https://github.com/Gerylla/dicto-rs
+cargo install dicto
 ```
 
 ## Loslegen

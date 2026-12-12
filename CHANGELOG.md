@@ -6,6 +6,7 @@ before 1.0, minor versions may change the language.
 ## [Unreleased]
 
 ### Tools
+- Dicto is on crates.io: `cargo install dicto`. Releases publish there automatically
 - VS Code extension 0.8.1: the icon shows the logo (0.8.0 had a broken image)
 - The VS Code extension is in the VS Code Marketplace: search for *Dicto* in the Extensions view
 - Hover in the editor: point at a variable, list, loop variable, input or component to see where it comes from and what's in it (fixed entries, fields of new entries, the current contents of a JSON file)

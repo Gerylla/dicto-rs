@@ -85,3 +85,30 @@ jobs:
           files: dist/*
           body_path: .github/RELEASE_NOTES.md
           generate_release_notes: true
+
+  # Auf crates.io über Trusted Publishing, ohne Token. Ist die Version dort schon, passiert nichts.
+  crates:
+    name: crates.io
+    needs: release
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: dtolnay/rust-toolchain@stable
+      - name: Schon veröffentlicht?
+        id: check
+        run: |
+          version=$(cargo metadata --no-deps --format-version 1 | jq -r '.packages[] | select(.name == "dicto") | .version')
+          code=$(curl -s -o /dev/null -w '%{http_code}' -A "dicto-release (github.com/Gerylla/dicto-rs)" "https://crates.io/api/v1/crates/dicto/$version")
+          echo "version $version: $code"
+          if [ "$code" = "200" ]; then echo "skip=true" >> "$GITHUB_OUTPUT"; fi
+      - uses: rust-lang/crates-io-auth-action@v1
+        if: steps.check.outputs.skip != 'true'
+        id: auth
+      - name: Veröffentlichen
+        if: steps.check.outputs.skip != 'true'
+        run: cargo publish --locked
+        env:
+          CARGO_REGISTRY_TOKEN: ${{ steps.auth.outputs.token }}
