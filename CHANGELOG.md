@@ -3,7 +3,7 @@
 All notable changes to Dicto are listed here. Dicto follows [Semantic Versioning](https://semver.org/);
 before 1.0, minor versions may change the language.
 
-## [Unreleased]
+## [0.8.1] – hover, Marketplace, crates.io
 
 ### Tools
 - Dicto is on crates.io: `cargo install dicto`. Releases publish there automatically
