@@ -2984,6 +2984,14 @@ impl<'s> Parser<'s> {
                         c.bump();
                         Ok(Expr::Now { what })
                     }
+                    // `days until due`, `days since start`
+                    "days" if next_is("until") || next_is("since") => {
+                        c.bump();
+                        let dir = c.word().unwrap_or("until").to_lowercase();
+                        c.bump();
+                        let e = Box::new(self.atom(c)?);
+                        Ok(Expr::Days { dir, e })
+                    }
                     // `first of meals`, `the last item of meals`
                     "first" | "last" if next_is("of") || (next_is("item") && c.word_at(2, "of")) => {
                         c.bump();

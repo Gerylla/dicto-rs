@@ -6,6 +6,7 @@ before 1.0, minor versions may change the language.
 ## [0.8.0] – charts, forms, detail pages, editor
 
 ### Language
+- Counting days: `days until due`, `days since start` (whole days, negative once the date has passed)
 - `icon "logo.svg"`: your own icon in the browser tab and in the sidebar (`.svg`, `.png`, `.ico`, `.webp`)
 - Lists with fixed entries: `remember meals as "Veggie", "Fish", "Surprise me"` (also numbers: `keep primes as 2, 3, 5`)
 - Reading lists: `first of meals`, `last of meals`, `item 2 of meals`; `total of prices`, `total hours of projects`,

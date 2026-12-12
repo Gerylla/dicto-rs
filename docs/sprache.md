@@ -106,6 +106,7 @@ Alle `remember`- und `keep`-Zeilen stehen ganz außen (nicht eingerückt).
 | Summen und Durchschnitt | `total of prices`, `total hours of projects`, `average ms of checks`, `highest score of players`, `lowest of prices` |
 | Zählen mit Bedingung | `number of todos where done`, `number of checks where not online` |
 | Datum und Uhrzeit | `current time` (z.B. 14:05), `current date` – bleibt automatisch aktuell |
+| Tage bis zu einem Datum | `days until due`, `days since start` – ganze Tage, negativ, sobald das Datum vorbei ist (`due` aus `show date called due`, oder z.B. `"2026-12-24"`) |
 | Rechnen | `price * 2`, `a + b`, `(a + b) / 2` |
 
 **Platzhalter in Texten.** Alles in `{…}` wird ausgerechnet und eingesetzt:

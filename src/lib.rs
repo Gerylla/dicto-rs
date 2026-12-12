@@ -650,6 +650,17 @@ mod tests_v08 {
     }
 
     #[test]
+    fn tage_rechnen() {
+        let p = ok(
+            "show date called due\nremember start as \"2026-01-01\"\nshow \"{days until due} / {days since start}\"\nif days until due is less than 0:\n    show \"overdue\"\nremember days as 3\nshow days",
+        );
+        let j = json(&p);
+        assert!(j.contains(r#"{"k":"days","dir":"until","e":{"k":"var","path":["due"]}}"#), "{j}");
+        assert!(j.contains(r#""k":"days","dir":"since""#), "{j}");
+        assert!(err("show days until").contains("fehlt"));
+    }
+
+    #[test]
     fn listen_bearbeiten() {
         let p = ok(r#"remember meals as "Veggie", "Fish"
 remember prices as 4, 10

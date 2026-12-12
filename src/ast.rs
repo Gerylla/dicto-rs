@@ -493,6 +493,12 @@ pub enum Expr {
     Now {
         what: String,
     },
+    /// `days until due`, `days since start` – ganze Tage bis zu / seit einem Datum
+    Days {
+        /// "until" oder "since"
+        dir: String,
+        e: Box<Expr>,
+    },
 }
 
 #[derive(Debug, Clone, Serialize)]

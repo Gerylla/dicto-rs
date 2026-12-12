@@ -154,6 +154,21 @@
       case "empty": return isEmpty(ev(e.e, sc));
       case "adj": return adj(ev(e.e, sc), e.word);
       case "loading": return loading.has(e.name);
+      case "days": {
+        // `days until due`, `days since start`: ganze Kalendertage, Datum als `2026-12-24` oder Millisekunden
+        const v = ev(e.e, sc);
+        let d;
+        if (typeof v === "number" || (isNumLike(v) && Number(v) > 1e11)) d = new Date(Number(v));
+        else {
+          const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(str(v));
+          if (!m) return "";
+          d = new Date(+m[1], +m[2] - 1, +m[3]);
+        }
+        if (isNaN(d)) return "";
+        const t = new Date();
+        const days = Math.round((Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()) - Date.UTC(t.getFullYear(), t.getMonth(), t.getDate())) / 864e5);
+        return e.dir === "since" ? -days : days;
+      }
       case "now": {
         const d = new Date();
         return e.what === "date"
@@ -1309,6 +1324,6 @@
   app.state.filter((s) => s.fetch).forEach(load);
   for (const t of app.timers) setInterval(async () => { await run(t.actions, state, true); render(); }, t.ms);
   // Uhrzeit (`current time`) aktuell halten
-  if (JSON.stringify(app).includes('"k":"now"')) setInterval(render, 15000);
+  if (/"k":"(now|days)"/.test(JSON.stringify(app))) setInterval(render, 15000);
   window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
 })();

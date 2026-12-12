@@ -103,6 +103,7 @@ All `remember` and `keep` lines go at the top level (not indented).
 | Sums and averages | `total of prices`, `total hours of projects`, `average ms of checks`, `highest score of players`, `lowest of prices` |
 | Counting with a condition | `number of todos where done`, `number of checks where not online` |
 | Date and time | `current time` (e.g. 14:05), `current date` – kept up to date automatically |
+| Days to a date | `days until due`, `days since start` – whole days, negative once the date has passed (`due` from `show date called due`, or e.g. `"2026-12-24"`) |
 | Arithmetic | `price * 2`, `a + b`, `(a + b) / 2` |
 
 **Placeholders in texts.** Anything in `{…}` is calculated and inserted:
