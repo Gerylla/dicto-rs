@@ -118,12 +118,28 @@ pub fn format(src: &str) -> Result<String, (usize, String)> {
         out.push_str(line.trim_start());
         out.push('\n');
     }
+    // Zeilenenden der Datei beibehalten: unter Windows haben Dateien oft CRLF
+    if src.contains("\r\n") {
+        out = out.replace('\n', "\r\n");
+    }
     Ok(out)
 }
 
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn windows_zeilenenden_bleiben() {
+        let lf = "show button \"a\"\nwhen button is clicked:\n    increase n\n";
+        let crlf = lf.replace('\n', "\r\n");
+        // Schon formatiert: nichts ändert sich, egal welche Zeilenenden
+        assert_eq!(format(lf).unwrap(), lf);
+        assert_eq!(format(&crlf).unwrap(), crlf);
+        // Formatieren behält CRLF bei
+        let messy = "show button \"a\"\r\nwhen button is clicked:\r\n\tincrease n\r\n\r\n\r\n";
+        assert_eq!(format(messy).unwrap(), crlf);
+    }
 
     #[test]
     fn einrueckung_und_leerzeilen() {
