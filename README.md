@@ -96,7 +96,7 @@ running in your browser as WebAssembly.
 **With Rust** (1.88 or newer):
 
 ```bash
-cargo install --git https://github.com/Gerylla/dicto-rs
+cargo install dicto
 ```
 
 ## Quick start

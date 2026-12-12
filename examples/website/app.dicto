@@ -128,7 +128,7 @@ screen "Home":
         title is "Start forging."
         show "Install Dicto, write a sentence, watch it run."
         show code as "terminal":
-            cargo install --git https://github.com/Gerylla/dicto-rs
+            cargo install dicto
             dicto new my-app && cd my-app && dicto dev
         show link "Read the docs" to page "Docs" as button
         show link "See examples" to page "Examples" as "glass"
@@ -277,7 +277,7 @@ screen "Get started":
         title is "1  Install"
         show "You need Rust from rustup.rs. Then:"
         show code as "terminal":
-            cargo install --git https://github.com/Gerylla/dicto-rs
+            cargo install dicto
 
     show card as "step":
         title is "2  Create an app"
