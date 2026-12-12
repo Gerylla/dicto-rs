@@ -199,8 +199,9 @@ docker run -p 8080:8080 -v "$PWD:/app" -v dicto-data:/data dicto
 `editors/vscode` enthält eine VS-Code-Erweiterung: **Fehler schon beim Tippen** (auch über mehrere Dateien mit `use`),
 **Formatieren** (*Dokument formatieren* oder beim Speichern), **Hover** (mit der Maus über eine Variable oder Liste
 zeigt, woher sie kommt und was drin ist, auch den aktuellen Inhalt einer JSON-Datei), Syntax-Highlighting, `#`-Kommentare, automatisches
-Einrücken nach `:` und Einklappen von Blöcken. Jedes Release enthält sie als `.vsix`-Datei
-(Erweiterungen → `…` → *Aus VSIX installieren…*).
+Einrücken nach `:` und Einklappen von Blöcken. Installieren über den
+[VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Geha-Projects.dicto-lang) (in der Erweiterungsansicht nach *Dicto* suchen);
+jedes Release enthält sie außerdem als `.vsix`-Datei.
 
 Dahinter steckt `dicto lsp`, ein normaler Language Server – damit klappt es auch in Neovim, Helix, Zed und anderen
 LSP-Editoren. `dicto fmt` räumt Einrückung und Leerzeilen auf der Kommandozeile auf; `dicto fmt --check` schlägt in

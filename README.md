@@ -288,7 +288,8 @@ docker run -p 8080:8080 -v "$PWD:/app" -v dicto-data:/data dicto
 `editors/vscode` contains a VS Code extension: **errors while you type** (across files joined with `use`),
 **formatting** (*Format Document* or format on save), **hover** (point at a variable or list to see where it comes
 from and what's in it, including the current contents of a JSON file), syntax highlighting, `#` comments, auto-indent after `:` and
-code folding. Each release ships it as a `.vsix` file (Extensions → `…` → *Install from VSIX…*).
+code folding. Install it from the [VS Code Marketplace](https://marketplace.visualstudio.com/items?itemName=Geha-Projects.dicto-lang) (search for *Dicto* in the Extensions view);
+each release also ships it as a `.vsix` file.
 
 Under the hood it runs `dicto lsp`, a standard language server – so Neovim, Helix, Zed and other LSP editors work too
 (see `editors/vscode/README.md`). `dicto fmt` tidies up indentation and blank lines from the command line;
