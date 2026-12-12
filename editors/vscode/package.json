@@ -1,7 +1,7 @@
 {
   "name": "dicto-lang",
   "displayName": "Dicto",
-  "description": "Dicto for VS Code – syntax highlighting, errors while you type and formatting.",
+  "description": "Dicto for VS Code: syntax highlighting, errors while you type, formatting and hover.",
   "version": "0.8.0",
   "publisher": "geha",
   "license": "MIT",

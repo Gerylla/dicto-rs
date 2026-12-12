@@ -1,0 +1,80 @@
+name: Extension
+
+# Veröffentlicht die VS-Code-Erweiterung im VS Code Marketplace und auf Open VSX.
+# Läuft bei jedem Versions-Tag (`v0.9.0`) und lässt sich unter Actions auch von Hand starten.
+#
+# Beide Marktplätze vertrauen diesem Workflow über Trusted Publishing (OIDC), es liegt kein Token im Repo.
+# Eingeschaltet wird jeder Marktplatz über eine Repository-Variable (Settings → Secrets and variables → Actions):
+#   VSCODE_MARKETPLACE = true   → https://marketplace.visualstudio.com (Publisher `geha`)
+#   OPEN_VSX = true             → https://open-vsx.org (Namespace `geha`)
+# Open VSX verlangt für die allererste Version ein Token: dafür einmal das Secret OVSX_PAT anlegen,
+# danach Trusted Publishing einrichten und das Secret wieder löschen.
+on:
+  push:
+    tags: ["v*"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  package:
+    name: Paket bauen
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npm install --omit=dev --no-audit --no-fund
+        working-directory: editors/vscode
+      - run: npx --yes @vscode/vsce@4 package -o dicto-lang.vsix
+        working-directory: editors/vscode
+      - uses: actions/upload-artifact@v7
+        with:
+          name: extension
+          path: editors/vscode/dicto-lang.vsix
+
+  marketplace:
+    name: VS Code Marketplace
+    needs: package
+    if: vars.VSCODE_MARKETPLACE == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - run: npx --yes @vscode/vsce@4 publish --oidc --skip-duplicate -i dicto-lang.vsix
+
+  openvsx:
+    name: Open VSX
+    needs: package
+    if: vars.OPEN_VSX == 'true'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      id-token: write
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: extension
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+      - name: Veröffentlichen
+        env:
+          OVSX_PAT: ${{ secrets.OVSX_PAT }}
+        run: |
+          if [ -n "$OVSX_PAT" ]; then
+            # Erste Version: mit Token, Namespace anlegen falls nötig
+            npx --yes ovsx create-namespace geha || true
+            npx --yes ovsx publish -i dicto-lang.vsix --skip-duplicate
+          else
+            npx --yes ovsx publish -i dicto-lang.vsix --trusted-publishing --skip-duplicate
+          fi
