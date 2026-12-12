@@ -29,6 +29,7 @@ before 1.0, minor versions may change the language.
   text in backticks inside `show "…"` is shown as inline code
 
 ### Tools
+- The VS Code extension uses vscode-languageclient 12 and needs VS Code 1.91 or newer
 - A logo: the speaking d (`assets/logo/`), used in the README, the playground, the website and as the VS Code file icon
 - `dicto lsp`: language server – errors while you type (across `use` files) and formatting, for any LSP editor
 - `dicto fmt` / `dicto fmt --check`: consistent indentation (4 spaces), no trailing spaces, at most one blank line, keeps Windows line endings (CRLF)
