@@ -28,6 +28,23 @@ cargo clippy --all-targets -- -D warnings
 cargo test
 ```
 
+## How changes get in
+
+`main` is protected: nobody pushes to it directly, every change goes through a pull request.
+
+1. **Fork** the repository (or create a branch if you have write access).
+2. **Branch** from `main` with a short name: `feature/number-input`, `fix/chart-axis`, `docs/lists`.
+3. **Commit** in small steps with messages that say what changed: "Add `sort … by` for lists".
+4. **Open a pull request** against `main` and fill in the template. CI runs formatting, Clippy,
+   the tests on Linux, macOS and Windows, and checks every example.
+5. **Review**: the maintainer looks at it, asks questions or suggests changes.
+6. **Merge**: once CI is green and the review is done, the pull request is squashed into one commit on `main`.
+
+Bigger changes to the language itself, like a new command or new syntax, start as an issue
+(use the "Idea" template), so we can agree on the wording before anyone writes code.
+
+Releases are tags on `main` (`v0.9.0`, …). A tag builds the binaries and the VS Code extension automatically.
+
 ## Where things live
 
 | You want to … | Look at |
