@@ -49,6 +49,7 @@ Deutsch und Englisch.
 | `language "de"` | Sprache der App: setzt `<html lang>` und die Sprache der eingebauten Texte (ja/nein, Ladefehler). Ohne Angabe gilt die Browsersprache der Besucher. |
 | `accent teal` | Akzentfarbe: `indigo` (Standard), `blue`, `teal`, `green`, `orange`, `red`, `pink`, `purple`, `gray` |
 | `navigation left` | Seiten in einer Seitenleiste statt als Reiter oben (`navigation top`) |
+| `icon "logo.svg"` | Symbol im Browser-Tab und, mit `navigation left`, in der Seitenleiste. Eine `.svg`-, `.png`-, `.ico`- oder `.webp`-Datei im Projektordner; `dicto build` kopiert sie mit. |
 
 Das alles gehört an den Anfang der Datei. Jede App hat ein helles und ein dunkles Design; es folgt dem System
 und lässt sich mit dem Knopf neben der Navigation umschalten.
@@ -567,7 +568,7 @@ einen Eintrag in der Liste `checks` an, mit den Feldern `name`, `url`, `online`,
 
 Diese Wörter haben in Dicto eine Bedeutung und können nicht als Namen verwendet werden:
 
-`page` `language` `accent` `navigation` `theme` `check` `use` `remember` `keep` `make` `every` `screen` `show` `when` `for` `if` `otherwise`
+`page` `language` `accent` `navigation` `theme` `icon` `check` `use` `remember` `keep` `make` `every` `screen` `show` `when` `for` `if` `otherwise`
 `api` `add` `remove` `clear` `set` `increase` `decrease` `toggle` `sort` `reverse` `shuffle` `reload` `send` `update` `delete` `go` `notify` `confirm`
 `is` `are` `not` `and` `or` `than` `greater` `bigger` `larger` `more` `less` `smaller` `fewer`
 `above` `over` `below` `under` `at` `empty` `true` `false` `yes` `no` `nothing` `the`

@@ -62,3 +62,4 @@ select{font:inherit;padding:7px 10px;border-radius:9px;border:1px solid var(--li
 .preview-pane.stale #preview{opacity:.35;filter:grayscale(.6);transition:opacity .2s}
 .preview-pane.stale::after{content:attr(data-stale);position:absolute;top:52px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--bg);font-size:.8rem;font-weight:600;padding:6px 12px;border-radius:999px;pointer-events:none}
 .preview-pane.stale.empty::after{display:none}
+img.logo{background:none;object-fit:contain}

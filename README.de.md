@@ -1,5 +1,10 @@
 <div align="center">
 
+<picture>
+  <source media="(prefers-color-scheme: dark)" srcset="assets/logo/dicto-logo-dark.svg">
+  <img src="assets/logo/dicto-logo-light.svg" alt="Dicto.rs" width="300">
+</picture>
+
 # Dicto.rs
 
 **Web-Apps schreiben, als würdest du sie beschreiben.**

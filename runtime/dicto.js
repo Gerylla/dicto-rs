@@ -806,7 +806,7 @@
 
   // ───────────── Code-Blöcke ─────────────
   // Einfaches Hervorheben: Kommentare, Texte in Anführungszeichen und Dicto-Befehle am Zeilenanfang.
-  const CODE_WORDS = /^(\s*)(page|language|accent|navigation|check|api|use|theme|remember|keep|make|every|screen|show|when|for|if|otherwise|add|remove|clear|set|increase|decrease|toggle|sort|reverse|shuffle|reload|send|update|delete|go|notify|confirm|cargo|dicto|npm|git)\b/;
+  const CODE_WORDS = /^(\s*)(page|language|accent|navigation|check|api|use|theme|icon|remember|keep|make|every|screen|show|when|for|if|otherwise|add|remove|clear|set|increase|decrease|toggle|sort|reverse|shuffle|reload|send|update|delete|go|notify|confirm|cargo|dicto|npm|git)\b/;
   function codeTokens(text) {
     const out = [];
     for (const [li, line] of text.split("\n").entries()) {
@@ -1141,7 +1141,14 @@
       const aside = h("aside", "dicto-sidebar");
       aside.dataset.key = "sidebar";
       const brand = h("div", "dicto-brand");
-      brand.append(h("span", "dicto-logo", (app.title.trim()[0] || "D").toUpperCase()), h("span", "dicto-brand-name", app.title));
+      let logo;
+      if (app.icon) {
+        // `icon "logo.svg"`: das eigene Bild statt des Anfangsbuchstabens
+        logo = h("img", "dicto-logo dicto-logo-img");
+        logo.src = app.icon;
+        logo.alt = "";
+      } else logo = h("span", "dicto-logo", (app.title.trim()[0] || "D").toUpperCase());
+      brand.append(logo, h("span", "dicto-brand-name", app.title));
       const foot = h("div", "dicto-sidebar-foot");
       foot.append(themeButton());
       aside.append(brand, nav(screen, true), foot);

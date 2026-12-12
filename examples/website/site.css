@@ -60,8 +60,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .dicto-topnav{position:sticky;top:14px;z-index:20;margin:0 auto 40px;width:fit-content;max-width:100%;
   padding:6px 6px 6px 18px;gap:18px;border:1px solid var(--glass-line);border-radius:999px;
   background:rgb(16 14 23/.6);backdrop-filter:blur(14px) saturate(140%);-webkit-backdrop-filter:blur(14px) saturate(140%)}
-.dicto-topnav::before{content:"dicto.rs";font:700 .9rem var(--display);letter-spacing:-.01em;
-  background:var(--molten);-webkit-background-clip:text;background-clip:text;color:transparent}
+.dicto-topnav::before{content:"";flex:none;width:100px;height:21px;background:url(logo-wordmark.svg) left center/contain no-repeat}
 .dicto-topnav .dicto-nav{background:none;border:0;box-shadow:none;padding:0;gap:2px}
 .dicto-topnav .dicto-nav-link{background:none;color:var(--ash);font:500 .88rem var(--font);padding:8px 14px;border-radius:999px}
 .dicto-topnav .dicto-nav-link:hover{color:var(--bright);background:var(--glass)}
@@ -214,7 +213,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
   .dicto-topnav{padding-left:14px;gap:8px}
   .dicto-topnav .dicto-nav-link{padding:8px 10px}
 }
-@media (max-width:420px){.dicto-topnav::before{display:none}}
+@media (max-width:420px){.dicto-topnav::before{width:22px;height:22px;background-image:url(logo.svg)}}
 @media (prefers-reduced-motion:reduce){
   body::before,.dicto-grid.is-window::after,.dicto-code.is-dictation code,.dicto-button.is-materialize,.dicto-text.is-caption{animation:none}
   .dicto-code.is-dictation code{border-right-color:transparent}

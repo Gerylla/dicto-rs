@@ -6,6 +6,7 @@ before 1.0, minor versions may change the language.
 ## [0.8.0] – charts, forms, detail pages, editor
 
 ### Language
+- `icon "logo.svg"`: your own icon in the browser tab and in the sidebar (`.svg`, `.png`, `.ico`, `.webp`)
 - Lists with fixed entries: `remember meals as "Veggie", "Fish", "Surprise me"` (also numbers: `keep primes as 2, 3, 5`)
 - Reading lists: `first of meals`, `last of meals`, `item 2 of meals`; `total of prices`, `total hours of projects`,
   `average ms of checks`, `highest score of players`, `lowest of prices`
@@ -28,6 +29,7 @@ before 1.0, minor versions may change the language.
   text in backticks inside `show "…"` is shown as inline code
 
 ### Tools
+- A logo: the speaking d (`assets/logo/`), used in the README, the playground, the website and as the VS Code file icon
 - `dicto lsp`: language server – errors while you type (across `use` files) and formatting, for any LSP editor
 - `dicto fmt` / `dicto fmt --check`: consistent indentation (4 spaces), no trailing spaces, at most one blank line, keeps Windows line endings (CRLF)
 - The VS Code extension now shows errors while typing and formats documents (it starts `dicto lsp`)

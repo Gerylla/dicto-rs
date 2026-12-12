@@ -46,6 +46,7 @@ Keywords are not case-sensitive. Names (of variables, components, fields) are.
 | `language "de"` | Language of the app: sets `<html lang>` and the language of built-in texts (yes/no, load errors). Without it, the visitor's browser language is used. |
 | `accent teal` | Accent color: `indigo` (default), `blue`, `teal`, `green`, `orange`, `red`, `pink`, `purple`, `gray` |
 | `navigation left` | Show the pages in a sidebar instead of tabs on top (`navigation top`) |
+| `icon "logo.svg"` | Icon in the browser tab and, with `navigation left`, in the sidebar. An `.svg`, `.png`, `.ico` or `.webp` file in the project folder; `dicto build` copies it along. |
 
 All of these belong at the top of the file. Every app has a light and a dark theme; it follows the system
 and can be switched with the button next to the navigation.
@@ -563,7 +564,7 @@ entry in the list `checks` with the fields `name`, `url`, `online`, `status` (HT
 
 These words have a meaning in Dicto and can't be used as names:
 
-`page` `language` `accent` `navigation` `theme` `check` `use` `remember` `keep` `make` `every` `screen` `show` `when` `for` `if` `otherwise`
+`page` `language` `accent` `navigation` `theme` `icon` `check` `use` `remember` `keep` `make` `every` `screen` `show` `when` `for` `if` `otherwise`
 `api` `add` `remove` `clear` `set` `increase` `decrease` `toggle` `sort` `reverse` `shuffle` `reload` `send` `update` `delete` `go` `notify` `confirm`
 `is` `are` `not` `and` `or` `than` `greater` `bigger` `larger` `more` `less` `smaller` `fewer`
 `above` `over` `below` `under` `at` `empty` `true` `false` `yes` `no` `nothing` `the`

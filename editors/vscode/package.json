@@ -5,6 +5,7 @@
   "version": "0.8.0",
   "publisher": "geha",
   "license": "MIT",
+  "icon": "icon.png",
   "repository": {
     "type": "git",
     "url": "https://github.com/Gerylla/dicto-rs"
@@ -28,7 +29,11 @@
         "extensions": [
           ".dicto"
         ],
-        "configuration": "./language-configuration.json"
+        "configuration": "./language-configuration.json",
+        "icon": {
+          "light": "./icons/dicto.svg",
+          "dark": "./icons/dicto.svg"
+        }
       }
     ],
     "grammars": [

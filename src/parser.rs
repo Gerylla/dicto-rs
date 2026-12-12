@@ -32,6 +32,7 @@ const STATEMENTS: &[&str] = &[
     "api",
     "use",
     "theme",
+    "icon",
     "remember",
     "keep",
     "make",
@@ -43,7 +44,7 @@ const STATEMENTS: &[&str] = &[
     "if",
     "otherwise",
 ];
-const STATEMENTS_NICE: &str = "page, language, accent, navigation, check, api, use, theme, remember, keep, make, every, screen, show, when, for each, if, otherwise";
+const STATEMENTS_NICE: &str = "page, language, accent, navigation, check, api, use, theme, icon, remember, keep, make, every, screen, show, when, for each, if, otherwise";
 const ACTIONS: &[&str] = &[
     "add",
     "remove",
@@ -165,6 +166,8 @@ const SYNONYMS: &[(&str, &str)] = &[
     ("toast", "notify"),
     ("ask", "confirm"),
     ("theme", "accent"),
+    ("favicon", "icon"),
+    ("logo", "icon"),
     ("sidebar", "navigation left"),
     ("ping", "check"),
     ("monitor", "check"),
@@ -320,6 +323,7 @@ pub struct Parser<'s> {
     checks: Vec<Check>,
     apis: Vec<Api>,
     theme: Option<(String, Span)>,
+    icon: Option<(String, Span)>,
     state: Vec<State>,
     components: Vec<Component>,
     timers: Vec<Timer>,
@@ -358,6 +362,7 @@ pub fn parse(src: &str, lines: &[Line]) -> Result<Program, Vec<Error>> {
         checks: Vec::new(),
         apis: Vec::new(),
         theme: None,
+        icon: None,
         state: Vec::new(),
         components: Vec::new(),
         timers: Vec::new(),
@@ -415,6 +420,8 @@ pub fn parse(src: &str, lines: &[Line]) -> Result<Program, Vec<Error>> {
         apis: p.apis,
         theme: p.theme,
         theme_css: None,
+        icon_span: p.icon.as_ref().map(|(_, s)| *s).unwrap_or((0, 0)),
+        icon: p.icon.map(|(path, _)| path),
         state: p.state,
         components: p.components,
         timers: p.timers,
@@ -699,6 +706,45 @@ impl<'s> Parser<'s> {
                         ));
                     }
                     self.theme = Some((path, span));
+                }
+                "icon" => {
+                    if !top {
+                        return Err(Error::new(
+                            tr!("`icon` gehört ganz nach oben.", "`icon` belongs at the very top."),
+                            tok.start,
+                            tok.end,
+                        ));
+                    }
+                    c.bump();
+                    let (s, _) = c.pos();
+                    let path = self.plain_str(&mut c, tr!("Welches Bild?", "Which image?"), "icon \"logo.svg\"")?;
+                    let span = (s, c.prev_end());
+                    self.end(&c)?;
+                    no_block(colon)?;
+                    let lower = path.to_lowercase();
+                    if ![".svg", ".png", ".ico", ".webp"].iter().any(|ext| lower.ends_with(ext))
+                        || path.starts_with(['/', '\\'])
+                        || path.contains("..")
+                        || path.contains(':')
+                        || path.contains(['"', '<', '>', '&', '\''])
+                    {
+                        return Err(Error::new(
+                            tr!(
+                                "Ein Icon ist eine `.svg`-, `.png`-, `.ico`- oder `.webp`-Datei im Projektordner, z.B. `icon \"logo.svg\"`.",
+                                "An icon is a `.svg`, `.png`, `.ico` or `.webp` file in the project folder, e.g. `icon \"logo.svg\"`."
+                            ),
+                            span.0,
+                            span.1,
+                        ));
+                    }
+                    if self.icon.is_some() {
+                        return Err(Error::new(
+                            tr!("Es gibt schon ein `icon`.", "There already is an `icon`."),
+                            span.0,
+                            span.1,
+                        ));
+                    }
+                    self.icon = Some((path, span));
                 }
                 "use" => {
                     // Gültige `use`-Zeilen entfernt schon `compile_file` – hier landen nur die anderen.
