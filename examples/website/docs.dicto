@@ -108,6 +108,7 @@ screen "Docs":
             show "Words you can't use as names."
 
     show "This website is a Dicto app too. The documentation lives in docs.dicto." as "footer"
+    show link "Made in Vienna by Gerhard Haschka" to "https://geha-projects.at" as "footer"
 
 # ── Chapters ──────────────────────────────────────────
 
