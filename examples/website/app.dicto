@@ -134,6 +134,7 @@ screen "Home":
         show link "See examples" to page "Examples" as "glass"
 
     show "This website is written in Dicto: two .dicto files and one stylesheet · open source under MIT or Apache 2.0" as "footer"
+    show link "Made in Vienna by Gerhard Haschka" to "https://geha-projects.at" as "footer"
 
 # ── Examples ──────────────────────────────────────────
 
@@ -309,3 +310,4 @@ screen "Get started":
             show link "Open an issue →" to "https://github.com/Gerylla/dicto-rs/issues"
 
     show "This website is written in Dicto: two .dicto files and one stylesheet · open source under MIT or Apache 2.0" as "footer"
+    show link "Made in Vienna by Gerhard Haschka" to "https://geha-projects.at" as "footer"

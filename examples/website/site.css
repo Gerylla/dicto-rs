@@ -194,6 +194,8 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
 .dicto-card.is-step{border-radius:20px;background:var(--glass);border:1px solid var(--glass-line);box-shadow:none}
 .dicto-card.is-step > .dicto-heading{font:700 1.05rem var(--display);white-space:pre;letter-spacing:-.02em}
 .dicto-text.is-footer{align-self:center;text-align:center;margin-top:90px;font:400 .72rem var(--mono);color:#6e6a80}
+.dicto-link.is-footer{align-self:center;margin-top:-6px;font:400 .72rem var(--mono);color:#8a8699;text-decoration:none}
+.dicto-link.is-footer:hover{color:var(--bright);text-decoration:underline}
 .dicto-inline-code{font-family:var(--mono);font-size:.82em;background:rgb(255 255 255/.07);color:var(--bright)}
 .dicto-input{background:rgb(255 255 255/.05);border-color:var(--glass-line);color:var(--bright);border-radius:999px;padding:0 18px}
 .dicto-chart{--s0:var(--ember)}
