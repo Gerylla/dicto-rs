@@ -557,7 +557,15 @@ screen "Docs/{topic}":
             otherwise if topic is "Styles":
                 show "Building apps" as "doc-kicker"
                 show heading "Colors and themes" as "doc-title"
-                show "Add `in …` to texts, headings and buttons for color and emphasis. For a complete look of your own, bring a stylesheet." as "doc-lead"
+                show "The look of an app comes from three layers. Each one sits above the one before and wins where both say something." as "doc-lead"
+
+                show heading "Where the look comes from" as "doc-h2"
+                show "1. The built in design. The compiler puts a finished stylesheet into every app, with a light and a dark theme that follow the system. Every element gets a fixed CSS class." as "ref"
+                show "2. Settings in Dicto. `accent teal` and `navigation left` at the top of the file, `in green`, `bold` or `small` on single elements. Enough for most apps, no CSS needed." as "ref"
+                show "3. Your own theme. `theme \"site.css\"` adds your stylesheet after the built in one, so your rules win. With `as \"hero\"` you give elements names you can style." as "ref"
+                show "The `.dicto` file says what is on the page, the design decides how it looks. That keeps the code short and readable."
+
+                show heading "Colors and emphasis" as "doc-h2"
 
                 show code:
                     show "Saved" in green
@@ -580,6 +588,13 @@ screen "Docs/{topic}":
                 show "`as \"hero\"` adds the CSS class `is-hero`. It works on texts, headings, buttons, links, cards, grids and code blocks. Names use lowercase letters, digits and `-`." as "ref"
                 show "The built in colors are CSS variables such as `--bg`, `--surface`, `--ink`, `--muted` and `--accent`. Override them in your theme." as "ref"
                 show "Fonts and images next to the stylesheet are served by `dicto dev` and copied by `dicto build`. Saving the stylesheet reloads the page." as "ref"
+                show "A small theme: `:root {{ --accent: #ff4d8d }}` changes the accent color everywhere, `:root[data-theme=dark] {{ --bg: #07060b }}` the background in dark mode, and `.dicto-text.is-hero {{ font-size: 3rem }}` styles everything named `hero`." as "ref"
+
+                show heading "Classes of the built in elements" as "doc-h2"
+                show "Texts `dicto-text`, headings `dicto-heading`, buttons `dicto-button`, links `dicto-link`, input fields `dicto-input`, checkboxes `dicto-check`." as "ref"
+                show "Cards `dicto-card`, grids `dicto-grid`, stats `dicto-stat`, badges `dicto-badge`, tables `dicto-table`, progress bars `dicto-progress`, charts `dicto-chart`, images `dicto-image`, code `dicto-code`." as "ref"
+                show "Navigation `dicto-topnav` or `dicto-sidebar` with links `dicto-nav-link`, the page content `dicto-main`, messages from `notify` `dicto-toast`." as "ref"
+                show "On top of that, `as \"name\"` adds `is-name`, `in green` adds `c-green` and `bold` adds `c-bold`. The accent color sits on `<html data-accent>`, light or dark mode on `<html data-theme>`." as "ref"
                 show "This website is the example: a few `.dicto` files and one stylesheet, `site.css`."
 
                 show link "Next: Loading and saving →" to page "Docs/Data" as "pager"

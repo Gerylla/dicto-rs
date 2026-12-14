@@ -159,6 +159,20 @@ and raster `data:image/…` (images). Anything else (like `javascript:`) is bloc
 
 ## 5. Colors and styles
 
+The look of an app comes from three layers. Each one sits above the one before and wins where both say something.
+
+1. **The built-in design.** The compiler puts a finished stylesheet into every app, with a light and a dark theme
+   that follow the system (the button next to the navigation switches). Every element gets a fixed CSS class, see the
+   table at the end of this chapter.
+2. **Settings in Dicto.** `accent teal` and `navigation left` at the top of the file, `in green`, `bold` or `small` on
+   single elements. Enough for most apps, no CSS needed.
+3. **Your own theme.** `theme "site.css"` adds your stylesheet after the built-in one, so your rules win. With
+   `as "hero"` you give elements names you can style.
+
+The `.dicto` file says *what* is on the page, the design decides how it looks. That keeps the code short and readable.
+
+### Colors and emphasis
+
 Add `in …` to texts, headings and buttons:
 
 ```
@@ -191,6 +205,41 @@ show card as "pricing":
 - The built-in colors are CSS variables (`--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--accent`, …) – override
   them in your theme, also for dark mode (`:root[data-theme=dark]`).
 - `dicto dev` reloads when the stylesheet changes. `examples/website` is a complete example.
+
+A small theme:
+
+```css
+:root { --accent: #ff4d8d; --r: 4px; }               /* new accent color, sharper corners */
+:root[data-theme=dark] { --bg: #07060b; }            /* darker background in dark mode */
+.dicto-text.is-hero { font-size: 3rem; font-weight: 700; }
+.dicto-card.is-pricing { border: 2px solid var(--accent); }
+```
+
+### CSS classes of the built-in elements
+
+| Element | Class |
+|---|---|
+| `show "…"` | `dicto-text` |
+| `show heading` | `dicto-heading` |
+| `show button` | `dicto-button` |
+| `show link` | `dicto-link` |
+| `show input`, `email`, `date`, `choice`, `textarea` | `dicto-input` |
+| `show checkbox` | `dicto-check` |
+| `show card` | `dicto-card` |
+| `show grid` | `dicto-grid` |
+| `show stat` | `dicto-stat` (with `dicto-stat-label`, `dicto-stat-value`) |
+| `show badge` | `dicto-badge` |
+| `show table` | `dicto-table` |
+| `show progress` | `dicto-progress` |
+| `show chart …` | `dicto-chart` |
+| `show image` | `dicto-image` |
+| `show code` | `dicto-code` |
+| Navigation | `dicto-topnav` (top) or `dicto-sidebar` (left), links `dicto-nav-link` |
+| Page content | `dicto-main` |
+| `notify` | `dicto-toast` |
+
+On top of that, `as "name"` adds `is-name`, `in green` adds `c-green` and `bold` adds `c-bold`.
+The accent color sits on `<html data-accent="…">`, light or dark mode on `<html data-theme="…">`.
 
 ## 6. Reacting to clicks
 
