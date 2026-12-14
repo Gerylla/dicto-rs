@@ -15,6 +15,8 @@
 
 [Playground](https://gerylla.github.io/dicto-rs) · [Language guide](docs/language.md) · [Deutsch](README.de.md)
 
+<a href="https://gerylla.github.io/dicto-rs"><img src="assets/demo.gif" alt="A few lines of Dicto typed in the playground, the app appears right next to them" width="800"></a>
+
 </div>
 
 ```
