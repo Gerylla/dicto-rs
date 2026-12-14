@@ -808,6 +808,28 @@ when button is clicked:
     }
 
     #[test]
+    fn beschreibung_fuer_suchmaschinen() {
+        let p = ok("page \"Lunch\"\ndescription \"Pick what's for lunch,   in <one> click & done.\"\nshow \"x\"");
+        let html = codegen::page(&p, None).html;
+        let d = "Pick what's for lunch, in &lt;one&gt; click &amp; done.";
+        assert!(html.contains(&format!(r#"<meta name="description" content="{d}">"#)), "{html}");
+        assert!(html.contains(&format!(r#"<meta property="og:description" content="{d}">"#)), "{html}");
+        assert!(html.contains(r#"<meta property="og:title" content="Lunch">"#), "{html}");
+        // gehört nicht in die Daten für die Laufzeit
+        assert!(!json(&p).contains("description"));
+        // ohne Beschreibung keine Meta-Zeilen
+        assert!(!codegen::page(&ok("show \"x\""), None).html.contains("og:"));
+        assert!(err("description \"  \"").contains("leer"));
+        assert!(err("description \"a\"\ndescription \"b\"").contains("schon eine"));
+        assert!(err("show \"x\"\nwhen button is clicked:\n    description \"a\"").contains("description"));
+        assert!(err("descripton \"a\"").contains("description"), "Tippfehler wird erkannt");
+        // bleibt als Name erlaubt
+        ok(
+            "remember description as \"x\"\nshow description\nremember items as empty list\nfor each i in items:\n    show i.description",
+        );
+    }
+
+    #[test]
     fn eigenes_icon() {
         assert!(err("icon \"logo.gif\"").contains("Projektordner"));
         assert!(err("icon \"../logo.svg\"").contains("Projektordner"));

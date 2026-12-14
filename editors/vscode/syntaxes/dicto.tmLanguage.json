@@ -91,7 +91,7 @@
           }
         },
         {
-          "match": "^\\s*(page|screen|language|accent|navigation|check|api|use|theme|icon)\\b",
+          "match": "^\\s*(page|description|screen|language|accent|navigation|check|api|use|theme|icon)\\b",
           "captures": {
             "1": {
               "name": "storage.type.dicto"

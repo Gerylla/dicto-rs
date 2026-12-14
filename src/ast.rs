@@ -29,6 +29,9 @@ pub struct Program {
     pub icon: Option<String>,
     #[serde(skip)]
     pub icon_span: Span,
+    /// `description "…"` – Beschreibung für Suchmaschinen und Link-Vorschauen
+    #[serde(skip)]
+    pub description: Option<String>,
     pub state: Vec<State>,
     pub components: Vec<Component>,
     pub timers: Vec<Timer>,

@@ -3,6 +3,11 @@
 All notable changes to Dicto are listed here. Dicto follows [Semantic Versioning](https://semver.org/);
 before 1.0, minor versions may change the language.
 
+## [Unreleased]
+
+### Language
+- `description "Plan lunch with your team."`: a short description for search engines and link previews. `description` stays allowed as a name for your own variables and fields
+
 ## [0.8.1] – hover, Marketplace, crates.io
 
 ### Tools
