@@ -151,11 +151,13 @@ screen "Docs/{topic}":
                 show heading "The top of the file" as "doc-h2"
                 show code:
                     page "My app"
+                    description "Plan lunch with your team."
                     language "en"
                     accent teal
                     navigation left
                     icon "logo.svg"
                 show "`page` sets the title in the browser tab." as "ref"
+                show "`description` is a sentence or two about the app. Search engines show it below the title, and chat apps use it when someone shares the link." as "ref"
                 show "`language` sets the language of the page and of the texts Dicto writes for you, such as yes and no or loading errors. Without it, the visitor's browser language decides." as "ref"
                 show "`accent` picks the main color: indigo, blue, teal, green, orange, red, pink, purple or gray." as "ref"
                 show "`navigation left` shows the pages in a sidebar. By default they sit in a bar at the top." as "ref"

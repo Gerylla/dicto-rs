@@ -43,6 +43,7 @@ Keywords are not case-sensitive. Names (of variables, components, fields) are.
 | Command | Meaning |
 |---|---|
 | `page "My app"` | Title of the app (browser tab) |
+| `description "Plan lunch with your team."` | Short description of the app. Search engines show it below the title, and chat apps show it in link previews. One or two sentences are enough. |
 | `language "de"` | Language of the app: sets `<html lang>` and the language of built-in texts (yes/no, load errors). Without it, the visitor's browser language is used. |
 | `accent teal` | Accent color: `indigo` (default), `blue`, `teal`, `green`, `orange`, `red`, `pink`, `purple`, `gray` |
 | `navigation left` | Show the pages in a sidebar instead of tabs on top (`navigation top`) |

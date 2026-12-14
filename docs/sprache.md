@@ -46,6 +46,7 @@ Deutsch und Englisch.
 | Befehl | Bedeutung |
 |---|---|
 | `page "Meine App"` | Titel der App (Browser-Tab) |
+| `description "Mittagessen im Team planen."` | Kurze Beschreibung der App. Suchmaschinen zeigen sie unter dem Titel, Chat-Apps in der Linkvorschau. Ein, zwei Sätze reichen. |
 | `language "de"` | Sprache der App: setzt `<html lang>` und die Sprache der eingebauten Texte (ja/nein, Ladefehler). Ohne Angabe gilt die Browsersprache der Besucher. |
 | `accent teal` | Akzentfarbe: `indigo` (Standard), `blue`, `teal`, `green`, `orange`, `red`, `pink`, `purple`, `gray` |
 | `navigation left` | Seiten in einer Seitenleiste statt als Reiter oben (`navigation top`) |

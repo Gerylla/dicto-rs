@@ -3,6 +3,7 @@
 # Run it with `dicto dev examples/website/app.dicto`
 
 page "Dicto.rs: web apps, the way you'd say them"
+description "Dicto is a small language for web apps that reads almost like plain speech. A compiler written in Rust turns it into one fast, secure page."
 language "en"
 accent orange
 navigation top

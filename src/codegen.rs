@@ -58,6 +58,17 @@ fn render(p: &Program, dev: Option<u64>, with_csp: bool) -> Page {
         sha256_source(CSS),
     );
     let icon = p.icon.as_deref().map(esc).unwrap_or_else(|| "data:,".to_string());
+    // `description "…"`: für Suchmaschinen und Link-Vorschauen (Messenger, Discord, …)
+    let description = p
+        .description
+        .as_deref()
+        .map(|d| {
+            let d = esc(d);
+            format!(
+                "<meta name=\"description\" content=\"{d}\">\n<meta property=\"og:title\" content=\"{title}\">\n<meta property=\"og:description\" content=\"{d}\">\n"
+            )
+        })
+        .unwrap_or_default();
     let theme_tag = if theme.is_empty() { String::new() } else { format!("\n<style>{theme}</style>") };
     let meta = if with_csp {
         format!("<meta http-equiv=\"Content-Security-Policy\" content=\"{csp}\">\n")
@@ -72,7 +83,7 @@ fn render(p: &Program, dev: Option<u64>, with_csp: bool) -> Page {
 {meta}<meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="color-scheme" content="light dark">
 <meta name="generator" content="Dicto {version}">
-<title>{title}</title>
+{description}<title>{title}</title>
 <link rel="icon" href="{icon}">
 <style>{CSS}</style>{theme_tag}
 </head>

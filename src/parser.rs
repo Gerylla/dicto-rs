@@ -44,7 +44,10 @@ pub(crate) const STATEMENTS: &[&str] = &[
     "if",
     "otherwise",
 ];
-const STATEMENTS_NICE: &str = "page, language, accent, navigation, check, api, use, theme, icon, remember, keep, make, every, screen, show, when, for each, if, otherwise";
+/// Wörter, die eine Zeile beginnen können, aber trotzdem als Name erlaubt bleiben
+/// (`description` ist ein häufiger Feld- und Variablenname).
+pub(crate) const OPEN_STATEMENTS: &[&str] = &["description"];
+const STATEMENTS_NICE: &str = "page, description, language, accent, navigation, check, api, use, theme, icon, remember, keep, make, every, screen, show, when, for each, if, otherwise";
 pub(crate) const ACTIONS: &[&str] = &[
     "add",
     "remove",
@@ -324,6 +327,7 @@ pub struct Parser<'s> {
     apis: Vec<Api>,
     theme: Option<(String, Span)>,
     icon: Option<(String, Span)>,
+    description: Option<String>,
     state: Vec<State>,
     components: Vec<Component>,
     timers: Vec<Timer>,
@@ -363,6 +367,7 @@ pub fn parse(src: &str, lines: &[Line]) -> Result<Program, Vec<Error>> {
         apis: Vec::new(),
         theme: None,
         icon: None,
+        description: None,
         state: Vec::new(),
         components: Vec::new(),
         timers: Vec::new(),
@@ -422,6 +427,7 @@ pub fn parse(src: &str, lines: &[Line]) -> Result<Program, Vec<Error>> {
         theme_css: None,
         icon_span: p.icon.as_ref().map(|(_, s)| *s).unwrap_or((0, 0)),
         icon: p.icon.map(|(path, _)| path),
+        description: p.description,
         state: p.state,
         components: p.components,
         timers: p.timers,
@@ -746,6 +752,45 @@ impl<'s> Parser<'s> {
                     }
                     self.icon = Some((path, span));
                 }
+                "description" => {
+                    if !top {
+                        return Err(Error::new(
+                            tr!("`description` gehört ganz nach oben.", "`description` belongs at the very top."),
+                            tok.start,
+                            tok.end,
+                        ));
+                    }
+                    c.bump();
+                    let (s, _) = c.pos();
+                    let text = self.plain_str(
+                        &mut c,
+                        tr!("Wie lautet die Beschreibung?", "What's the description?"),
+                        "description \"A small app for planning lunch.\"",
+                    )?;
+                    let span = (s, c.prev_end());
+                    self.end(&c)?;
+                    no_block(colon)?;
+                    let text = text.split_whitespace().collect::<Vec<_>>().join(" ");
+                    if text.is_empty() {
+                        return Err(Error::new(
+                            tr!("Die Beschreibung ist leer.", "The description is empty."),
+                            span.0,
+                            span.1,
+                        )
+                        .help(tr!(
+                            "Ein, zwei Sätze, worum es in der App geht. Suchmaschinen zeigen sie unter dem Titel an.",
+                            "One or two sentences about what the app is for. Search engines show it below the title."
+                        )));
+                    }
+                    if self.description.is_some() {
+                        return Err(Error::new(
+                            tr!("Es gibt schon eine `description`.", "There already is a `description`."),
+                            span.0,
+                            span.1,
+                        ));
+                    }
+                    self.description = Some(text);
+                }
                 "use" => {
                     // Gültige `use`-Zeilen entfernt schon `compile_file` – hier landen nur die anderen.
                     return Err(if top {
@@ -1019,7 +1064,10 @@ impl<'s> Parser<'s> {
                         .label(tr!("hier ist kein `when` drumherum", "there is no `when` around this"))
                         .help(tr!("Pack es in einen `when`-Block:\n\n    show button \"…\"\n    when button is clicked:\n        {word} …", "Put it inside a `when` block:\n\n    show button \"…\"\n    when button is clicked:\n        {word} …")));
                 }
-                _ => return Err(self.unknown(&c, word, tok, STATEMENTS, STATEMENTS_NICE)),
+                _ => {
+                    let known: Vec<&str> = STATEMENTS.iter().chain(OPEN_STATEMENTS).copied().collect();
+                    return Err(self.unknown(&c, word, tok, &known, STATEMENTS_NICE));
+                }
             }
         }
         Ok(())

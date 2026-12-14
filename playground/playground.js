@@ -45,7 +45,7 @@ function applyUi() {
 
 // ───────────── Syntax-Highlighting ─────────────
 const KW = /\b(if|otherwise|else|when|for|each|every|where|sorted|by|descending|clicked|pressed)\b/;
-const DEF = /^(\s*)(page|language|remember|keep|make|screen|api|use|theme|icon)\b/;
+const DEF = /^(\s*)(page|description|language|remember|keep|make|screen|api|use|theme|icon)\b/;
 const RULES = [
   ["cmt", /#.*/y],
   ["str", /"[^"]*"?|„[^“”]*[“”]?/y],

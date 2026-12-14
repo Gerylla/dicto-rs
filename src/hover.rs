@@ -34,6 +34,12 @@ pub fn hover(parts: &[Part], file: usize, offset: usize) -> Option<String> {
     {
         return None;
     }
+    // `description "…"` am Zeilenanfang ist der Befehl, nicht eine Variable gleichen Namens
+    if parser::OPEN_STATEMENTS.contains(&lower.as_str())
+        && src[..start].rsplit('\n').next().is_some_and(|l| l.trim().is_empty())
+    {
+        return None;
+    }
     let lines = all_lines(parts);
     let here = lines.iter().position(|l| l.file == file && l.start <= offset && offset <= l.start + l.text.len());
     let program = parse(parts);
