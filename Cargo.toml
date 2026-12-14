@@ -10,7 +10,7 @@ homepage = "https://dictors.geha-projects.at"
 readme = "README.md"
 keywords = ["language", "compiler", "web", "beginner", "no-code"]
 categories = ["compilers", "web-programming", "command-line-utilities"]
-exclude = ["playground/dicto.wasm", ".github", "editors/vscode/*.vsix"]
+exclude = ["playground/dicto.wasm", ".github", "editors/vscode/*.vsix", "assets/demo.gif"]
 
 [features]
 default = ["cli"]
