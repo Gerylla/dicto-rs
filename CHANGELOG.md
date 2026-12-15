@@ -6,7 +6,14 @@ before 1.0, minor versions may change the language.
 ## [Unreleased]
 
 ### Language
+- Jump targets: every heading can be reached with a link like `show link "Contact" to "#contact"`. The compiler checks that the target exists
 - `description "Plan lunch with your team."`: a short description for search engines and link previews. `description` stays allowed as a name for your own variables and fields
+
+### Fixes
+- Links to `#something` no longer jump back to the top of the page. Only `#/…` changes the page, the back button returns to the previous jump target, and opening a page with `#contact` scrolls there
+
+### Tools
+- Browser tests for the runtime (`tests/browser`), run in CI
 
 ## [0.8.1] – hover, Marketplace, crates.io
 

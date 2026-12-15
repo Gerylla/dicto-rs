@@ -144,6 +144,27 @@ schreibst du doppelt: `"{{name}}"`.
 Eingabefelder, Knöpfe und Checkboxen, die direkt hintereinander stehen, kommen automatisch in eine Zeile.
 Enter in einem Eingabefeld drückt den nächsten Knopf.
 
+### Sprungziele
+
+Jede Überschrift ist ein Sprungziel. Der Name kommt aus dem Text: klein geschrieben, Umlaute ausgeschrieben,
+Leer- und Satzzeichen werden zu `-`. So springt ein Link weiter nach unten:
+
+```
+show link "Kontakt" to "#kontakt"
+show link "Über uns" to "#ueber-uns"
+
+show heading "Über uns"
+…
+show heading "Kontakt"
+```
+
+- Kartentitel zählen auch. Kommt dieselbe Überschrift zweimal vor, heißt die zweite `#faq-2`.
+- `#top` führt zurück an den Anfang der Seite.
+- Der Compiler prüft die Links: `"#kontak"` gibt einen Fehler mit Vorschlag.
+- Ein Sprungziel bleibt auf der aktuellen Seite, und die Zurück-Taste im Browser funktioniert wie gewohnt.
+  Seitenwechsel gehen mit `to page "…"` (siehe [Seiten](#10-seiten)).
+- In einer Reaktion geht es genauso: `go to "#kontakt"`.
+
 ### Formularfelder
 
 | Befehl | Ergebnis |

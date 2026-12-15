@@ -388,7 +388,8 @@
           break;
         }
         case "go": {
-          const href = pageHref(a.to ? str(ev(a.to, sc)) : a.screen);
+          const to = a.to ? str(ev(a.to, sc)) : a.screen;
+          const href = to.startsWith("#") ? to : pageHref(to);
           if (href) location.hash = href;
           break;
         }
@@ -534,6 +535,30 @@
     return seen[base] > 1 ? `${base}~${seen[base]}` : base;
   }
 
+  // Sprungziele: jede Überschrift bekommt eine id aus ihrem Text („Über uns“ → `#ueber-uns`),
+  // gleiche Überschriften `#faq`, `#faq-2`, … Muss zu `parser::anchor` im Compiler passen.
+  let usedAnchors = new Map();
+  function anchorOf(text) {
+    let out = "";
+    for (const ch of String(text).toLowerCase()) {
+      const r = { "ä": "ae", "ö": "oe", "ü": "ue", "ß": "ss" }[ch];
+      if (r) out += r;
+      else if (/[\p{L}\p{N}]/u.test(ch)) out += ch;
+      else if (!out.endsWith("-")) out += "-";
+    }
+    return out.replace(/^-+|-+$/g, "");
+  }
+  function heading(tag, cls, text) {
+    const el = h(tag, cls, text);
+    const base = anchorOf(text);
+    if (base) {
+      const n = (usedAnchors.get(base) || 0) + 1;
+      usedAnchors.set(base, n);
+      el.id = n > 1 ? `${base}-${n}` : base;
+    }
+    return el;
+  }
+
   function renderNodes(nodes, sc, box, key, inCard) {
     nodes.forEach((n, i) => renderNode(n, sc, box, `${key}.${i}`, inCard));
   }
@@ -541,7 +566,7 @@
   function renderNode(n, sc, box, key, inCard) {
     switch (n.k) {
       case "heading":
-        box.append(h(inCard ? "h3" : "h1", "dicto-heading" + styles(n), str(ev(n.text, sc))));
+        box.append(heading(inCard ? "h3" : "h1", "dicto-heading" + styles(n), str(ev(n.text, sc))));
         break;
       case "para": {
         // `so etwas` in Backticks wird als Code gezeigt
@@ -668,7 +693,7 @@
       }
       case "card": {
         const c = h("section", "dicto-card" + styles(n));
-        if (n.title) c.append(h("h3", "dicto-heading", str(ev(n.title, sc))));
+        if (n.title) c.append(heading("h3", "dicto-heading", str(ev(n.title, sc))));
         renderNodes(n.children, sc, c, key, true);
         group(c);
         box.append(c);
@@ -1048,9 +1073,12 @@
   // Seiten und Detailseiten (`screen "Server/{name}"` ↔ `#/server/Webserver`)
   const isParam = (seg) => /^\{.+\}$/.test(seg);
   const navScreens = () => app.screens.filter((x) => !(x.params && x.params.length));
+  // `#/server` wechselt die Seite, `#kontakt` ist ein Sprungziel auf der aktuellen Seite.
+  const isRoute = (hash) => hash === "" || hash === "#" || hash.startsWith("#/");
+  let routeHash = isRoute(location.hash) ? location.hash : "";
   function currentRoute() {
     if (!app.screens.length) return null;
-    const segs = location.hash.replace(/^#\/?/, "").split("/");
+    const segs = routeHash.replace(/^#\/?/, "").split("/");
     for (const sc of app.screens) {
       const pat = sc.slug.split("/");
       if (pat.length !== segs.length) continue;
@@ -1137,6 +1165,7 @@
   }
 
   function render() {
+    usedAnchors = new Map();
     const route = currentRoute();
     const screen = route && route.screen;
     const sidebar = app.nav_left && navScreens().length > 1;
@@ -1175,7 +1204,7 @@
     main.id = "dicto-content";
     main.tabIndex = -1;
     const content = h("div", "dicto-content");
-    content.dataset.key = "content:" + (screen ? location.hash : "");
+    content.dataset.key = "content:" + (screen ? routeHash : "");
     for (const [k, msg] of Object.entries(loadErrors)) {
       const e = h("div", "dicto-error", msg);
       e.setAttribute("role", "alert");
@@ -1205,6 +1234,7 @@
     const box = h("div");
     box.append(shell);
     morph(root, box);
+    if (pendingAnchor && scrollToAnchor(pendingAnchor)) pendingAnchor = null;
     showLoading();
     refetchChanged();
     if (chartObserver) for (const f of root.querySelectorAll(".dicto-chart")) chartObserver.observe(f);
@@ -1278,6 +1308,19 @@
     }
   }
 
+  // `#kontakt`: hinscrollen, sobald es das Ziel gibt (Daten laden evtl. noch).
+  let pendingAnchor = isRoute(location.hash) ? null : location.hash;
+  function scrollToAnchor(hash) {
+    let id = hash.slice(1);
+    try { id = decodeURIComponent(id); } catch (_) {}
+    if (id === "" || id.toLowerCase() === "top") { window.scrollTo(0, 0); return true; }
+    const el = document.getElementById(id);
+    if (!el) return false;
+    el.scrollIntoView();
+    return true;
+  }
+  if (pendingAnchor) setTimeout(() => { pendingAnchor = null; }, 5000);
+
   // ───────────── Start ─────────────
   const sameKind = (a, b) => typeof a === typeof b && Array.isArray(a) === Array.isArray(b);
 
@@ -1325,5 +1368,24 @@
   for (const t of app.timers) setInterval(async () => { await run(t.actions, state, true); render(); }, t.ms);
   // Uhrzeit (`current time`) aktuell halten
   if (/"k":"(now|days)"/.test(JSON.stringify(app))) setInterval(render, 15000);
-  window.addEventListener("hashchange", () => { render(); window.scrollTo(0, 0); });
+  window.addEventListener("hashchange", () => {
+    const hash = location.hash;
+    if (isRoute(hash)) {
+      routeHash = hash;
+      pendingAnchor = null;
+      render();
+      window.scrollTo(0, 0);
+      return;
+    }
+    // Sprungziel: auf der Seite bleiben, zu der es gehört (auch nach Zurück im Browser)
+    const st = history.state && typeof history.state === "object" ? history.state : {};
+    if (typeof st.dictoRoute === "string" && st.dictoRoute !== routeHash) {
+      routeHash = st.dictoRoute;
+      pendingAnchor = hash;
+      render();
+    } else {
+      try { history.replaceState({ ...st, dictoRoute: routeHash }, ""); } catch (_) {}
+      if (!scrollToAnchor(hash)) pendingAnchor = hash;
+    }
+  });
 })();
