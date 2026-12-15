@@ -340,6 +340,13 @@ pub struct Parser<'s> {
 
 /// "Über uns & Kontakt" → "ueber-uns-kontakt"
 fn slugify(name: &str) -> String {
+    let slug = anchor(name);
+    if slug.is_empty() { "seite".into() } else { slug }
+}
+
+/// Sprungziel einer Überschrift: "Über uns & Kontakt" → "ueber-uns-kontakt" (leer, wenn nichts übrig bleibt).
+/// Muss zu `anchorOf` in `runtime/dicto.js` passen.
+pub(crate) fn anchor(name: &str) -> String {
     let mut out = String::new();
     for ch in name.to_lowercase().chars() {
         match ch {
@@ -352,8 +359,7 @@ fn slugify(name: &str) -> String {
             _ => {}
         }
     }
-    let slug = out.trim_matches('-').to_string();
-    if slug.is_empty() { "seite".into() } else { slug }
+    out.trim_matches('-').to_string()
 }
 
 pub fn parse(src: &str, lines: &[Line]) -> Result<Program, Vec<Error>> {

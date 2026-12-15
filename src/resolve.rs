@@ -155,7 +155,15 @@ pub fn resolve(p: &mut Program) -> Result<(), Vec<Error>> {
     }
 
     let screens = p.screens.iter().map(|s| s.name.clone()).collect();
-    let mut r = Res { kinds, scopes: Vec::new(), screens, apis: p.apis.clone() };
+    let mut anchors = Some(Vec::new());
+    collect_anchors(&p.body, &mut anchors);
+    for k in &p.components {
+        collect_anchors(&k.body, &mut anchors);
+    }
+    for sc in &p.screens {
+        collect_anchors(&sc.body, &mut anchors);
+    }
+    let mut r = Res { kinds, scopes: Vec::new(), screens, apis: p.apis.clone(), anchors };
     let mut check = |res: R<()>| {
         if let Err(e) = res {
             errors.push(e);
@@ -209,6 +217,50 @@ fn collect(nodes: &[Node], out: &mut Vec<(String, Kind, Span)>) {
     }
 }
 
+/// Sprungziele der Überschriften einsammeln. Steht eine Überschrift erst zur Laufzeit fest
+/// (`show heading name`), lässt sich nichts prüfen → `None`.
+fn collect_anchors(nodes: &[Node], out: &mut Option<Vec<String>>) {
+    let add = |text: &Expr, out: &mut Option<Vec<String>>| match literal(text) {
+        Some(t) => {
+            if let Some(v) = out {
+                v.push(crate::parser::anchor(&t));
+            }
+        }
+        None => *out = None,
+    };
+    for n in nodes {
+        match n {
+            Node::Heading { text, .. } => add(text, out),
+            Node::Card { title, children, .. } => {
+                if let Some(t) = title {
+                    add(t, out);
+                }
+                collect_anchors(children, out);
+            }
+            Node::Each { children, .. } | Node::Grid { children, .. } => collect_anchors(children, out),
+            Node::If { then, otherwise, .. } => {
+                collect_anchors(then, out);
+                collect_anchors(otherwise, out);
+            }
+            _ => {}
+        }
+    }
+}
+
+/// Der Text, wenn er ganz ohne `{…}` auskommt.
+fn literal(e: &Expr) -> Option<String> {
+    match e {
+        Expr::Text { parts } => parts
+            .iter()
+            .map(|p| match p {
+                Part::Lit { v } => Some(v.as_str()),
+                Part::Expr { .. } => None,
+            })
+            .collect::<Option<String>>(),
+        _ => None,
+    }
+}
+
 /// Passt ein Ziel wie `Server/Web` oder `Server/{site.name}` zur Seite `Server/{name}`?
 fn route_matches(pattern: &str, target: &str) -> bool {
     let p: Vec<&str> = pattern.split('/').map(str::trim).collect();
@@ -242,6 +294,8 @@ struct Res {
     scopes: Vec<String>,
     /// Alle Seiten (`screen "…":`)
     screens: Vec<String>,
+    /// Sprungziele aller Überschriften (`#ueber-uns`); `None`, wenn eine Überschrift erst zur Laufzeit feststeht.
+    anchors: Option<Vec<String>>,
 }
 
 impl Res {
@@ -340,6 +394,40 @@ impl Res {
         })
     }
 
+    /// `show link "Kontakt" to "#kontakt"`: gibt es eine Überschrift dazu?
+    fn anchor_exists(&self, target: &str, span: Span) -> R<()> {
+        let Some(id) = target.strip_prefix('#') else { return Ok(()) };
+        // `#/seite` ist ein Seitenwechsel, `#` und `#top` führen nach oben
+        if id.is_empty() || id.starts_with('/') || id.eq_ignore_ascii_case("top") {
+            return Ok(());
+        }
+        let Some(anchors) = &self.anchors else { return Ok(()) };
+        // gleiche Überschriften heißen `#faq`, `#faq-2`, …
+        let base = match id.rsplit_once('-') {
+            Some((b, n)) if !b.is_empty() && n.parse::<u32>().is_ok_and(|n| n > 1) => b,
+            _ => id,
+        };
+        if anchors.iter().any(|a| a == id || a == base) {
+            return Ok(());
+        }
+        let e = Error::new(
+            tr!("Ein Sprungziel \"{target}\" gibt es nicht.", "There is no jump target \"{target}\"."),
+            span.0,
+            span.1,
+        );
+        let fix = crate::parser::anchor(id);
+        Err(if !fix.is_empty() && fix != id && anchors.contains(&fix) {
+            e.label(tr!("meintest du \"#{fix}\"?", "did you mean \"#{fix}\"?"))
+        } else if let Some(s) = suggest(id, anchors.iter().map(String::as_str)) {
+            e.label(tr!("meintest du \"#{s}\"?", "did you mean \"#{s}\"?"))
+        } else {
+            e.help(tr!(
+                "Jede Überschrift ist ein Sprungziel: `show heading \"Über uns\"` → `#ueber-uns`.",
+                "Every heading is a jump target: `show heading \"About us\"` → `#about-us`."
+            ))
+        })
+    }
+
     fn nodes(&mut self, nodes: &mut [Node]) -> R<()> {
         for n in nodes {
             match n {
@@ -397,6 +485,8 @@ impl Res {
                             _ => String::new(),
                         };
                         self.page_exists(&target, *span)?;
+                    } else if let Some(target) = literal(url) {
+                        self.anchor_exists(&target, *span)?;
                     }
                     self.expr(label)?;
                     self.expr(url)?;

@@ -141,6 +141,27 @@ write it twice: `"{{name}}"`.
 Input fields, buttons and checkboxes that follow each other are placed in one row automatically.
 Pressing Enter in an input field presses the next button.
 
+### Jump targets
+
+Every heading is a jump target. Its name comes from the text: lowercase, umlauts written out, spaces and
+punctuation become `-`. So a link can jump down the page:
+
+```
+show link "Contact" to "#contact"
+show link "About us" to "#about-us"
+
+show heading "About us"
+…
+show heading "Contact"
+```
+
+- Card titles count too. If the same heading appears twice, the second one is `#faq-2`.
+- `#top` leads back to the top of the page.
+- The compiler checks the links: `"#contct"` gives an error with a suggestion.
+- A jump target stays on the current page, and the browser's back button works as usual.
+  Page changes use `to page "…"` (see [Pages](#10-pages)).
+- In a reaction it works the same way: `go to "#contact"`.
+
 ### Form fields
 
 | Command | Result |

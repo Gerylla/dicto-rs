@@ -808,6 +808,25 @@ when button is clicked:
     }
 
     #[test]
+    fn sprungziele() {
+        // Überschriften und Kartentitel sind Sprungziele, auch auf Seiten und in Bausteinen
+        ok("show link \"a\" to \"#ueber-uns\"\nshow heading \"Über uns\"");
+        ok("show link \"a\" to \"#faq-2\"\nshow heading \"FAQ\"\nshow heading \"FAQ\"");
+        ok("show link \"a\" to \"#team\"\nshow card:\n    title is \"Team\"");
+        ok("screen \"Start\":\n    show link \"a\" to \"#kontakt\"\nscreen \"Hilfe\":\n    show heading \"Kontakt\"");
+        // nach oben, Seitenwechsel und fremde Adressen prüft niemand
+        ok("show link \"a\" to \"#top\"\nshow link \"b\" to \"#\"\nshow link \"c\" to \"https://example.com/#x\"");
+        // steht eine Überschrift erst zur Laufzeit fest, lässt sich nichts prüfen
+        ok("remember t as \"x\"\nshow heading t\nshow link \"a\" to \"#irgendwas\"");
+        let e = err("show heading \"Kontakt\"\nshow link \"a\" to \"#kontak\"");
+        assert!(e.contains("Sprungziel \"#kontak\" gibt es nicht") && e.contains("#kontakt"), "{e}");
+        let e = err("show heading \"Über uns\"\nshow link \"a\" to \"#Über uns\"");
+        assert!(e.contains("meintest du \"#ueber-uns\""), "{e}");
+        let e = err("show link \"a\" to \"#nirgends\"");
+        assert!(e.contains("Jede Überschrift ist ein Sprungziel"), "{e}");
+    }
+
+    #[test]
     fn beschreibung_fuer_suchmaschinen() {
         let p = ok("page \"Lunch\"\ndescription \"Pick what's for lunch,   in <one> click & done.\"\nshow \"x\"");
         let html = codegen::page(&p, None).html;
