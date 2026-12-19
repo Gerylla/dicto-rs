@@ -590,7 +590,7 @@ screen "Docs/{topic}":
                 show "`theme \"site.css\"` builds your stylesheet into the page. The Content Security Policy allows it by its hash, so no inline styles have to be allowed." as "ref"
                 show "`as \"hero\"` adds the CSS class `is-hero`. It works on texts, headings, buttons, links, cards, grids and code blocks. Names use lowercase letters, digits and `-`." as "ref"
                 show "The built in colors are CSS variables such as `--bg`, `--surface`, `--ink`, `--muted` and `--accent`. Override them in your theme." as "ref"
-                show "Fonts and images next to the stylesheet are served by `dicto dev` and copied by `dicto build`. Saving the stylesheet reloads the page." as "ref"
+                show "Fonts and images the stylesheet loads with `url(…)` come along, also from other folders. Saving the stylesheet reloads the page." as "ref"
                 show "A small theme: `:root {{ --accent: #ff4d8d }}` changes the accent color everywhere, `:root[data-theme=dark] {{ --bg: #07060b }}` the background in dark mode, and `.dicto-text.is-hero {{ font-size: 3rem }}` styles everything named `hero`." as "ref"
 
                 show heading "Classes of the built in elements" as "doc-h2"
@@ -789,7 +789,7 @@ screen "Docs/{topic}":
                     dicto fmt                 # tidy indentation and blank lines
                     dicto lsp                 # language server for editors
                 show "`dicto dev` takes `--port`. It reloads the browser when any `.dicto` file or the stylesheet changes." as "ref"
-                show "`dicto build` takes `--out` for another folder. Images, fonts and JSON files next to the app are copied along." as "ref"
+                show "`dicto build` takes `--out` for another folder. Only files the app uses come along: images, the icon, JSON data, links to your own files and fonts from the theme, each in its folder. A folder `public/` comes along as a whole, so `public/robots.txt` becomes `/robots.txt`. Everything else, like a `package.json`, stays private." as "ref"
                 show "`dicto serve` takes `--host`, `--port` and `--data` for the folder where saved data goes." as "ref"
                 show "`dicto fmt --check` changes nothing and fails when a file isn't formatted. Useful in CI." as "ref"
                 show "`--lang de` or `--lang en` sets the language of the messages. By default it follows the system." as "ref"

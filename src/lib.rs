@@ -6,6 +6,7 @@
 #[macro_use]
 pub mod i18n;
 pub mod apis;
+pub mod assets;
 pub mod ast;
 pub mod codegen;
 pub mod diag;
@@ -108,7 +109,19 @@ pub fn analyze(parts: &[Part]) -> Result<ast::Program, Vec<(usize, diag::Error)>
             Ok(css) if css.to_lowercase().contains("</style") => {
                 return fail(tr!("`{path}` darf kein `</style` enthalten.", "`{path}` must not contain `</style`."));
             }
-            Ok(css) => program.theme_css = Some(css),
+            Ok(css) => {
+                // Eigene Pfade in `url(…)` gelten ab dem Ordner des Themes, die Seite liegt im App-Ordner
+                let prefix = parts[0]
+                    .path
+                    .as_ref()
+                    .and_then(|p| p.parent())
+                    .and_then(|main| {
+                        dir.join(&path).parent().and_then(|d| d.strip_prefix(main).ok()).map(Path::to_path_buf)
+                    })
+                    .map(|d| d.to_string_lossy().replace('\\', "/"))
+                    .unwrap_or_default();
+                program.theme_css = Some(assets::rebase_css(&css, &prefix));
+            }
         }
     }
     // `icon "logo.svg"`: muss neben der Datei liegen, in der `icon` steht – der Pfad bleibt relativ zur App.

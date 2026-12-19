@@ -172,22 +172,57 @@ fn cmd_build(args: &[String]) -> i32 {
         eprintln!("{}", tr!("Ich kann {} nicht schreiben: {e}", "I can't write {}: {e}", index.display()));
         return 1;
     }
-    // Daten und Bilder neben der .dicto-Datei mitkopieren.
+    // Nur mitkopieren, was die App benutzt, dazu alles aus `public/` (Ordner bleiben erhalten).
+    let assets = dicto::assets::collect(&program, src_dir);
     let mut copied = 0;
-    if let Ok(entries) = fs::read_dir(src_dir) {
-        for entry in entries.flatten() {
-            let p = entry.path();
-            let ext = p.extension().and_then(|e| e.to_str()).unwrap_or("").to_lowercase();
-            let wanted = ["json", "png", "jpg", "jpeg", "gif", "svg", "webp", "ico", "css", "txt", "woff2"]
-                .contains(&ext.as_str());
-            if p.is_file() && wanted && fs::copy(&p, out.join(entry.file_name())).is_ok() {
-                copied += 1;
-            }
+    let mut failed = Vec::new();
+    let jobs = assets.to_copy(src_dir).into_iter().map(|f| (src_dir.join(&f), out.join(&f), f)).chain(
+        dicto::assets::public_files(src_dir).into_iter().map(|f| {
+            (src_dir.join(dicto::assets::PUBLIC).join(&f), out.join(&f), format!("{}/{f}", dicto::assets::PUBLIC))
+        }),
+    );
+    for (from, to, name) in jobs {
+        // die eben erzeugte Seite nie überschreiben (z.B. ein alter Build in `public/`)
+        if from == to || to == index {
+            continue;
+        }
+        let done = to.parent().map_or(Ok(()), fs::create_dir_all).and_then(|_| fs::copy(&from, &to));
+        match done {
+            Ok(_) => copied += 1,
+            Err(e) => failed.push(format!("{name}: {e}")),
         }
     }
     println!("✔ {}", tr!("Fertig: {} ({:.1} KB)", "Done: {} ({:.1} KB)", index.display(), html.len() as f64 / 1024.0));
     if copied > 0 {
         println!("  {}", tr!("+ {copied} Datei(en) mitkopiert", "+ {copied} file(s) copied"));
+    }
+    for f in &failed {
+        eprintln!("  ⚠ {}", tr!("Nicht kopiert: {f}", "Not copied: {f}"));
+    }
+    for f in &assets.missing {
+        eprintln!(
+            "  ⚠ {}",
+            tr!("`{f}` wird benutzt, aber die Datei gibt es nicht.", "`{f}` is used, but the file doesn't exist.")
+        );
+    }
+    for f in &assets.outside {
+        eprintln!(
+            "  ⚠ {}",
+            tr!(
+                "`{f}` liegt außerhalb des Projektordners und kommt nicht mit.",
+                "`{f}` is outside the project folder and is not included."
+            )
+        );
+    }
+    if !assets.dynamic.is_empty() && !src_dir.join(dicto::assets::PUBLIC).is_dir() {
+        println!(
+            "  {}",
+            tr!(
+                "Hinweis: Bei `{}` steht die Datei erst im Browser fest. Leg solche Dateien in einen Ordner `public/`, der kommt komplett mit.",
+                "Note: for `{}` the file is only known in the browser. Put such files in a folder `public/`, it is included as a whole.",
+                assets.dynamic[0]
+            )
+        );
     }
     if !program.checks.is_empty() {
         println!(

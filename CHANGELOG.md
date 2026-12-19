@@ -10,6 +10,8 @@ before 1.0, minor versions may change the language.
 - `description "Plan lunch with your team."`: a short description for search engines and link previews. `description` stays allowed as a name for your own variables and fields
 
 ### Fixes
+- `dicto build` no longer copies every JSON, CSS and text file next to the app (a `package.json` ended up online). It copies what the app uses, keeps folders, and takes everything from `public/`. `dicto dev` and `dicto serve` deliver the same files
+- Theme paths like `url(../fonts/a.woff2)` work when the theme sits in its own folder, and `dicto dev` reloads when it changes
 - Links to `#something` no longer jump back to the top of the page. Only `#/…` changes the page, the back button returns to the previous jump target, and opening a page with `#contact` scrolls there
 
 ### Tools
