@@ -116,7 +116,10 @@ pub fn analyze(parts: &[Part]) -> Result<ast::Program, Vec<(usize, diag::Error)>
                     .as_ref()
                     .and_then(|p| p.parent())
                     .and_then(|main| {
-                        dir.join(&path).parent().and_then(|d| d.strip_prefix(main).ok()).map(Path::to_path_buf)
+                        dir.join(&path)
+                            .parent()
+                            .and_then(|d| d.strip_prefix(main).ok())
+                            .map(std::path::Path::to_path_buf)
                     })
                     .map(|d| d.to_string_lossy().replace('\\', "/"))
                     .unwrap_or_default();
