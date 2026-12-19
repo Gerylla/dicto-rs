@@ -824,6 +824,31 @@ when button is clicked:
     }
 
     #[test]
+    fn aufklappen() {
+        let p = ok(
+            "show details \"Sind Anfänger willkommen?\":\n    show \"Ja, sehr gerne.\"\nshow details \"Mehr\" open as \"faq\":\n    show \"offen\"",
+        );
+        let j = json(&p);
+        assert!(j.contains("\"details\"") && j.contains("Sind Anfänger willkommen?"), "{j}");
+        assert_eq!(j.matches("\"open\":true").count(), 1, "{j}");
+        assert!(j.contains("\"x-faq\""), "{j}");
+        // Inhalt wird geprüft wie überall
+        assert!(err("show details \"F\":\n    show wer").contains("wer"));
+        // ohne Inhalt geht es nicht
+        assert!(err("show details \"F\"").contains(':'));
+        // die Frage ist ein Sprungziel
+        ok(
+            "show link \"FAQ\" to \"#sind-anfaenger-willkommen\"\nshow details \"Sind Anfänger willkommen?\":\n    show \"Ja\"",
+        );
+        // eine Variable namens `details` bleibt erlaubt
+        ok("remember details as \"x\"\nshow details");
+        // in Schleifen mit berechnetem Text
+        ok(
+            "remember fragen as empty list\nfor each f in fragen:\n    show details \"{f.frage}\":\n        show f.antwort",
+        );
+    }
+
+    #[test]
     fn bildbeschreibung() {
         let p = ok("show image \"gilde.webp\" described as \"Unsere Gilde vor Sturmwind\"\nshow image \"deko.svg\"");
         let j = json(&p);

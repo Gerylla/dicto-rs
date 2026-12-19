@@ -700,6 +700,18 @@
         box.append(c);
         break;
       }
+      case "details": {
+        // natives <details>: Tastatur und Screenreader können es von Haus aus
+        const d = h("details", "dicto-details" + styles(n));
+        if (n.open) d.open = true;
+        d.append(heading("summary", "dicto-summary", str(ev(n.summary, sc))));
+        const body = h("div", "dicto-details-body");
+        renderNodes(n.children, sc, body, key, true);
+        group(body);
+        d.append(body);
+        box.append(d);
+        break;
+      }
       case "grid": {
         const g = h("div", "dicto-grid" + styles(n));
         renderNodes(n.children, sc, g, key, inCard);
@@ -1055,8 +1067,10 @@
         return;
       }
       // Stile über die CSS-Schnittstelle übertragen – `setAttribute("style")` würde die CSP verletzen.
-      for (const a of [...o.attributes]) if (a.name !== "style" && !n.hasAttribute(a.name)) o.removeAttribute(a.name);
-      for (const a of [...n.attributes]) if (a.name !== "style" && o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
+      // Ob ein <details> offen ist, entscheidet nach dem ersten Zeichnen der Mensch, nicht das Neuzeichnen.
+      const keep = (a) => a.name === "style" || (a.name === "open" && o.tagName === "DETAILS");
+      for (const a of [...o.attributes]) if (!keep(a) && !n.hasAttribute(a.name)) o.removeAttribute(a.name);
+      for (const a of [...n.attributes]) if (!keep(a) && o.getAttribute(a.name) !== a.value) o.setAttribute(a.name, a.value);
       if (o.style.cssText !== n.style.cssText) o.style.cssText = n.style.cssText;
       for (const p of HANDLERS) o[p] = n[p];
       if (o.tagName === "INPUT") {
@@ -1317,6 +1331,8 @@
     if (id === "" || id.toLowerCase() === "top") { window.scrollTo(0, 0); return true; }
     const el = document.getElementById(id);
     if (!el) return false;
+    // Ziel in einer zugeklappten Frage: aufklappen
+    for (let d = el.closest("details"); d; d = d.parentElement.closest("details")) d.open = true;
     el.scrollIntoView();
     return true;
   }

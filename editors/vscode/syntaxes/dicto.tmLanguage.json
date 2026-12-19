@@ -126,7 +126,7 @@
       ]
     },
     "show": {
-      "match": "\\b(show)\\b(?:\\s+(heading|headline|title|button|input|field|checkbox|card|box|link|image|picture|text area|text|stat|metric|badge|progress|table|grid|bar chart|line chart|chart|date|email|choice|dropdown|select|textarea|code)\\b)?",
+      "match": "\\b(show)\\b(?:\\s+(heading|headline|title|button|input|field|checkbox|card|box|details|question|link|image|picture|text area|text|stat|metric|badge|progress|table|grid|bar chart|line chart|chart|date|email|choice|dropdown|select|textarea|code)\\b)?",
       "captures": {
         "1": {
           "name": "keyword.other.show.dicto"

@@ -133,6 +133,7 @@ Write `{{` for a literal `{`.
 | `show image "logo.png"` | Image |
 | `show image "guild.webp" described as "Our guild in front of Stormwind"` | Image with a description for screen readers and search engines. Without one, an image counts as decoration and screen readers skip it. |
 | `show card:` | Card; its content is indented below. Inside, `title is …` sets the title. |
+| `show details "Are beginners welcome?":` | A line to click on, the content indented below folds out. With `open` it starts open. Good for an FAQ, and keyboard and screen readers handle it out of the box. |
 | `show status with server` | Your own component – see [Components](#9-components) |
 | `show code:` | Code block with a copy button – the indented lines below are shown exactly as written |
 
@@ -249,6 +250,7 @@ A small theme:
 | `show input`, `email`, `date`, `choice`, `textarea` | `dicto-input` |
 | `show checkbox` | `dicto-check` |
 | `show card` | `dicto-card` |
+| `show details` | `dicto-details`, the line to click `dicto-summary`, the content `dicto-details-body` |
 | `show grid` | `dicto-grid` |
 | `show stat` | `dicto-stat` (with `dicto-stat-label`, `dicto-stat-value`) |
 | `show badge` | `dicto-badge` |

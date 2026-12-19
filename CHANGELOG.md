@@ -6,6 +6,7 @@ before 1.0, minor versions may change the language.
 ## [Unreleased]
 
 ### Language
+- `show details "Are beginners welcome?":` folds out the content below on click, `open` starts it open. A native `<details>`, so keyboard and screen readers work, and a jump target to the question opens it
 - `show image "guild.webp" described as "Our guild in front of Stormwind"`: a description for screen readers and search engines. Images without one count as decoration
 - Jump targets: every heading can be reached with a link like `show link "Contact" to "#contact"`. The compiler checks that the target exists
 - `description "Plan lunch with your team."`: a short description for search engines and link previews. `description` stays allowed as a name for your own variables and fields

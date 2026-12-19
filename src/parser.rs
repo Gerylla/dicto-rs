@@ -72,7 +72,7 @@ pub(crate) const ACTIONS: &[&str] = &[
 const ACTIONS_NICE: &str = "add, remove, clear, set, increase, decrease, toggle, sort, reverse, shuffle, reload, send, update, delete, go to, notify, confirm, if";
 pub(crate) const SHOW_KINDS: &[&str] = &[
     "heading", "button", "input", "checkbox", "card", "link", "image", "text", "stat", "badge", "progress", "table",
-    "grid", "chart", "date", "email", "choice", "textarea", "code",
+    "grid", "chart", "date", "email", "choice", "textarea", "code", "details",
 ];
 pub(crate) const RESERVED: &[&str] = &[
     "not",
@@ -2024,6 +2024,17 @@ impl<'s> Parser<'s> {
                 self.end(c)?;
                 no_block(colon)?;
                 Ok(Node::Image { src, alt })
+            }
+            // nur mit Text dahinter – `show details` allein zeigt weiter eine Variable namens `details`
+            Some("details" | "question") if matches!(c.peek_at(1), Some(Token { tok: Tok::Str { .. }, .. })) => {
+                c.bump();
+                let summary = self.expr(c)?;
+                let open = c.eat("open") || c.eat("opened");
+                let style = self.style(c)?;
+                self.end(c)?;
+                need_block(line, colon)?;
+                let children = self.nodes(&line.children, false)?;
+                Ok(Node::Details { summary, open, children, style })
             }
             Some("card" | "box") => {
                 c.bump();

@@ -187,9 +187,10 @@ impl Assets {
                         self.expr(url, dir, false, String::new);
                     }
                 }
-                Node::Card { children, .. } | Node::Each { children, .. } | Node::Grid { children, .. } => {
-                    self.nodes(children, dir)
-                }
+                Node::Card { children, .. }
+                | Node::Details { children, .. }
+                | Node::Each { children, .. }
+                | Node::Grid { children, .. } => self.nodes(children, dir),
                 Node::If { then, otherwise, .. } => {
                     self.nodes(then, dir);
                     self.nodes(otherwise, dir);
