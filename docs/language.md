@@ -223,7 +223,7 @@ show card as "pricing":
 - `as "hero"` adds the CSS class `is-hero` (texts, headings, buttons, links, cards, grids, `show code`).
   Names use lowercase letters, digits and `-`.
 - `theme "site.css"` is built into the page and allowed by its Content-Security-Policy – no `unsafe-inline` needed.
-  Fonts (`.woff2`) and images next to it are served by `dicto dev`/`serve` and copied by `dicto build`.
+  Fonts and images it loads with `url(…)` come along, also from other folders (`url(../fonts/a.woff2)`).
 - The built-in colors are CSS variables (`--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--accent`, …) – override
   them in your theme, also for dark mode (`:root[data-theme=dark]`).
 - `dicto dev` reloads when the stylesheet changes. `examples/website` is a complete example.
@@ -470,6 +470,20 @@ when button is clicked:
 - **During development** (`dicto dev`), `send` writes straight into the `.json` file next to your `.dicto` file.
 - **In production**, `dicto serve` stores the data in its data folder – but only for addresses that
   literally appear in a `send … to "…"` or `update … at "…"` of your app. A static host needs your own endpoint that accepts POST.
+
+### Which files come along
+
+`dicto build` copies, and `dicto dev` and `dicto serve` deliver, only the files your app uses:
+
+- `icon "…"`, `show image "…"`, `remember … from "….json"` and links to your own files (`show link "Plan" to "plan.pdf"`)
+- fonts and images from `url(…)` in your theme
+- with a placeholder and a fixed folder, the whole folder with that ending: `show image "photos/{p.name}.webp"` takes all
+  `photos/*.webp`
+
+Everything in a folder `public/` next to the app comes along as a whole and ends up at the top level, so
+`public/robots.txt` becomes `/robots.txt`. Put files there whose name is only known in the browser
+(`show image p.photo`). Everything else stays private, also a `package.json` or notes in the project folder.
+`dicto build` warns about images that are used but missing.
 
 ## 12. APIs
 

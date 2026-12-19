@@ -226,7 +226,7 @@ show card as "preise":
 - `as "hero"` vergibt die CSS-Klasse `is-hero` (Texte, Überschriften, Knöpfe, Links, Karten, Raster, `show code`).
   Namen bestehen aus Kleinbuchstaben, Ziffern und `-`.
 - `theme "site.css"` wird in die Seite eingebaut und von ihrer Content-Security-Policy erlaubt – ganz ohne `unsafe-inline`.
-  Schriften (`.woff2`) und Bilder daneben liefern `dicto dev`/`serve` aus, `dicto build` kopiert sie mit.
+  Schriften und Bilder, die es mit `url(…)` lädt, kommen mit, auch aus anderen Ordnern (`url(../fonts/a.woff2)`).
 - Die eingebauten Farben sind CSS-Variablen (`--bg`, `--surface`, `--ink`, `--muted`, `--line`, `--accent`, …) – überschreib
   sie im Theme, auch für den dunklen Modus (`:root[data-theme=dark]`).
 - `dicto dev` lädt neu, wenn sich das Stylesheet ändert. Ein vollständiges Beispiel ist `examples/website`.
@@ -473,6 +473,20 @@ when button is clicked:
 - **Beim Entwickeln** (`dicto dev`) schreibt `send` direkt in die `.json`-Datei neben deiner `.dicto`-Datei.
 - **Im echten Betrieb** speichert `dicto serve` die Daten im Datenordner – aber nur für Adressen, die in
   deiner App wörtlich als `send … to "…"` oder `update … at "…"` vorkommen. Auf statischem Hosting brauchst du einen eigenen Endpunkt für POST.
+
+### Welche Dateien mitkommen
+
+`dicto build` kopiert, `dicto dev` und `dicto serve` liefern nur die Dateien aus, die deine App benutzt:
+
+- `icon "…"`, `show image "…"`, `remember … from "….json"` und Links auf eigene Dateien (`show link "Plan" to "plan.pdf"`)
+- Schriften und Bilder aus `url(…)` in deinem Theme
+- mit Platzhalter und festem Ordner der ganze Ordner mit dieser Endung: `show image "fotos/{p.name}.webp"` nimmt alle
+  `fotos/*.webp`
+
+Alles in einem Ordner `public/` neben der App kommt komplett mit und landet ganz oben, aus `public/robots.txt` wird
+also `/robots.txt`. Dorthin gehören Dateien, deren Name erst im Browser feststeht (`show image p.foto`). Alles andere
+bleibt privat, auch eine `package.json` oder Notizen im Projektordner. `dicto build` warnt bei Bildern, die benutzt
+werden, aber fehlen.
 
 ## 12. APIs
 

@@ -260,6 +260,11 @@ The complete reference is in the **[language guide](docs/language.md)**.
 
 `dicto build` produces a static `index.html` – host it anywhere (GitHub Pages, Netlify, any web server).
 
+Only files your app actually uses come along: images, the icon, JSON data, links to your own files and fonts or
+images from the theme's `url(…)`, each in its folder. Everything in a folder `public/` comes along as a whole, at the
+top level (good for `robots.txt` or images whose name is only known in the browser). Other files in the project,
+like a `package.json`, stay private. `dicto dev` and `dicto serve` follow the same rule.
+
 If your app **saves data** with `send` or uses **APIs**, use the built-in production server:
 
 ```bash

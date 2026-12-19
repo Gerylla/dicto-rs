@@ -16,7 +16,7 @@ use std::time::{Duration, Instant, SystemTime, UNIX_EPOCH};
 use crate::http::{self, Method, Request, Response};
 
 use dicto::ast::{Check, Program};
-use dicto::{codegen, compile_file, plain_report, tr};
+use dicto::{assets, codegen, compile_file, plain_report, tr};
 
 use crate::proxy;
 
@@ -38,6 +38,17 @@ const STATIC_TYPES: &[(&str, &str)] = &[
     ("css", "text/css; charset=utf-8"),
     ("txt", "text/plain; charset=utf-8"),
     ("woff2", "font/woff2"),
+    ("woff", "font/woff"),
+    ("ttf", "font/ttf"),
+    ("otf", "font/otf"),
+    ("avif", "image/avif"),
+    ("xml", "application/xml; charset=utf-8"),
+    ("webmanifest", "application/manifest+json"),
+    ("pdf", "application/pdf"),
+    ("csv", "text/csv; charset=utf-8"),
+    ("mp3", "audio/mpeg"),
+    ("mp4", "video/mp4"),
+    ("webm", "video/webm"),
 ];
 
 fn bind(host: &str, port: u16) -> Option<std::net::TcpListener> {
@@ -133,7 +144,25 @@ fn dev_request(req: &Request, file: &Path, dir: &Path, version: &AtomicU64) -> R
                 Ok(p) => respond(checks_json(&p).into_bytes(), "application/json"),
                 Err(_) => text(503, tr!("Das Programm hat noch Fehler.", "The program still has errors.")),
             },
-            _ => static_file(&[dir], &url),
+            _ => {
+                // Nur was die App benutzt, und alles aus `public/` (wie bei `dicto build`)
+                let allowed = compile_file(file).is_ok_and(|p| assets::collect(&p, dir).allows(&url));
+                app_file(None, dir, allowed, &url)
+            }
+        }
+    }
+}
+
+fn css_files(dir: &Path, depth: usize, out: &mut Vec<PathBuf>) {
+    let Ok(entries) = fs::read_dir(dir) else { return };
+    for entry in entries.flatten() {
+        let name = entry.file_name().to_string_lossy().to_string();
+        let path = entry.path();
+        let skip = name.starts_with('.') || ["node_modules", "dist", "target", assets::PUBLIC].contains(&name.as_str());
+        if path.is_dir() && depth < 3 && !skip {
+            css_files(&path, depth + 1, out);
+        } else if path.extension().is_some_and(|x| x == "css") {
+            out.push(path);
         }
     }
 }
@@ -142,11 +171,9 @@ fn watch(file: &Path, version: &AtomicU64) {
     // Beobachtet die Hauptdatei und alles, was sie per `use` einbindet.
     let stamp = || {
         let mut files = dicto::source_files(file);
-        // dazu Stylesheets im Projektordner (`theme "site.css"`)
-        if let Some(dir) = file.parent().map(|d| if d.as_os_str().is_empty() { Path::new(".") } else { d })
-            && let Ok(entries) = fs::read_dir(dir)
-        {
-            files.extend(entries.flatten().map(|e| e.path()).filter(|p| p.extension().is_some_and(|x| x == "css")));
+        // dazu Stylesheets im Projektordner, auch in Unterordnern (`theme "styles/site.css"`)
+        if let Some(dir) = file.parent().map(|d| if d.as_os_str().is_empty() { Path::new(".") } else { d }) {
+            css_files(dir, 0, &mut files);
         }
         files
             .iter()
@@ -268,6 +295,7 @@ pub fn serve(o: ServeOptions) -> i32 {
     }
     println!();
 
+    let assets = Arc::new(assets::collect(&program, &dir));
     let program = Arc::new(program);
     let handler = move |req: &Request| -> Resp {
         let url = clean_url(req.url());
@@ -304,7 +332,7 @@ pub fn serve(o: ServeOptions) -> i32 {
             respond(checks_json(&program).into_bytes(), "application/json")
         } else {
             // Gespeicherte Daten haben Vorrang vor den mitgelieferten Startdaten.
-            static_file(&[&data, &dir], &url)
+            app_file(Some(&data), &dir, assets.allows(&url), &url)
         };
         harden(resp)
     };
@@ -614,6 +642,18 @@ pub(crate) fn text(status: u16, msg: String) -> Resp {
     Response::from_data(msg.into_bytes())
         .with_status_code(status)
         .with_header("Content-Type", "text/plain; charset=utf-8")
+}
+
+/// Eine Datei der App: erst gespeicherte Daten (`serve`), dann `public/`, dann der App-Ordner,
+/// aber nur, wenn die App die Datei benutzt (`allowed`).
+fn app_file(data: Option<&Path>, dir: &Path, allowed: bool, url: &str) -> Resp {
+    let public = dir.join(assets::PUBLIC);
+    let mut dirs: Vec<&Path> = data.into_iter().collect();
+    dirs.push(&public);
+    if allowed {
+        dirs.push(dir);
+    }
+    static_file(&dirs, url)
 }
 
 fn static_file(dirs: &[&Path], url: &str) -> Resp {

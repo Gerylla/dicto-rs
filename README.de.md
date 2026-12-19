@@ -171,6 +171,11 @@ Alles im Detail: **[Sprachreferenz](docs/sprache.md)**.
 
 `dicto build` erzeugt eine statische `index.html` – die läuft auf jedem Webspace, GitHub Pages oder Netlify.
 
+Mit kommen nur Dateien, die deine App wirklich benutzt: Bilder, das Icon, JSON-Daten, Links auf eigene Dateien und
+Schriften oder Bilder aus dem `url(…)` im Theme, jeweils in ihrem Ordner. Ein Ordner `public/` kommt komplett mit,
+und zwar ganz oben (gut für `robots.txt` oder Bilder, deren Name erst im Browser feststeht). Andere Dateien im
+Projekt, etwa eine `package.json`, bleiben privat. `dicto dev` und `dicto serve` halten sich an dieselbe Regel.
+
 Wenn deine App mit `send` **Daten speichert** oder **APIs** nutzt, nimm den eingebauten Server:
 
 ```bash
