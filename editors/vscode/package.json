@@ -2,7 +2,7 @@
   "name": "dicto-lang",
   "displayName": "Dicto",
   "description": "Dicto for VS Code: syntax highlighting, errors while you type, formatting and hover.",
-  "version": "0.8.1",
+  "version": "0.8.2",
   "publisher": "Geha-Projects",
   "license": "MIT",
   "icon": "icon.png",
