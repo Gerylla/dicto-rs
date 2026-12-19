@@ -260,6 +260,15 @@ pub enum Node {
         #[serde(skip_serializing_if = "Vec::is_empty")]
         style: Vec<String>,
     },
+    /// `show details "Frage?":` – aufklappbar (natives `<details>`), mit `open` von Anfang an offen
+    Details {
+        summary: Expr,
+        #[serde(skip_serializing_if = "std::ops::Not::not")]
+        open: bool,
+        children: Vec<Node>,
+        #[serde(skip_serializing_if = "Vec::is_empty")]
+        style: Vec<String>,
+    },
     /// `show grid:` – Inhalt in automatischen Spalten
     Grid {
         children: Vec<Node>,
@@ -540,9 +549,10 @@ impl Program {
             for n in ns {
                 match n {
                     Node::Button { on_click, .. } => actions(on_click, f),
-                    Node::Card { children, .. } | Node::Each { children, .. } | Node::Grid { children, .. } => {
-                        nodes(children, f)
-                    }
+                    Node::Card { children, .. }
+                    | Node::Details { children, .. }
+                    | Node::Each { children, .. }
+                    | Node::Grid { children, .. } => nodes(children, f),
                     Node::If { then, otherwise, .. } => {
                         nodes(then, f);
                         nodes(otherwise, f);

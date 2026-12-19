@@ -259,6 +259,15 @@ screen "Docs/{topic}":
                             title is "Right"
                 show "A card groups its content under an optional title. A grid places its children in columns that adapt to the width of the screen."
 
+                show heading "Questions that fold out" as "doc-h2"
+                show code:
+                    show details "Are beginners welcome?":
+                        show "Yes, very. Just ask in the guild chat."
+
+                    show details "Do I have to raid?" open:
+                        show "No, play when you like."
+                show "`show details` shows a line to click on, the indented content below folds out. With `open` it starts open. Keyboard and screen readers handle it out of the box, and a link to the question (`#are-beginners-welcome`) opens it."
+
                 show heading "Rows" as "doc-h2"
                 show "Input fields, buttons, checkboxes and links that follow each other share a row. Pressing Enter in an input field presses the next button."
                 show "Links and images only accept web addresses, relative paths, `mailto:` and `tel:` (links) and embedded pictures. Anything else, like `javascript:`, is blocked."
@@ -595,7 +604,7 @@ screen "Docs/{topic}":
 
                 show heading "Classes of the built in elements" as "doc-h2"
                 show "Texts `dicto-text`, headings `dicto-heading`, buttons `dicto-button`, links `dicto-link`, input fields `dicto-input`, checkboxes `dicto-check`." as "ref"
-                show "Cards `dicto-card`, grids `dicto-grid`, stats `dicto-stat`, badges `dicto-badge`, tables `dicto-table`, progress bars `dicto-progress`, charts `dicto-chart`, images `dicto-image`, code `dicto-code`." as "ref"
+                show "Cards `dicto-card`, foldouts `dicto-details` with `dicto-summary`, grids `dicto-grid`, stats `dicto-stat`, badges `dicto-badge`, tables `dicto-table`, progress bars `dicto-progress`, charts `dicto-chart`, images `dicto-image`, code `dicto-code`." as "ref"
                 show "Navigation `dicto-topnav` or `dicto-sidebar` with links `dicto-nav-link`, the page content `dicto-main`, messages from `notify` `dicto-toast`." as "ref"
                 show "On top of that, `as \"name\"` adds `is-name`, `in green` adds `c-green` and `bold` adds `c-bold`. The accent color sits on `<html data-accent>`, light or dark mode on `<html data-theme>`." as "ref"
                 show "This website is the example: a few `.dicto` files and one stylesheet, `site.css`."

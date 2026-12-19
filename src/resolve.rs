@@ -205,9 +205,10 @@ fn collect(nodes: &[Node], out: &mut Vec<(String, Kind, Span)>) {
         match n {
             Node::Input { var, span, .. } => out.push((var.clone(), Kind::Text, *span)),
             Node::Checkbox { bind, creates: true, .. } => out.push((bind.path[0].clone(), Kind::Bool, bind.span)),
-            Node::Card { children, .. } | Node::Each { children, .. } | Node::Grid { children, .. } => {
-                collect(children, out)
-            }
+            Node::Card { children, .. }
+            | Node::Details { children, .. }
+            | Node::Each { children, .. }
+            | Node::Grid { children, .. } => collect(children, out),
             Node::If { then, otherwise, .. } => {
                 collect(then, out);
                 collect(otherwise, out);
@@ -235,6 +236,10 @@ fn collect_anchors(nodes: &[Node], out: &mut Option<Vec<String>>) {
                 if let Some(t) = title {
                     add(t, out);
                 }
+                collect_anchors(children, out);
+            }
+            Node::Details { summary, children, .. } => {
+                add(summary, out);
                 collect_anchors(children, out);
             }
             Node::Each { children, .. } | Node::Grid { children, .. } => collect_anchors(children, out),
@@ -501,6 +506,10 @@ impl Res {
                     if let Some(t) = title {
                         self.expr(t)?;
                     }
+                    self.nodes(children)?;
+                }
+                Node::Details { summary, children, .. } => {
+                    self.expr(summary)?;
                     self.nodes(children)?;
                 }
                 Node::Each { var, list, filter, sort, children, span, .. } => {

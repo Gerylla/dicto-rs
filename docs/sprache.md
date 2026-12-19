@@ -136,6 +136,7 @@ Für ein echtes `{` schreibst du `{{`.
 | `show image "logo.png"` | Bild |
 | `show image "gilde.webp" described as "Unsere Gilde vor Sturmwind"` | Bild mit Beschreibung für Screenreader und Suchmaschinen. Ohne Beschreibung gilt ein Bild als Schmuck, Screenreader überspringen es dann. |
 | `show card:` | Karte; der Inhalt steht eingerückt darunter. Darin setzt `title is …` den Titel. |
+| `show details "Sind Anfänger willkommen?":` | Eine Zeile zum Anklicken, der eingerückte Inhalt darunter klappt auf. Mit `open` ist sie von Anfang an offen. Gut für ein FAQ, Tastatur und Screenreader können es von Haus aus. |
 | `show status with server` | Eigener Baustein – siehe [Eigene Bausteine](#9-eigene-bausteine) |
 | `show code:` | Code-Block mit Kopier-Knopf – die eingerückten Zeilen darunter erscheinen genau so, wie sie dastehen |
 
@@ -252,6 +253,7 @@ Ein kleines Theme:
 | `show input`, `email`, `date`, `choice`, `textarea` | `dicto-input` |
 | `show checkbox` | `dicto-check` |
 | `show card` | `dicto-card` |
+| `show details` | `dicto-details`, die Zeile zum Anklicken `dicto-summary`, der Inhalt `dicto-details-body` |
 | `show grid` | `dicto-grid` |
 | `show stat` | `dicto-stat` (mit `dicto-stat-label`, `dicto-stat-value`) |
 | `show badge` | `dicto-badge` |
