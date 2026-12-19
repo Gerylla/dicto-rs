@@ -134,6 +134,7 @@ Für ein echtes `{` schreibst du `{{`.
 | `show checkbox todo.text for todo.done` | Checkbox für ein Feld eines Listeneintrags |
 | `show link "Doku" to "https://example.com"` | Link |
 | `show image "logo.png"` | Bild |
+| `show image "gilde.webp" described as "Unsere Gilde vor Sturmwind"` | Bild mit Beschreibung für Screenreader und Suchmaschinen. Ohne Beschreibung gilt ein Bild als Schmuck, Screenreader überspringen es dann. |
 | `show card:` | Karte; der Inhalt steht eingerückt darunter. Darin setzt `title is …` den Titel. |
 | `show status with server` | Eigener Baustein – siehe [Eigene Bausteine](#9-eigene-bausteine) |
 | `show code:` | Code-Block mit Kopier-Knopf – die eingerückten Zeilen darunter erscheinen genau so, wie sie dastehen |

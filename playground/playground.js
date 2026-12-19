@@ -50,7 +50,7 @@ const RULES = [
   ["cmt", /#.*/y],
   ["str", /"[^"]*"?|„[^“”]*[“”]?/y],
   ["tag", /\b(heading|button|input|checkbox|card|link|image|text|title|stat|badge|progress|table|grid|icon|chart|bar|line|date|email|choice|dropdown|textarea|area|code)\b/y],
-  ["kw", /\b(show|page|language|accent|navigation|check|api|use|key|env|header|query|answer|remember|keep|make|screen|if|otherwise|else|when|for|each|every|where|sorted|by|descending|clicked|pressed|with|called|as|from|to|at|in|hint|left|top|required|keeping|last|all|over|per|page)\b/y],
+  ["kw", /\b(show|page|language|accent|navigation|check|api|use|key|env|header|query|answer|remember|keep|make|screen|if|otherwise|else|when|for|each|every|where|sorted|by|descending|clicked|pressed|with|called|as|from|to|at|in|hint|described|left|top|required|keeping|last|all|over|per|page)\b/y],
   ["act", /\b(add|remove|clear|set|increase|decrease|toggle|sort|reverse|shuffle|reload|send|update|delete|go|back|notify|confirm)\b/y],
   ["const", /\b(true|false|yes|no|nothing|empty|list|is|not|and|or|than|greater|less|number|of|contains|current|time|date|days|until|since|loading|online|offline|green|red|blue|orange|gray|grey|purple|yellow|pink|indigo|teal|bold|italic|small|big|crossed|seconds?|minutes?|hours?)\b/y],
   ["num", /\b\d+(\.\d+)?\b/y],

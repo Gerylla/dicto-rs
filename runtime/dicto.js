@@ -686,7 +686,8 @@
       case "image": {
         const img = h("img", "dicto-image");
         img.src = safeUrl(str(ev(n.src, sc)), true);
-        img.alt = "";
+        // ohne Beschreibung gilt das Bild als Schmuck und wird von Screenreadern übersprungen
+        img.alt = n.alt ? str(ev(n.alt, sc)) : "";
         img.loading = "lazy";
         box.append(img);
         break;

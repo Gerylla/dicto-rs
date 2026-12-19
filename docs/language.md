@@ -131,6 +131,7 @@ Write `{{` for a literal `{`.
 | `show checkbox todo.text for todo.done` | Checkbox bound to a field of a list entry |
 | `show link "Docs" to "https://example.com"` | Link |
 | `show image "logo.png"` | Image |
+| `show image "guild.webp" described as "Our guild in front of Stormwind"` | Image with a description for screen readers and search engines. Without one, an image counts as decoration and screen readers skip it. |
 | `show card:` | Card; its content is indented below. Inside, `title is …` sets the title. |
 | `show status with server` | Your own component – see [Components](#9-components) |
 | `show code:` | Code block with a copy button – the indented lines below are shown exactly as written |

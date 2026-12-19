@@ -491,7 +491,12 @@ impl Res {
                     self.expr(label)?;
                     self.expr(url)?;
                 }
-                Node::Image { src } => self.expr(src)?,
+                Node::Image { src, alt } => {
+                    self.expr(src)?;
+                    if let Some(a) = alt {
+                        self.expr(a)?;
+                    }
+                }
                 Node::Card { title, children, .. } => {
                     if let Some(t) = title {
                         self.expr(t)?;
