@@ -178,7 +178,7 @@ impl Assets {
     fn nodes(&mut self, nodes: &[Node], dir: &Path) {
         for n in nodes {
             match n {
-                Node::Image { src } => self.expr(src, dir, true, || format!("show image {}", show(src))),
+                Node::Image { src, .. } => self.expr(src, dir, true, || format!("show image {}", show(src))),
                 // Links zeigen oft auf Seiten des Servers – nur mitnehmen, was es als Datei gibt
                 Node::Link { url, page: false, .. } => {
                     if let Expr::Text { parts } = url

@@ -163,7 +163,7 @@
         },
         {
           "name": "keyword.other.dicto",
-          "match": "\\b(as|from|to|with|called|named|hint|placeholder|in|the|icon|key|env|header|query|answer|required|keeping|last|all|over|per|page)\\b"
+          "match": "\\b(as|from|to|with|called|named|hint|placeholder|described|in|the|icon|key|env|header|query|answer|required|keeping|last|all|over|per|page)\\b"
         },
         {
           "name": "constant.language.dicto",

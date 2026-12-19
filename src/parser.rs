@@ -2004,9 +2004,26 @@ impl<'s> Parser<'s> {
             Some("image" | "picture") => {
                 c.bump();
                 let src = self.expr(c)?;
+                let alt = if c.eat("described") {
+                    if !c.eat("as") {
+                        let (s, e) = c.pos();
+                        return Err(Error::new(
+                            tr!("Nach `described` fehlt `as`.", "`as` is missing after `described`."),
+                            s,
+                            e,
+                        )
+                        .help(tr!(
+                            "z.B. `show image \"gilde.webp\" described as \"Unsere Gilde vor Sturmwind\"`",
+                            "e.g. `show image \"guild.webp\" described as \"Our guild in front of Stormwind\"`"
+                        )));
+                    }
+                    Some(self.expr(c)?)
+                } else {
+                    None
+                };
                 self.end(c)?;
                 no_block(colon)?;
-                Ok(Node::Image { src })
+                Ok(Node::Image { src, alt })
             }
             Some("card" | "box") => {
                 c.bump();

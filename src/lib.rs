@@ -824,6 +824,21 @@ when button is clicked:
     }
 
     #[test]
+    fn bildbeschreibung() {
+        let p = ok("show image \"gilde.webp\" described as \"Unsere Gilde vor Sturmwind\"\nshow image \"deko.svg\"");
+        let j = json(&p);
+        assert!(j.contains("\"alt\"") && j.contains("Unsere Gilde vor Sturmwind"), "{j}");
+        assert_eq!(j.matches("\"alt\"").count(), 1, "ohne Beschreibung kein alt: {j}");
+        // auch berechnet, aus Variablen
+        ok(
+            "remember leute as empty list\nfor each m in leute:\n    show image m.bild described as \"Foto von {m.name}\"",
+        );
+        ok("remember t as \"x\"\nshow image \"a.png\" described as t");
+        assert!(err("show image \"a.png\" described \"x\"").contains("Nach `described` fehlt `as`"));
+        assert!(err("show image \"a.png\" described as wer").contains("wer"));
+    }
+
+    #[test]
     fn sprungziele() {
         // Überschriften und Kartentitel sind Sprungziele, auch auf Seiten und in Bausteinen
         ok("show link \"a\" to \"#ueber-uns\"\nshow heading \"Über uns\"");

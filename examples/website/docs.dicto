@@ -242,7 +242,7 @@ screen "Docs/{topic}":
                 show "`show checkbox todo.text for todo.done` binds a checkbox to a field of a list entry." as "ref"
                 show "`show link \"Docs\" to \"https://example.com\"` is a link. With `to page \"Settings\"` it leads to a page of the app." as "ref"
                 show "Every heading is a jump target. `show heading \"About us\"` can be reached with `show link \"About\" to \"#about-us\"`. Umlauts are written out, spaces become `-`, and `#top` leads back up. The compiler checks these links, and the back button works as usual." as "ref"
-                show "`show image \"logo.png\"` shows an image." as "ref"
+                show "`show image \"logo.png\"` shows an image. Add `described as \"Our guild in front of Stormwind\"` so screen readers and search engines know what's on it. Without a description it counts as decoration." as "ref"
                 show "`show code:` shows the indented lines below exactly as written, with a copy button." as "ref"
                 show "`show status with server` places a component of your own." as "ref"
 

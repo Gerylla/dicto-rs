@@ -187,6 +187,9 @@ pub enum Node {
     },
     Image {
         src: Expr,
+        /// `… described as "Unsere Gilde vor Sturmwind"` – Text für Screenreader und Suchmaschinen
+        #[serde(skip_serializing_if = "Option::is_none")]
+        alt: Option<Expr>,
     },
     Card {
         title: Option<Expr>,
