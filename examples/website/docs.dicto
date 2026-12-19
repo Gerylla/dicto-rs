@@ -123,6 +123,7 @@ screen "Docs/{topic}":
                 show "Basics" as "doc-kicker"
                 show heading "Start here" as "doc-title"
                 show "A Dicto app is a text file ending in `.dicto`. Each line starts with a command, and the compiler turns the whole file into a single web page." as "doc-lead"
+                show "These docs describe Dicto 0.8.2. `dicto --version` shows which one you have, `cargo install dicto` gets the newest."
 
                 show heading "Your first app" as "doc-h2"
                 show code:

@@ -2,6 +2,8 @@
 
 [Deutsch](sprache.md) · [Back to the README](../README.md)
 
+This describes Dicto 0.8.2. `dicto --version` shows which one you have, `cargo install dicto` gets the newest.
+
 A Dicto app is a single `.dicto` file. Every line starts with a command. Lines that end with `:`
 open a block; everything indented below belongs to it (4 spaces are recommended). `#` starts a comment.
 

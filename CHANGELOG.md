@@ -3,7 +3,7 @@
 All notable changes to Dicto are listed here. Dicto follows [Semantic Versioning](https://semver.org/);
 before 1.0, minor versions may change the language.
 
-## [Unreleased]
+## [0.8.2] – jump targets, foldouts, copy, cleaner builds
 
 ### Language
 - `copy name` copies a value to the clipboard. If that fails, a message appears and the following actions are skipped. Works without HTTPS too
@@ -11,6 +11,9 @@ before 1.0, minor versions may change the language.
 - `show image "guild.webp" described as "Our guild in front of Stormwind"`: a description for screen readers and search engines. Images without one count as decoration
 - Jump targets: every heading can be reached with a link like `show link "Contact" to "#contact"`. The compiler checks that the target exists
 - `description "Plan lunch with your team."`: a short description for search engines and link previews. `description` stays allowed as a name for your own variables and fields
+
+### Heads up
+- `dicto build`, `dev` and `serve` now only ship files the app uses. An image whose path is only known in the browser (`show image p.photo`) has to sit in `public/` now, `dicto build` points this out
 
 ### Fixes
 - `dicto build` no longer copies every JSON, CSS and text file next to the app (a `package.json` ended up online). It copies what the app uses, keeps folders, and takes everything from `public/`. `dicto dev` and `dicto serve` deliver the same files

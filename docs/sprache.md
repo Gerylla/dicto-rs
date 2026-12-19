@@ -2,6 +2,8 @@
 
 [English](language.md) · [Zurück zur README](../README.de.md)
 
+Das hier beschreibt Dicto 0.8.2. `dicto --version` zeigt, welche Version du hast, `cargo install dicto` holt die neueste.
+
 Eine Dicto-App ist eine einzige `.dicto`-Datei. Jede Zeile beginnt mit einem Befehl. Zeilen, die mit
 `:` enden, öffnen einen Block; alles, was darunter eingerückt ist, gehört dazu (empfohlen: 4 Leerzeichen).
 `#` beginnt einen Kommentar.
