@@ -6,6 +6,7 @@ before 1.0, minor versions may change the language.
 ## [Unreleased]
 
 ### Language
+- `copy name` copies a value to the clipboard. If that fails, a message appears and the following actions are skipped. Works without HTTPS too
 - `show details "Are beginners welcome?":` folds out the content below on click, `open` starts it open. A native `<details>`, so keyboard and screen readers work, and a jump target to the question opens it
 - `show image "guild.webp" described as "Our guild in front of Stormwind"`: a description for screen readers and search engines. Images without one count as decoration
 - Jump targets: every heading can be reached with a link like `show link "Contact" to "#contact"`. The compiler checks that the target exists

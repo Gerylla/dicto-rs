@@ -406,6 +406,10 @@ pub enum Action {
         text: Expr,
         style: Vec<String>,
     },
+    /// `copy name` – in die Zwischenablage; klappt das nicht, endet die Aktion hier.
+    Copy {
+        value: Expr,
+    },
     /// `confirm "Wirklich löschen?"` – fragt nach; bei Nein endet die Aktion hier.
     Confirm {
         text: Expr,

@@ -293,6 +293,7 @@ Inside `when` you can only **change** things – what is shown updates automatic
 | `send notes to "notes.json"` | Send as JSON (POST) – see [Saving](#11-loading-and-saving-data) |
 | `go to "About"` / `go back` | Switch page / go back |
 | `notify "Saved ✓" in green` | Short message in the corner |
+| `copy name` | Copies a value to the clipboard (`copy name to clipboard` works too). If that fails, a message appears and the following actions are skipped. |
 | `confirm "Really delete?"` | Asks first – if the answer is *Cancel*, nothing after it happens |
 | `if …:` / `otherwise:` | Decide (see below) |
 

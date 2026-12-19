@@ -17,7 +17,7 @@
   const DE = LANG.toLowerCase().startsWith("de");
   const T = DE
     ? {
-        yes: "ja", no: "nein", ok: "OK", cancel: "Abbrechen", empty: "Keine Einträge", noData: "Noch keine Daten", copy: "Kopieren", copied: "Kopiert ✓", choose: "Bitte wählen …",
+        yes: "ja", no: "nein", ok: "OK", cancel: "Abbrechen", empty: "Keine Einträge", noData: "Noch keine Daten", copy: "Kopieren", copied: "Kopiert ✓", copyFailed: "Kopieren hat nicht geklappt.", choose: "Bitte wählen …",
         required: (f) => `Bitte „${f}“ ausfüllen.`, badEmail: "Bitte eine gültige E-Mail-Adresse eingeben.",
         loadFailed: (u, m) => `„${u}“ konnte nicht geladen werden: ${m}`,
         requestFailed: (u, m) => `Anfrage an „${u}“ hat nicht geklappt: ${m}`,
@@ -28,7 +28,7 @@
         nav: "Seiten", dark: "Dunkles Design", light: "Helles Design", skip: "Zum Inhalt springen",
       }
     : {
-        yes: "yes", no: "no", ok: "OK", cancel: "Cancel", empty: "No entries", noData: "No data yet", copy: "Copy", copied: "Copied ✓", choose: "Please choose …",
+        yes: "yes", no: "no", ok: "OK", cancel: "Cancel", empty: "No entries", noData: "No data yet", copy: "Copy", copied: "Copied ✓", copyFailed: "Copying didn't work.", choose: "Please choose …",
         required: (f) => `Please fill in "${f}".`, badEmail: "Please enter a valid email address.",
         loadFailed: (u, m) => `Couldn't load "${u}": ${m}`,
         requestFailed: (u, m) => `Request to "${u}" failed: ${m}`,
@@ -395,6 +395,13 @@
         }
         case "back": history.back(); break;
         case "notify": toast(str(ev(a.text, sc)), a.style); break;
+        case "copy":
+          // Klappt das Kopieren nicht, laufen die folgenden Aktionen (z.B. `notify "Kopiert"`) nicht.
+          if (!(await copyText(str(ev(a.value, sc))))) {
+            toast(T.copyFailed, ["red"]);
+            return false;
+          }
+          break;
         case "confirm": {
           render();
           if (!(await ask(str(ev(a.text, sc))))) return false;
@@ -425,6 +432,26 @@
       document.body.append(host);
     }
     return host;
+  }
+
+  async function copyText(text) {
+    try {
+      await navigator.clipboard.writeText(text);
+      return true;
+    } catch (_) {
+      // ohne HTTPS (z.B. im Heimnetz) gibt es die Zwischenablage-API nicht – der alte Weg geht oft noch
+      const t = h("textarea");
+      t.value = text;
+      t.setAttribute("readonly", "");
+      t.style.position = "fixed";
+      t.style.opacity = "0";
+      document.body.append(t);
+      t.select();
+      let ok = false;
+      try { ok = document.execCommand("copy"); } catch (_) {}
+      t.remove();
+      return ok;
+    }
   }
 
   function toast(text, style) {
@@ -751,8 +778,8 @@
         copy.type = "button";
         copy.onclick = async (e) => {
           const b = e.currentTarget;
-          try { await navigator.clipboard.writeText(n.text); b.textContent = T.copied; }
-          catch (_) { b.textContent = "✕"; }
+          if (await copyText(n.text)) b.textContent = T.copied;
+          else b.textContent = "✕";
           setTimeout(() => { b.textContent = T.copy; }, 1500);
         };
         const code = h("code");

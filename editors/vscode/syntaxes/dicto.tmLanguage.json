@@ -159,7 +159,7 @@
         },
         {
           "name": "support.function.action.dicto",
-          "match": "\\b(add|remove|clear|set|increase|decrease|toggle|sort|reverse|shuffle|reload|send|update|delete|go to|go back|notify|confirm)\\b"
+          "match": "\\b(add|remove|clear|set|increase|decrease|toggle|sort|reverse|shuffle|reload|send|update|delete|go to|go back|notify|copy|confirm)\\b"
         },
         {
           "name": "keyword.other.dicto",

@@ -350,6 +350,7 @@ screen "Docs/{topic}":
                 show "`send`, `update` and `delete` talk to a server. See Loading and saving and APIs." as "ref"
                 show "`go to \"Settings\"` switches to a page, `go back` returns." as "ref"
                 show "`notify \"Saved\" in green` shows a short message in the corner." as "ref"
+                show "`copy name` puts a value on the clipboard. If that fails, a message appears and the following actions are skipped, so `notify \"Copied\"` right after it only shows when it really worked." as "ref"
                 show "`confirm \"Really delete?\"` asks first. If the answer is Cancel, nothing after it runs." as "ref"
                 show "`if` and `otherwise` decide inside a `when` block too." as "ref"
 
