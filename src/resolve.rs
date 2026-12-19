@@ -640,7 +640,9 @@ impl Res {
                     }
                 }
                 Action::Back => {}
-                Action::Notify { text, .. } | Action::Confirm { text } => self.expr(text)?,
+                Action::Notify { text, .. } | Action::Confirm { text } | Action::Copy { value: text } => {
+                    self.expr(text)?
+                }
                 Action::If { cond, then, otherwise } => {
                     self.expr(cond)?;
                     self.actions(then)?;

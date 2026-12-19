@@ -824,6 +824,22 @@ when button is clicked:
     }
 
     #[test]
+    fn kopieren() {
+        let p = ok(
+            "remember name as \"Novus Orbis\"\nshow button \"Kopieren\"\nwhen button is clicked:\n    copy name\n    copy \"Gilde: {name}\" to clipboard\n    notify \"Kopiert\" in green",
+        );
+        let j = json(&p);
+        assert_eq!(j.matches("\"k\":\"copy\"").count(), 2, "{j}");
+        assert!(err("show button \"x\"\nwhen button is clicked:\n    copy").contains("Was soll ich kopieren?"));
+        assert!(err("show button \"x\"\nwhen button is clicked:\n    copy wer").contains("wer"));
+        assert!(err("show button \"x\"\nwhen button is clicked:\n    copy \"a\" to tasche").contains("clipboard"));
+        assert!(err("copy \"a\"").contains("nur als Reaktion"));
+        assert!(err("show button \"x\"\nwhen button is clicked:\n    cpy \"a\"").contains("copy"), "Tippfehler");
+        // `copy` bleibt als Name erlaubt
+        ok("remember copy as \"x\"\nshow copy");
+    }
+
+    #[test]
     fn aufklappen() {
         let p = ok(
             "show details \"Sind Anfänger willkommen?\":\n    show \"Ja, sehr gerne.\"\nshow details \"Mehr\" open as \"faq\":\n    show \"offen\"",

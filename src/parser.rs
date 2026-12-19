@@ -69,7 +69,9 @@ pub(crate) const ACTIONS: &[&str] = &[
     "if",
     "otherwise",
 ];
-const ACTIONS_NICE: &str = "add, remove, clear, set, increase, decrease, toggle, sort, reverse, shuffle, reload, send, update, delete, go to, notify, confirm, if";
+/// Aktionen, deren Wort trotzdem als Name erlaubt bleibt (`copy` ist auch ein üblicher Variablenname).
+const OPEN_ACTIONS: &[&str] = &["copy"];
+const ACTIONS_NICE: &str = "add, remove, clear, set, increase, decrease, toggle, sort, reverse, shuffle, reload, send, update, delete, go to, notify, copy, confirm, if";
 pub(crate) const SHOW_KINDS: &[&str] = &[
     "heading", "button", "input", "checkbox", "card", "link", "image", "text", "stat", "badge", "progress", "table",
     "grid", "chart", "date", "email", "choice", "textarea", "code", "details",
@@ -1065,7 +1067,7 @@ impl<'s> Parser<'s> {
                     )
                     .help(tr!("Für eine Überschrift: `show heading \"…\"`", "For a heading: `show heading \"…\"`")));
                 }
-                a if ACTIONS.contains(&a) => {
+                a if ACTIONS.contains(&a) || OPEN_ACTIONS.contains(&a) => {
                     return Err(Error::new(tr!("`{word}` geht nur als Reaktion auf einen Klick.", "`{word}` only works as a reaction to a click."), tok.start, tok.end)
                         .label(tr!("hier ist kein `when` drumherum", "there is no `when` around this"))
                         .help(tr!("Pack es in einen `when`-Block:\n\n    show button \"…\"\n    when button is clicked:\n        {word} …", "Put it inside a `when` block:\n\n    show button \"…\"\n    when button is clicked:\n        {word} …")));
@@ -2619,6 +2621,28 @@ impl<'s> Parser<'s> {
                     let text = self.expr(&mut c)?;
                     Action::Confirm { text }
                 }
+                "copy" => {
+                    c.bump();
+                    if c.done() {
+                        let (s, e) = c.pos();
+                        return Err(Error::new(tr!("Was soll ich kopieren?", "What should I copy?"), s, e).help(tr!(
+                            "z.B. `copy \"Novus Orbis\"` oder `copy name`",
+                            "e.g. `copy \"Novus Orbis\"` or `copy name`"
+                        )));
+                    }
+                    let value = self.expr(&mut c)?;
+                    // `copy name to clipboard` liest sich auch gut
+                    if c.eat("to") {
+                        c.eat("the");
+                        self.need(
+                            &mut c,
+                            "clipboard",
+                            tr!("Nach `to` erwarte ich `clipboard`.", "After `to` I expect `clipboard`."),
+                            "copy name to clipboard",
+                        )?;
+                    }
+                    Action::Copy { value }
+                }
                 "go" => {
                     c.bump();
                     if c.eat("back") {
@@ -2666,7 +2690,10 @@ impl<'s> Parser<'s> {
                         .label(tr!("hier wird nur etwas verändert", "only changes happen here"))
                         .help(tr!("Hier sind nur Änderungen möglich: {ACTIONS_NICE}.\nWas angezeigt wird, aktualisiert sich danach automatisch.", "Only changes are possible here: {ACTIONS_NICE}.\nWhat is shown updates automatically afterwards.")));
                 }
-                _ => return Err(self.unknown(&c, word, tok, ACTIONS, ACTIONS_NICE)),
+                _ => {
+                    let known: Vec<&str> = ACTIONS.iter().chain(OPEN_ACTIONS).copied().collect();
+                    return Err(self.unknown(&c, word, tok, &known, ACTIONS_NICE));
+                }
             };
             self.end(&c)?;
             no_block(colon)?;

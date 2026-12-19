@@ -296,6 +296,7 @@ Innerhalb von `when` wird nur **verändert** – was angezeigt wird, aktualisier
 | `send notes to "notes.json"` | Als JSON verschicken (POST) – siehe [Speichern](#11-daten-laden-und-speichern) |
 | `go to "Über"` / `go back` | Seite wechseln / zurück |
 | `notify "Gespeichert ✓" in green` | Kurze Meldung in der Ecke |
+| `copy name` | Kopiert einen Wert in die Zwischenablage (`copy name to clipboard` geht auch). Klappt das nicht, erscheint eine Meldung und die folgenden Aktionen fallen aus. |
 | `confirm "Wirklich löschen?"` | Fragt nach – bei *Abbrechen* passiert nichts mehr danach |
 | `if …:` / `otherwise:` | Entscheiden (siehe unten) |
 
